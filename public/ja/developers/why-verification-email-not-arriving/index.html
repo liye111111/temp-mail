@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>確認メールが届かない理由 — 実践チェックリスト — GetOpenInbox</title>
+  <meta name="description" content="確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/developers/why-verification-email-not-arriving/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="確認メールが届かない理由 — 実践チェックリスト — GetOpenInbox">
+  <meta property="og:description" content="確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。">
+  <meta property="og:url" content="https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"確認メールが届かない理由 — 実践チェックリスト","description":"確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"開発者向け","item":"https://getopeninbox.com/ja/developers/"},{"@type":"ListItem","position":3,"name":"確認メールが届かない理由 — 実践チェックリスト","item":"https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/"}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/developers/">開発者向け</a><a href="/ja/tools/">ツール</a><a href="/ja/guides/">ガイド</a><a href="/ja/comparisons/">比較</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/developers/">開発者向け</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">開発者向け</span><h1>確認メールが届かない理由 — 実践チェックリスト</h1><p class="dek">確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。</p><time datetime="2026-11-30">更新日 2026-11-30</time></header>
+    <div class="article-body"><p><strong>確認メールが届かない</strong>ときは、多くの場合、宛先の誤り、遅延や延期、迷惑メール判定、送信側の認証問題、使い捨てドメインの拒否、一時受信箱の期限切れといった日常的な原因です。メール基盤が壊れていると決めつける前に、次のチェックリストを順に確認してください。</p>
+<h2>すばやい切り分け</h2>
+<ol>
+<li>受信アドレスを正確に確認する（誤入力・古いクリップボードに注意）。</li>
+<li>数分待つ。確認メールはキューやレート制限で遅れることがあります。</li>
+<li>迷惑メール／ジャンク、プロモーション類のタブを確認する。</li>
+<li>アプリが実際に送信をキューしたか（サーバーログ、配信ダッシュボード、Webhook）を確認する。</li>
+<li>使い捨てアドレスを使う場合、フォームが受理したか、黙って拒否していないかを確認する。</li>
+<li>GetOpenInboxでは<strong>約10分のセッション</strong>が有効かを確認する。期限切れの受信箱は待ち続けません。</li>
+</ol>
+<h2>原因1：宛先やコピーのミス</h2>
+<p>最も多い失敗は、見ている受信箱と違うアドレスへ送ることです。アドレスを一度コピーしてフォームに貼り、文字単位で照合してください。一時受信箱を再生成すると<strong>新しい</strong>アドレスになり、古い確認メールは追従しません。</p>
+<h2>原因2：遅延・延期・レート制限</h2>
+<p>SMTP受信側は一時失敗（<code>4xx</code>）で延期でき、トランザクション配信もバーストをキューすることがあります。1〜2分届かないだけでは失敗の証明になりません。遅延が多い環境では、短い一時受信箱が届く前に切れることがあります。<a href="/ja/guides/how-long-does-temporary-email-last/">一時メールの有効期間</a>を参照してください。</p>
+<h2>原因3：迷惑メールとコンテンツフィルタ</h2>
+<p>本文、リンク、送信量、評判で分類されます。攻撃的なURLやブランド不一致の確認メールは、配信成功でも迷惑フォルダに入り得ます。同じテンプレートが恒久メールに届くかチームで確認し、テスト送信に本番の秘密を入れないでください。</p>
+<h2>原因4：SPF・DKIM・DMARCの失敗</h2>
+<p>受信側は<a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">SPF</a>、<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">DKIM</a>、<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">DMARC</a>で送信認可を評価します。DNS誤り、未署名、ドメイン整合の破綻は到達や受信トレイ配置を下げ得ます。サンプルが届いたら<a href="/ja/tools/email-header-analyzer/">メールヘッダー解析</a>（貼り付けまたは受信）で<code>Authentication-Results</code>を確認し、<a href="/ja/developers/spf-dkim-dmarc-email-headers/">SPF・DKIM・DMARCの読み方</a>を参照してください。passでも安全の証明にはなりません。</p>
+<h2>原因5：登録時の使い捨てドメイン拒否</h2>
+<p>一部の製品は、メールを送る前に既知の一時ドメインを拒否します。SMTP失敗ではなくポリシー制御です。<a href="/ja/guides/how-websites-detect-temporary-email/">サイトは一時メールをどう検出するか</a>を参照し、使い捨てを弾くアプリのQAでは許可リストやチーム管理のメールを使ってください。</p>
+<h2>原因6：一時受信箱セッションの期限切れ</h2>
+<p>GetOpenInboxのセッションは約<strong>10分</strong>です。送信が遅い、またはタブを放置すると、確認メールより先に切れます。新しい<a href="/ja/">一時受信箱</a>を作り、タイマー内に再送し、低リスクなテストデータだけを使ってください。期限後の復旧はありません。</p>
+<h2>開発者／QAチェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th>確認</th>
+<th>「良い」状態</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>宛先</td>
+<td>開いている受信箱と完全一致</td>
+</tr>
+<tr>
+<td>アプリ送信経路</td>
+<td>ログまたは配信イベントが受理を示す</td>
+</tr>
+<tr>
+<td>タイミング</td>
+<td>セッション有効中に届く</td>
+</tr>
+<tr>
+<td>迷惑メール</td>
+<td>ジャンク等を確認しテンプレートを見直す</td>
+</tr>
+<tr>
+<td>認証</td>
+<td>届いたサンプルでSPF/DKIM/DMARCを理解している</td>
+</tr>
+<tr>
+<td>ポリシー</td>
+<td>サイトがドメインを受理（黙った使い捨て拒否ではない）</td>
+</tr>
+</tbody></table>
+<p>一時受信箱は<strong>手動・探索的</strong>確認向けであり、全世界での到達性の証明ではありません。詳細は<a href="/ja/developers/temporary-email-for-testing/">テスト用一時メール</a>を参照してください。</p>
+<h2>GetOpenInboxでできること</h2>
+<ul>
+<li>個人アドレスを晒さず短寿命の確認メールを受け取る</li>
+<li>受信メールの認証結果と生ヘッダーを確認する、または他のメールボックスから<a href="/ja/tools/email-header-analyzer/">ヘッダーを貼り付ける</a></li>
+<li>ステージングで配信信号の読み方を練習する</li>
+</ul>
+<p>第三者サイトでの受理、Gmail/Outlookでの受信トレイ配置、完全な匿名性、期限後の復旧は約束しません。銀行・医療・パスワード復旧・継続が必要なアカウントには使わないでください。</p>
+<h2>次のステップ</h2>
+<ol>
+<li>使い捨てを受理し、約10分以内に終えられるときだけ<a href="/ja/">一時受信箱</a>を開く</li>
+<li>他で届いたが内容がおかしいときは<a href="/ja/tools/email-header-analyzer/">ヘッダーを解析</a>する</li>
+<li>認証が壊れているなら先にDNS／署名を直す</li>
+</ol>
+<h2>参考</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc5321/" rel="noopener noreferrer">RFC 5321</a>、<a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">RFC 7208</a>、<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">RFC 6376</a>、<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">RFC 9989</a>、<a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a></li>
+<li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a></li>
+</ul>
+</div>
+    
+  </article>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/developers/temporary-email-for-testing/">テスト用一時メール：開発者とQAの実践ガイド</a></li><li><a href="/ja/tools/email-header-analyzer/">メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース</a></li><li><a href="/ja/developers/spf-dkim-dmarc-email-headers/">メールヘッダーのSPF・DKIM・DMARC結果の読み方</a></li><li><a href="/ja/guides/how-websites-detect-temporary-email/">サイトは一時メールをどう検出する？登録が拒否される理由</a></li><li><a href="/ja/guides/how-long-does-temporary-email-last/">一時メールはどのくらい使えますか？</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  
+</body>
+</html>

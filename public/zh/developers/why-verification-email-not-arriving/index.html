@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>验证邮件为什么收不到？实用排查清单 — GetOpenInbox</title>
+  <meta name="description" content="排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/developers/why-verification-email-not-arriving/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="验证邮件为什么收不到？实用排查清单 — GetOpenInbox">
+  <meta property="og:description" content="排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"验证邮件为什么收不到？实用排查清单","description":"排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"开发者","item":"https://getopeninbox.com/zh/developers/"},{"@type":"ListItem","position":3,"name":"验证邮件为什么收不到？实用排查清单","item":"https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/"}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/developers/">开发者</a><a href="/zh/tools/">工具</a><a href="/zh/guides/">指南</a><a href="/zh/comparisons/">对比</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/developers/">开发者</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">开发者</span><h1>验证邮件为什么收不到？实用排查清单</h1><p class="dek">排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。</p><time datetime="2026-11-30">更新于 2026-11-30</time></header>
+    <div class="article-body"><p><strong>验证邮件收不到</strong>时，通常是平凡原因：地址写错、延迟或延期、进了垃圾邮件、发件认证有问题、一次性域名被拒，或——在临时收件箱上——会话已过期。在断定邮件系统坏掉之前，先按下面清单排查。</p>
+<h2>快速分流</h2>
+<ol>
+<li>核对收件地址是否完全正确（避免笔误和过期剪贴板）。</li>
+<li>等待几分钟；许多服务会排队或限速确认邮件。</li>
+<li>检查垃圾箱/垃圾邮件，以及「推广」等分类。</li>
+<li>确认应用确实已排队发送（服务器日志、邮件服务控制台、Webhook）。</li>
+<li>若使用一次性地址，确认表单是<strong>接受了</strong>还是静默拒绝。</li>
+<li>在 GetOpenInbox 上确认<strong>约 10 分钟会话</strong>仍有效；过期收件箱不会继续等待邮件。</li>
+</ol>
+<h2>原因 1：地址或复制错误</h2>
+<p>最常见失败是发到了与你正在查看的收件箱不同的地址。复制一次、粘贴到表单，再逐字符核对。重新生成临时收件箱会得到<strong>新</strong>地址，旧确认信不会跟过来。</p>
+<h2>原因 2：延迟、延期与限速</h2>
+<p>SMTP 接收方可因临时失败（<code>4xx</code>）延期，事务邮件服务也常把突发流量排队。一两分钟未到并不等于失败。若环境经常延迟，短时临时收件箱可能在邮件到达前过期——见<a href="/zh/guides/how-long-does-temporary-email-last/">临时邮箱能用多久</a>。</p>
+<h2>原因 3：垃圾邮件与内容过滤</h2>
+<p>提供商按内容、链接、发送量与信誉分类。带攻击性 URL、品牌不一致或类似群发特征的验证信，即便投递成功也可能进垃圾箱。请让同事用永久邮箱试同一模板，测试发送勿夹带生产密钥。</p>
+<h2>原因 4：SPF、DKIM、DMARC 失败</h2>
+<p>接收方用 <a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">SPF</a>、<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">DKIM</a>、<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">DMARC</a> 评估发送授权。DNS 配错、未签名或域名对齐失败会降低收件箱投放甚至导致拒收。当<strong>确实收到</strong>样本时，用<a href="/zh/tools/email-header-analyzer/">邮件头分析器</a>（粘贴或收信）查看 <code>Authentication-Results</code>，并阅读<a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读 SPF、DKIM、DMARC</a>。通过仍<strong>不等于</strong>邮件安全。</p>
+<h2>原因 5：注册时拦截一次性域名</h2>
+<p>有些产品在发信前就拒绝已知临时域名，用户（或测试者）永远收不到信，因为流程已中止。这是策略控制，不是 SMTP 失败。见<a href="/zh/guides/how-websites-detect-temporary-email/">网站如何检测临时邮箱</a>。对明确拦截一次性邮箱的应用做 QA 时，请用白名单或团队自有邮箱，而不是换另一个一次性域名。</p>
+<h2>原因 6：临时收件会话过期</h2>
+<p>GetOpenInbox 会话约 <strong>10 分钟</strong>。若应用发送慢，或标签页闲置，收件箱可能在验证信到达前过期。请新建<a href="/zh/">临时收件箱</a>，在计时内重发，并只用非敏感测试数据。过期邮件不可恢复。</p>
+<h2>开发者 / QA 清单</h2>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>「正常」表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>收件人</td>
+<td>与打开的收件箱完全一致</td>
+</tr>
+<tr>
+<td>应用发送路径</td>
+<td>日志或服务商事件显示已接受发送</td>
+</tr>
+<tr>
+<td>时机</td>
+<td>会话仍有效时到达</td>
+</tr>
+<tr>
+<td>垃圾邮件</td>
+<td>已查垃圾箱等，并复查模板</td>
+</tr>
+<tr>
+<td>认证</td>
+<td>已对收到的样本理解 SPF/DKIM/DMARC</td>
+</tr>
+<tr>
+<td>策略</td>
+<td>站点接受了该域名（非静默一次性拦截）</td>
+</tr>
+</tbody></table>
+<p>临时收件箱适合<strong>手动与探索性</strong>检查，不能证明全球可达。更多见<a href="/zh/developers/temporary-email-for-testing/">用于测试的临时邮箱</a>。</p>
+<h2>GetOpenInbox 能帮什么</h2>
+<ul>
+<li>在不暴露个人地址的情况下接收短时验证信</li>
+<li>查看收到邮件的认证结果与原始邮件头，或从其他邮箱<a href="/zh/tools/email-header-analyzer/">粘贴邮件头</a></li>
+<li>在预发环境练习阅读投递信号</li>
+</ul>
+<p>不保证第三方受理、Gmail/Outlook 收件箱投放、完全匿名或过期后找回。勿用于银行、医疗、密码找回或必须长期保留的账户。</p>
+<h2>下一步</h2>
+<ol>
+<li>仅当流程接受一次性地址且能在约 10 分钟内完成时，再<a href="/zh/">打开临时收件箱</a></li>
+<li>若邮件在别处到达但内容异常，<a href="/zh/tools/email-header-analyzer/">分析邮件头</a></li>
+<li>若认证看起来坏了，先修 DNS/签名</li>
+</ol>
+<h2>参考</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc5321/" rel="noopener noreferrer">RFC 5321</a>、<a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">RFC 7208</a>、<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">RFC 6376</a>、<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">RFC 9989</a>、<a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a></li>
+<li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a></li>
+</ul>
+</div>
+    
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/developers/temporary-email-for-testing/">用于测试的临时邮箱：开发与 QA 实用指南</a></li><li><a href="/zh/tools/email-header-analyzer/">在线邮件头分析器 — SPF、DKIM、DMARC 与原始源码</a></li><li><a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读邮件头中的 SPF、DKIM 和 DMARC</a></li><li><a href="/zh/guides/how-websites-detect-temporary-email/">网站如何检测临时邮箱？注册为何会被拒绝</a></li><li><a href="/zh/guides/how-long-does-temporary-email-last/">临时邮箱能用多久？</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  
+</body>
+</html>
