@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPF、DKIM、DMARC 检查器 — 含 MX 查询 — GetOpenInbox</title>
+  <meta name="description" content="在浏览器检查域名的 SPF、DKIM、DMARC 与 MX DNS 记录。仅为配置信号，不是邮件安全裁决。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="SPF、DKIM、DMARC 检查器 — 含 MX 查询 — GetOpenInbox">
+  <meta property="og:description" content="在浏览器检查域名的 SPF、DKIM、DMARC 与 MX DNS 记录。仅为配置信号，不是邮件安全裁决。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"SPF、DKIM、DMARC 检查器 — 含 MX 查询","description":"在浏览器检查域名的 SPF、DKIM、DMARC 与 MX DNS 记录。仅为配置信号，不是邮件安全裁决。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"SPF、DKIM、DMARC 检查器 — 含 MX 查询","item":"https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个 SPF / DKIM / DMARC 检查器会验证什么？","acceptedAnswer":{"@type":"Answer","text":"查询 MX、SPF（TXT）、DMARC（_dmarc TXT）与 DKIM（selector._domainkey TXT）等公开 DNS。说明的是已发布配置，不会对某一封邮件重新做认证。"}},{"@type":"Question","name":"有效的 SPF 或 DMARC 能证明邮件安全吗？","acceptedAnswer":{"@type":"Answer","text":"不能。DNS 认证记录描述发送策略，不能证明正文无害，也不能证明品牌可信。"}},{"@type":"Question","name":"为什么需要 DKIM selector？","acceptedAnswer":{"@type":"Answer","text":"DKIM 公钥发布在 selector._domainkey.domain。留空会尝试常见 selector；查特定密钥时，请复制 DKIM-Signature 的 s= 值。"}},{"@type":"Question","name":"DNS 查询发往哪里？","acceptedAnswer":{"@type":"Answer","text":"在浏览器内通过 Cloudflare DNS-over-HTTPS 发起。被查域名对该解析器可见。GetOpenInbox 不保存查询历史。"}},{"@type":"Question","name":"与邮件头分析器有何不同？","acceptedAnswer":{"@type":"Answer","text":"本工具检查域名 DNS。邮件头分析器读取粘贴或收到的邮件中的 Authentication-Results 与投递路径——某一通真实投递的接收方报告。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>SPF、DKIM、DMARC 检查器 — 含 MX 查询</h1><p class="dek">在浏览器检查域名的 SPF、DKIM、DMARC 与 MX DNS 记录。仅为配置信号，不是邮件安全裁决。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="domain-auth-checker-app" class="header-analyzer-mount" aria-live="polite"></div><p>使用本 <strong>SPF、DKIM、DMARC 检查器</strong>查看发送域发布的 <strong>DNS 记录</strong>，并附带 <strong>MX</strong> 以了解邮件应收往何处。查询在浏览器内通过 DNS-over-HTTPS 完成。公开记录只是<strong>配置信号</strong>：不能证明任何邮件安全，也不能替代<a href="/zh/tools/email-header-analyzer/">真实投递上的 Authentication-Results</a>。</p>
+<h2>如何输入</h2>
+<ol>
+<li>输入根域或邮件域（例如 <code>example.com</code>）。也可输入邮箱，仅使用域名部分。</li>
+<li>可选填写 DKIM selector（<code>DKIM-Signature</code> 的 <code>s=</code>）。留空则尝试常见 selector。</li>
+<li>选择<strong>检查记录</strong>。</li>
+</ol>
+<h2>报告含义</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>DNS 名称</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MX</td>
+<td><code>example.com</code> MX</td>
+<td>接收邮件交换主机与优先级</td>
+</tr>
+<tr>
+<td>SPF</td>
+<td>以 <code>v=spf1</code> 开头的 TXT</td>
+<td>信封域的授权发送方（<a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">RFC 7208</a>）</td>
+</tr>
+<tr>
+<td>DKIM</td>
+<td><code>selector._domainkey.example.com</code> TXT</td>
+<td>验签用公钥（<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">RFC 6376</a>）</td>
+</tr>
+<tr>
+<td>DMARC</td>
+<td><code>_dmarc.example.com</code> TXT（<code>v=DMARC1</code>）</td>
+<td>可见 From 域的策略与对齐（<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">RFC 9989</a>）</td>
+</tr>
+</tbody></table>
+<p>SPF 部分还会统计已发布记录上的 <strong>会产生 DNS 查询的机制</strong>（<code>include</code>、<code>a</code>、<code>mx</code>、<code>ptr</code>、<code>exists</code>、<code>redirect</code>）。接收方评估时最多 <strong>10 次</strong>；本工具不会完整递归每个 include。</p>
+<h2>结果怎么用</h2>
+<ul>
+<li>实际发信域<strong>缺少 SPF 或 DMARC</strong>，通常表示策略信号偏弱，或你查错了域（品牌域 vs 邮件子域）。</li>
+<li><strong>找不到 DKIM</strong> 多半是 selector 不对。从真实邮件复制 <code>s=</code> 再查。</li>
+<li>DMARC <code>p=none</code> 多为监控；<code>quarantine</code>/<code>reject</code> 更强，但仍不保证进收件箱。</li>
+<li>DNS 看起来正常后，向<a href="/zh/">临时收件箱</a>发测试信，或<a href="/zh/tools/email-header-analyzer/">粘贴邮件头</a>，查看接收方对该次投递的评分。</li>
+</ul>
+<h2>限制</h2>
+<ul>
+<li>不模拟完整 SMTP 或垃圾邮件过滤。</li>
+<li>不能证明无法钓鱼；被攻陷但仍通过认证的账户仍可能发有害邮件。</li>
+<li>深层 SPF 树需要运维人工复核。</li>
+<li>黑名单、BIMI、MTA-STS、TLS-RPT 不在本页范围。</li>
+</ul>
+<p>解读收信 pass/fail 请看<a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何阅读 SPF、DKIM、DMARC 结果</a>与<a href="/zh/developers/analyze-email-headers/">逐步分析邮件头</a>。</p>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>这个 SPF / DKIM / DMARC 检查器会验证什么？</summary><p>查询 MX、SPF（TXT）、DMARC（_dmarc TXT）与 DKIM（selector._domainkey TXT）等公开 DNS。说明的是已发布配置，不会对某一封邮件重新做认证。</p></details><details><summary>有效的 SPF 或 DMARC 能证明邮件安全吗？</summary><p>不能。DNS 认证记录描述发送策略，不能证明正文无害，也不能证明品牌可信。</p></details><details><summary>为什么需要 DKIM selector？</summary><p>DKIM 公钥发布在 selector._domainkey.domain。留空会尝试常见 selector；查特定密钥时，请复制 DKIM-Signature 的 s= 值。</p></details><details><summary>DNS 查询发往哪里？</summary><p>在浏览器内通过 Cloudflare DNS-over-HTTPS 发起。被查域名对该解析器可见。GetOpenInbox 不保存查询历史。</p></details><details><summary>与邮件头分析器有何不同？</summary><p>本工具检查域名 DNS。邮件头分析器读取粘贴或收到的邮件中的 Authentication-Results 与投递路径——某一通真实投递的接收方报告。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/email-header-analyzer/">在线邮件头分析器 — SPF、DKIM、DMARC 与原始源码</a></li><li><a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读邮件头中的 SPF、DKIM 和 DMARC</a></li><li><a href="/zh/developers/analyze-email-headers/">如何逐步分析邮件头</a></li><li><a href="/zh/developers/temporary-email-for-testing/">用于测试的临时邮箱：开发与 QA 实用指南</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/domain-auth-checker.min.js" defer></script>
+</body>
+</html>

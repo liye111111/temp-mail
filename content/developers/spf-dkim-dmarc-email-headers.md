@@ -12,6 +12,7 @@ keywords:
   - SPF DKIM DMARC results
 draft: false
 related:
+  - spf-dkim-dmarc-checker
   - email-header-analyzer
   - analyze-email-headers
   - temporary-email-for-testing
@@ -47,7 +48,7 @@ DMARC evaluates whether an SPF-authenticated or DKIM-signing domain aligns with 
 | `temperror` | A temporary evaluation problem occurred | May succeed when retried |
 | `permerror` | The published configuration cannot be evaluated correctly | Domain owner may need to fix DNS |
 
-Use [email header analysis](/developers/analyze-email-headers/) to evaluate routing, identity, links, and context around these results. GetOpenInbox displays authentication results reported in received headers; it does not guarantee that a passing message is trustworthy.
+Use [email header analysis](/developers/analyze-email-headers/) to evaluate routing, identity, links, and context around these results. To inspect what a sending domain publishes in DNS before you send a test message, use the [SPF, DKIM & DMARC checker](/tools/spf-dkim-dmarc-checker/). GetOpenInbox displays authentication results reported in received headers; it does not guarantee that a passing message is trustworthy.
 
 ## References
 

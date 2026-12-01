@@ -81,7 +81,7 @@
 <td>Domain owner may need to fix DNS</td>
 </tr>
 </tbody></table>
-<p>Use <a href="/developers/analyze-email-headers/">email header analysis</a> to evaluate routing, identity, links, and context around these results. GetOpenInbox displays authentication results reported in received headers; it does not guarantee that a passing message is trustworthy.</p>
+<p>Use <a href="/developers/analyze-email-headers/">email header analysis</a> to evaluate routing, identity, links, and context around these results. To inspect what a sending domain publishes in DNS before you send a test message, use the <a href="/tools/spf-dkim-dmarc-checker/">SPF, DKIM &amp; DMARC checker</a>. GetOpenInbox displays authentication results reported in received headers; it does not guarantee that a passing message is trustworthy.</p>
 <h2>References</h2>
 <ul>
 <li><a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">RFC 7208: Sender Policy Framework (SPF)</a> — authorization of sending hosts for envelope domains.</li>
@@ -92,7 +92,7 @@
 </div>
     <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>Does SPF passing mean an email is safe?</summary><p>No. SPF validates an authorized sending path for an envelope domain. It does not judge message content or the sender&#39;s intent.</p></details><details><summary>Can DMARC pass when SPF fails?</summary><p>Yes. DMARC can pass when either aligned SPF or aligned DKIM passes, subject to the domain&#39;s alignment policy.</p></details></section>
   </article>
-  <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/email-header-analyzer/">Email Header Analyzer Online — SPF, DKIM, DMARC &amp; Raw Source</a></li><li><a href="/developers/analyze-email-headers/">How to Analyze an Email Header Step by Step</a></li><li><a href="/developers/temporary-email-for-testing/">Temporary Email for Testing: A Practical Guide for Developers and QA</a></li></ul></aside>
+  <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/spf-dkim-dmarc-checker/">SPF, DKIM &amp; DMARC Checker — Plus MX Lookup</a></li><li><a href="/tools/email-header-analyzer/">Email Header Analyzer Online — SPF, DKIM, DMARC &amp; Raw Source</a></li><li><a href="/developers/analyze-email-headers/">How to Analyze an Email Header Step by Step</a></li><li><a href="/developers/temporary-email-for-testing/">Temporary Email for Testing: A Practical Guide for Developers and QA</a></li></ul></aside>
 </main>
 
   <footer class="site-footer"><p>GetOpenInbox provides temporary email for low-risk, short-term use.</p><a href="/">Create a temporary inbox</a></footer>

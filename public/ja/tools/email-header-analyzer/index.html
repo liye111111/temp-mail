@@ -99,7 +99,7 @@
 <p>解釈は<a href="/ja/developers/spf-dkim-dmarc-email-headers/">SPF・DKIM・DMARCの結果の読み方</a>と<a href="/ja/developers/analyze-email-headers/">メールヘッダー分析の手順</a>を参照してください。</p>
 <h2>この解析ツールがしないこと</h2>
 <ul>
-<li>貼り付けヘッダーに対するインターネット上のライブDNS/SPF再照会はしません。貼り付けられた<code>Authentication-Results</code>を読みます。</li>
+<li>貼り付けヘッダーに対するインターネット上のライブDNS/SPF再照会はしません。貼り付けられた<code>Authentication-Results</code>を読みます。公開DNSは<a href="/ja/tools/spf-dkim-dmarc-checker/">SPF・DKIM・DMARCチェッカー</a>を使ってください。</li>
 <li>第三者アカウントのスキャン、メールボックス横断、SMTPポート探査はしません。</li>
 <li>メールが安全・正当・フィッシング無しであることを保証しません。</li>
 <li>インシデント対応や完全なフォレンジックの代替にはなりません。</li>
@@ -123,7 +123,7 @@
 </div>
     <section class="article-faq"><h2>よくある質問</h2><details><summary>GetOpenInboxでメールヘッダーをどう解析しますか？</summary><p>このページの解析欄にヘッダー全体（またはメッセージのソース）を貼り付けるか、一時受信箱を作成してテストメールを受信し、認証レポートと生ソースを確認します。</p></details><details><summary>他のメールボックスから貼り付けたヘッダーも解析できますか？</summary><p>はい。このページでは貼り付けヘッダーをブラウザー内で解析し、既定ではアップロードしません。一時受信箱でテストメールを受信して調べることもできます。</p></details><details><summary>解析結果はメールが安全だと証明しますか？</summary><p>いいえ。よくある技術信号と警告を説明するだけで、自動ヘッダーチェックが送信者の身元や無害な内容を保証することはありません。</p></details><details><summary>解析を終えるまでにどのくらい時間がありますか？</summary><p>貼り付け解析はローカル実行で受信箱タイマーはありません。一時受信箱のセッションは約30分です。期限前に終わらない場合は新しいアドレスを作成してください。</p></details><details><summary>正当なメールでもSPFが失敗することがあるのはなぜ？</summary><p>転送、共有送信インフラ、一時的なDNS問題などで、元メッセージが正当でもSPFが失敗し得ます。結論を出す前に評価されたドメインと整合性を確認してください。</p></details></section>
   </article>
-  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/developers/analyze-email-headers/">メールヘッダーを分析する手順</a></li><li><a href="/ja/developers/spf-dkim-dmarc-email-headers/">メールヘッダーのSPF・DKIM・DMARC結果の読み方</a></li><li><a href="/ja/developers/temporary-email-for-testing/">テスト用一時メール：開発者とQAの実践ガイド</a></li></ul></aside>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/spf-dkim-dmarc-checker/">SPF・DKIM・DMARCチェッカー — MX照会つき</a></li><li><a href="/ja/developers/analyze-email-headers/">メールヘッダーを分析する手順</a></li><li><a href="/ja/developers/spf-dkim-dmarc-email-headers/">メールヘッダーのSPF・DKIM・DMARC結果の読み方</a></li><li><a href="/ja/developers/temporary-email-for-testing/">テスト用一時メール：開発者とQAの実践ガイド</a></li></ul></aside>
 </main>
 
   <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>

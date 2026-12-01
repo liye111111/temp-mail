@@ -14,6 +14,7 @@ keywords:
   - check email headers
 draft: false
 related:
+  - spf-dkim-dmarc-checker
   - analyze-email-headers
   - spf-dkim-dmarc-email-headers
   - temporary-email-for-testing
@@ -74,7 +75,7 @@ For interpretation details, read [How to Read SPF, DKIM, and DMARC Results](/dev
 
 ## What this analyzer does not do
 
-- It does **not** re-run live DNS/SPF lookups against the public internet for pasted headers; it reads results already present in the pasted `Authentication-Results`.
+- It does **not** re-run live DNS/SPF lookups against the public internet for pasted headers; it reads results already present in the pasted `Authentication-Results`. Use the [SPF, DKIM & DMARC checker](/tools/spf-dkim-dmarc-checker/) for published DNS records.
 - It does **not** scan third-party accounts, crawl mailboxes, or probe SMTP ports.
 - It does **not** guarantee that a message is safe, legitimate, or free of phishing.
 - It does **not** replace incident-response tooling or a full forensic review.

@@ -99,7 +99,7 @@
 <p>解读请参阅<a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何阅读 SPF、DKIM、DMARC 结果</a>与<a href="/zh/developers/analyze-email-headers/">逐步分析邮件头</a>。</p>
 <h2>本分析器不会做的事</h2>
 <ul>
-<li>不对粘贴邮件头做公网实时 DNS/SPF 重查；只读取粘贴内容中已有的 <code>Authentication-Results</code>。</li>
+<li>不对粘贴邮件头做公网实时 DNS/SPF 重查；只读取粘贴内容中已有的 <code>Authentication-Results</code>。公开 DNS 请用 <a href="/zh/tools/spf-dkim-dmarc-checker/">SPF、DKIM、DMARC 检查器</a>。</li>
 <li>不扫描第三方账户、不遍历邮箱、不探测 SMTP 端口。</li>
 <li>不保证邮件安全、合法或无钓鱼。</li>
 <li>不能替代应急响应工具或完整取证。</li>
@@ -124,7 +124,7 @@
 </div>
     <section class="article-faq"><h2>常见问题</h2><details><summary>如何用 GetOpenInbox 分析邮件头？</summary><p>将完整邮件头（或「显示原始邮件」全文）粘贴到本页分析框，或创建临时收件箱、发送测试邮件后查看认证报告与原始源码。</p></details><details><summary>GetOpenInbox 能分析从其他邮箱粘贴的邮件头吗？</summary><p>可以。本页在浏览器内解析粘贴的邮件头，默认不上传。也可以用临时收件箱接收测试邮件后再查看。</p></details><details><summary>分析器能证明邮件安全吗？</summary><p>不能。它只解释常见技术信号与警告；任何自动邮件头检查都无法保证发件人身份或内容无害。</p></details><details><summary>我有多长时间完成分析？</summary><p>粘贴分析在本地运行，没有收件箱计时。临时收件箱会话约 30 分钟；若计时结束前未完成，请新建地址。</p></details><details><summary>为什么合法邮件也可能 SPF 失败？</summary><p>转发、共享发送基础设施或临时 DNS 问题，都可能让 SPF 失败，即便原始邮件合法。下结论前请先看被评估的域名与对齐情况。</p></details></section>
   </article>
-  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/developers/analyze-email-headers/">如何逐步分析邮件头</a></li><li><a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读邮件头中的 SPF、DKIM 和 DMARC</a></li><li><a href="/zh/developers/temporary-email-for-testing/">用于测试的临时邮箱：开发与 QA 实用指南</a></li></ul></aside>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/spf-dkim-dmarc-checker/">SPF、DKIM、DMARC 检查器 — 含 MX 查询</a></li><li><a href="/zh/developers/analyze-email-headers/">如何逐步分析邮件头</a></li><li><a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读邮件头中的 SPF、DKIM 和 DMARC</a></li><li><a href="/zh/developers/temporary-email-for-testing/">用于测试的临时邮箱：开发与 QA 实用指南</a></li></ul></aside>
 </main>
 
   <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>

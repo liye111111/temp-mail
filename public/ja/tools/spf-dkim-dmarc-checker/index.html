@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPF・DKIM・DMARCチェッカー — MX照会つき — GetOpenInbox</title>
+  <meta name="description" content="ブラウザーでドメインのSPF・DKIM・DMARC・MX DNSレコードを確認。設定信号であり、メール安全の証明ではありません。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="SPF・DKIM・DMARCチェッカー — MX照会つき — GetOpenInbox">
+  <meta property="og:description" content="ブラウザーでドメインのSPF・DKIM・DMARC・MX DNSレコードを確認。設定信号であり、メール安全の証明ではありません。">
+  <meta property="og:url" content="https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"SPF・DKIM・DMARCチェッカー — MX照会つき","description":"ブラウザーでドメインのSPF・DKIM・DMARC・MX DNSレコードを確認。設定信号であり、メール安全の証明ではありません。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://getopeninbox.com/ja/tools/"},{"@type":"ListItem","position":3,"name":"SPF・DKIM・DMARCチェッカー — MX照会つき","item":"https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"このSPF / DKIM / DMARCチェッカーは何を確認しますか？","acceptedAnswer":{"@type":"Answer","text":"MX、SPF（TXT）、DMARC（_dmarc TXT）、DKIM（selector._domainkey TXT）の公開DNSを照会します。公開設定の説明であり、特定メールの再認証ではありません。"}},{"@type":"Question","name":"有効なSPFやDMARCはメールが安全だと証明しますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。DNS認証レコードは送信ポリシーを示すだけで、本文が無害であることやブランドが信頼できることは証明しません。"}},{"@type":"Question","name":"なぜDKIMセレクタが必要ですか？","acceptedAnswer":{"@type":"Answer","text":"DKIM公開鍵は selector._domainkey.domain にあります。空欄なら一般的なセレクタを試します。特定鍵なら DKIM-Signature の s= をコピーしてください。"}},{"@type":"Question","name":"DNS照会はどこへ行きますか？","acceptedAnswer":{"@type":"Answer","text":"ブラウザーから Cloudflare DNS-over-HTTPS へ行います。照会ドメインはそのリゾルバに見えます。GetOpenInboxは照会履歴を保存しません。"}},{"@type":"Question","name":"メールヘッダー解析との違いは？","acceptedAnswer":{"@type":"Answer","text":"本ツールはドメインDNSを確認します。ヘッダー解析は貼り付けまたは受信メールの Authentication-Results と経路—ある一通の受信側報告—を読みます。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/tools/">ツール</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">ツール</span><h1>SPF・DKIM・DMARCチェッカー — MX照会つき</h1><p class="dek">ブラウザーでドメインのSPF・DKIM・DMARC・MX DNSレコードを確認。設定信号であり、メール安全の証明ではありません。</p><time datetime="2026-12-01">更新日 2026-12-01</time></header>
+    <div class="article-body"><div id="domain-auth-checker-app" class="header-analyzer-mount" aria-live="polite"></div><p>この<strong>SPF・DKIM・DMARCチェッカー</strong>は、送信ドメインが公開する<strong>DNSレコード</strong>と、受信先を示す<strong>MX</strong>を確認します。照会はブラウザー内のDNS-over-HTTPSです。公開レコードは<strong>設定の信号</strong>に過ぎず、メールの安全性の証明ではなく、<a href="/ja/tools/email-header-analyzer/">実配信の Authentication-Results</a>の代わりにもなりません。</p>
+<h2>入力手順</h2>
+<ol>
+<li>頂点またはメール用ドメイン（例: <code>example.com</code>）を入力します。メールアドレスでもドメイン部分だけを使います。</li>
+<li>任意でDKIMセレクタ（<code>DKIM-Signature</code>の<code>s=</code>）を入力。空欄なら一般的なセレクタを試します。</li>
+<li><strong>レコードを確認</strong>を選びます。</li>
+</ol>
+<h2>レポートの見方</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>DNS名</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MX</td>
+<td><code>example.com</code> MX</td>
+<td>受信メール交換ホストと優先度</td>
+</tr>
+<tr>
+<td>SPF</td>
+<td><code>v=spf1</code>で始まるTXT</td>
+<td>エンベロープドメインの送信許可（<a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">RFC 7208</a>）</td>
+</tr>
+<tr>
+<td>DKIM</td>
+<td><code>selector._domainkey.example.com</code> TXT</td>
+<td>署名検証用の公開鍵（<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">RFC 6376</a>）</td>
+</tr>
+<tr>
+<td>DMARC</td>
+<td><code>_dmarc.example.com</code> TXT（<code>v=DMARC1</code>）</td>
+<td>表示From向けの方針と整合（<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">RFC 9989</a>）</td>
+</tr>
+</tbody></table>
+<p>SPF欄は公開レコード上の<strong>DNS照会コスト機構</strong>（<code>include</code>、<code>a</code>、<code>mx</code>、<code>ptr</code>、<code>exists</code>、<code>redirect</code>）も数えます。受信側は評価中<strong>10回</strong>で止めます。本ツールは入れ子のincludeを完全再帰しません。</p>
+<h2>使い方の指針</h2>
+<ul>
+<li>送信するドメインで<strong>SPFやDMARCがない</strong>場合、ポリシー信号が弱い、または確認ドメインが違う可能性があります。</li>
+<li><strong>DKIMが見つからない</strong>ときはセレクタ違いが多いです。実メールの<code>s=</code>をコピーして再確認してください。</li>
+<li>DMARCの<code>p=none</code>は監視、<code>quarantine</code>/<code>reject</code>は強い方針ですが、受信トレイ配置は保証しません。</li>
+<li>DNSが整ったら<a href="/ja/">一時受信箱</a>へテスト送信するか、<a href="/ja/tools/email-header-analyzer/">ヘッダーを貼り付け</a>て実配信の評価を見てください。</li>
+</ul>
+<h2>制限</h2>
+<ul>
+<li>完全なSMTPやスパムフィルタの模擬はしません。</li>
+<li>フィッシング不可能の証明にはなりません。</li>
+<li>深いSPFツリーは運用者の追加確認が必要です。</li>
+<li>ブラックリスト、BIMI、MTA-STS、TLS-RPTは本ページの対象外です。</li>
+</ul>
+<p>受信メールのpass/failの読み方は<a href="/ja/developers/spf-dkim-dmarc-email-headers/">SPF・DKIM・DMARCの結果の読み方</a>と<a href="/ja/developers/analyze-email-headers/">ヘッダー分析の手順</a>を参照してください。</p>
+</div>
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>このSPF / DKIM / DMARCチェッカーは何を確認しますか？</summary><p>MX、SPF（TXT）、DMARC（_dmarc TXT）、DKIM（selector._domainkey TXT）の公開DNSを照会します。公開設定の説明であり、特定メールの再認証ではありません。</p></details><details><summary>有効なSPFやDMARCはメールが安全だと証明しますか？</summary><p>いいえ。DNS認証レコードは送信ポリシーを示すだけで、本文が無害であることやブランドが信頼できることは証明しません。</p></details><details><summary>なぜDKIMセレクタが必要ですか？</summary><p>DKIM公開鍵は selector._domainkey.domain にあります。空欄なら一般的なセレクタを試します。特定鍵なら DKIM-Signature の s= をコピーしてください。</p></details><details><summary>DNS照会はどこへ行きますか？</summary><p>ブラウザーから Cloudflare DNS-over-HTTPS へ行います。照会ドメインはそのリゾルバに見えます。GetOpenInboxは照会履歴を保存しません。</p></details><details><summary>メールヘッダー解析との違いは？</summary><p>本ツールはドメインDNSを確認します。ヘッダー解析は貼り付けまたは受信メールの Authentication-Results と経路—ある一通の受信側報告—を読みます。</p></details></section>
+  </article>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/email-header-analyzer/">メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース</a></li><li><a href="/ja/developers/spf-dkim-dmarc-email-headers/">メールヘッダーのSPF・DKIM・DMARC結果の読み方</a></li><li><a href="/ja/developers/analyze-email-headers/">メールヘッダーを分析する手順</a></li><li><a href="/ja/developers/temporary-email-for-testing/">テスト用一時メール：開発者とQAの実践ガイド</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/domain-auth-checker.min.js" defer></script>
+</body>
+</html>

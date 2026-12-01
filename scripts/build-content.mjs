@@ -80,7 +80,9 @@ for (const page of localizedPages) {
   const categoryPath = `${ui.prefix}/${page.category}/`;
   const toolWidget = page.slug === "email-header-analyzer"
     ? `<div id="header-analyzer-app" class="header-analyzer-mount" aria-live="polite"></div>`
-    : "";
+    : page.slug === "spf-dkim-dmarc-checker"
+      ? `<div id="domain-auth-checker-app" class="header-analyzer-mount" aria-live="polite"></div>`
+      : "";
   const articleBody = applyTemplate(articleTemplate, {
     HOME_PATH: `${ui.prefix}/`, HOME_LABEL: escapeHtml(ui.home), CATEGORY_LABEL: escapeHtml(categoryLabel), CATEGORY_PATH: categoryPath,
     TITLE: escapeHtml(page.title), DESCRIPTION: escapeHtml(page.description), UPDATED_LABEL: escapeHtml(ui.updated), UPDATED_AT: page.updatedAt,
@@ -96,7 +98,9 @@ for (const page of localizedPages) {
   const basePathname = englishPages.find((item) => item.slug === page.slug).pathname;
   const toolScripts = page.slug === "email-header-analyzer"
     ? `<script src="/header-analyzer.min.js" defer></script>`
-    : "";
+    : page.slug === "spf-dkim-dmarc-checker"
+      ? `<script src="/domain-auth-checker.min.js" defer></script>`
+      : "";
   const html = shell({
     title: `${page.title} — GetOpenInbox`,
     description: page.description,

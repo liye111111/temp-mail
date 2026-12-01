@@ -13,6 +13,7 @@ keywords:
 draft: false
 related:
   - email-header-analyzer
+  - spf-dkim-dmarc-checker
   - spf-dkim-dmarc-email-headers
   - temporary-email-for-testing
 faq:

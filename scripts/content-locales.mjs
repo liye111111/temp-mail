@@ -145,7 +145,7 @@ SPF・DKIM・DMARCは送信認可、署名、ドメイン整合について別�
 
 ## この解析ツールがしないこと
 
-- 貼り付けヘッダーに対するインターネット上のライブDNS/SPF再照会はしません。貼り付けられた\`Authentication-Results\`を読みます。
+- 貼り付けヘッダーに対するインターネット上のライブDNS/SPF再照会はしません。貼り付けられた\`Authentication-Results\`を読みます。公開DNSは[SPF・DKIM・DMARCチェッカー](/ja/tools/spf-dkim-dmarc-checker/)を使ってください。
 - 第三者アカウントのスキャン、メールボックス横断、SMTPポート探査はしません。
 - メールが安全・正当・フィッシング無しであることを保証しません。
 - インシデント対応や完全なフォレンジックの代替にはなりません。
@@ -169,6 +169,46 @@ SPF・DKIM・DMARCは送信認可、署名、ドメイン整合について別�
 - [RFC 5322](https://www.rfc-editor.org/info/rfc5322/)、[RFC 8601](https://www.rfc-editor.org/info/rfc8601/)、[RFC 7208](https://www.rfc-editor.org/info/rfc7208/)、[RFC 6376](https://www.rfc-editor.org/info/rfc6376/)、[RFC 9989](https://www.rfc-editor.org/info/rfc9989/)
 - [CISA Secure Our World](https://www.cisa.gov/secure-our-world)
 - [Cloudflare Email Routing](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/)` },
+    "spf-dkim-dmarc-checker": { title: "SPF・DKIM・DMARCチェッカー — MX照会つき", description: "ブラウザーでドメインのSPF・DKIM・DMARC・MX DNSレコードを確認。設定信号であり、メール安全の証明ではありません。", faq: [
+      { question: "このSPF / DKIM / DMARCチェッカーは何を確認しますか？", answer: "MX、SPF（TXT）、DMARC（_dmarc TXT）、DKIM（selector._domainkey TXT）の公開DNSを照会します。公開設定の説明であり、特定メールの再認証ではありません。" },
+      { question: "有効なSPFやDMARCはメールが安全だと証明しますか？", answer: "いいえ。DNS認証レコードは送信ポリシーを示すだけで、本文が無害であることやブランドが信頼できることは証明しません。" },
+      { question: "なぜDKIMセレクタが必要ですか？", answer: "DKIM公開鍵は selector._domainkey.domain にあります。空欄なら一般的なセレクタを試します。特定鍵なら DKIM-Signature の s= をコピーしてください。" },
+      { question: "DNS照会はどこへ行きますか？", answer: "ブラウザーから Cloudflare DNS-over-HTTPS へ行います。照会ドメインはそのリゾルバに見えます。GetOpenInboxは照会履歴を保存しません。" },
+      { question: "メールヘッダー解析との違いは？", answer: "本ツールはドメインDNSを確認します。ヘッダー解析は貼り付けまたは受信メールの Authentication-Results と経路—ある一通の受信側報告—を読みます。" },
+    ], body: `この**SPF・DKIM・DMARCチェッカー**は、送信ドメインが公開する**DNSレコード**と、受信先を示す**MX**を確認します。照会はブラウザー内のDNS-over-HTTPSです。公開レコードは**設定の信号**に過ぎず、メールの安全性の証明ではなく、[実配信の Authentication-Results](/ja/tools/email-header-analyzer/)の代わりにもなりません。
+
+## 入力手順
+
+1. 頂点またはメール用ドメイン（例: \`example.com\`）を入力します。メールアドレスでもドメイン部分だけを使います。
+2. 任意でDKIMセレクタ（\`DKIM-Signature\`の\`s=\`）を入力。空欄なら一般的なセレクタを試します。
+3. **レコードを確認**を選びます。
+
+## レポートの見方
+
+| 項目 | DNS名 | 意味 |
+| --- | --- | --- |
+| MX | \`example.com\` MX | 受信メール交換ホストと優先度 |
+| SPF | \`v=spf1\`で始まるTXT | エンベロープドメインの送信許可（[RFC 7208](https://www.rfc-editor.org/info/rfc7208/)） |
+| DKIM | \`selector._domainkey.example.com\` TXT | 署名検証用の公開鍵（[RFC 6376](https://www.rfc-editor.org/info/rfc6376/)） |
+| DMARC | \`_dmarc.example.com\` TXT（\`v=DMARC1\`） | 表示From向けの方針と整合（[RFC 9989](https://www.rfc-editor.org/info/rfc9989/)） |
+
+SPF欄は公開レコード上の**DNS照会コスト機構**（\`include\`、\`a\`、\`mx\`、\`ptr\`、\`exists\`、\`redirect\`）も数えます。受信側は評価中**10回**で止めます。本ツールは入れ子のincludeを完全再帰しません。
+
+## 使い方の指針
+
+- 送信するドメインで**SPFやDMARCがない**場合、ポリシー信号が弱い、または確認ドメインが違う可能性があります。
+- **DKIMが見つからない**ときはセレクタ違いが多いです。実メールの\`s=\`をコピーして再確認してください。
+- DMARCの\`p=none\`は監視、\`quarantine\`/\`reject\`は強い方針ですが、受信トレイ配置は保証しません。
+- DNSが整ったら[一時受信箱](/ja/)へテスト送信するか、[ヘッダーを貼り付け](/ja/tools/email-header-analyzer/)て実配信の評価を見てください。
+
+## 制限
+
+- 完全なSMTPやスパムフィルタの模擬はしません。
+- フィッシング不可能の証明にはなりません。
+- 深いSPFツリーは運用者の追加確認が必要です。
+- ブラックリスト、BIMI、MTA-STS、TLS-RPTは本ページの対象外です。
+
+受信メールのpass/failの読み方は[SPF・DKIM・DMARCの結果の読み方](/ja/developers/spf-dkim-dmarc-email-headers/)と[ヘッダー分析の手順](/ja/developers/analyze-email-headers/)を参照してください。` },
     "how-long-does-temporary-email-last": { title: "一時メールはどのくらい使えますか？", description: "GetOpenInboxのセッションは約30分。一時メールの一般的な有効期間、期限切れの意味、用途に合った選び方を説明します。", body: `**一時メールの有効期間**とは、使い捨てアドレスがメールを受信・表示できる時間です。GetOpenInboxでは**現在のセッションは約30分**です。他サービスは数分〜数日まで様々なので、画面のタイマーを確認し、期限後はそのアドレスを使えない前提で扱ってください。
 
 ## 一般的な期間
@@ -417,7 +457,7 @@ SPF、DKIM、DMARC 分别回答发送授权、签名与域名对齐等不同技�
 
 ## 本分析器不会做的事
 
-- 不对粘贴邮件头做公网实时 DNS/SPF 重查；只读取粘贴内容中已有的 \`Authentication-Results\`。
+- 不对粘贴邮件头做公网实时 DNS/SPF 重查；只读取粘贴内容中已有的 \`Authentication-Results\`。公开 DNS 请用 [SPF、DKIM、DMARC 检查器](/zh/tools/spf-dkim-dmarc-checker/)。
 - 不扫描第三方账户、不遍历邮箱、不探测 SMTP 端口。
 - 不保证邮件安全、合法或无钓鱼。
 - 不能替代应急响应工具或完整取证。
@@ -443,6 +483,46 @@ SPF、DKIM、DMARC 分别回答发送授权、签名与域名对齐等不同技�
 - [RFC 5322](https://www.rfc-editor.org/info/rfc5322/)、[RFC 8601](https://www.rfc-editor.org/info/rfc8601/)、[RFC 7208](https://www.rfc-editor.org/info/rfc7208/)、[RFC 6376](https://www.rfc-editor.org/info/rfc6376/)、[RFC 9989](https://www.rfc-editor.org/info/rfc9989/)
 - [CISA Secure Our World](https://www.cisa.gov/secure-our-world)
 - [Cloudflare Email Routing](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/)` },
+    "spf-dkim-dmarc-checker": { title: "SPF、DKIM、DMARC 检查器 — 含 MX 查询", description: "在浏览器检查域名的 SPF、DKIM、DMARC 与 MX DNS 记录。仅为配置信号，不是邮件安全裁决。", faq: [
+      { question: "这个 SPF / DKIM / DMARC 检查器会验证什么？", answer: "查询 MX、SPF（TXT）、DMARC（_dmarc TXT）与 DKIM（selector._domainkey TXT）等公开 DNS。说明的是已发布配置，不会对某一封邮件重新做认证。" },
+      { question: "有效的 SPF 或 DMARC 能证明邮件安全吗？", answer: "不能。DNS 认证记录描述发送策略，不能证明正文无害，也不能证明品牌可信。" },
+      { question: "为什么需要 DKIM selector？", answer: "DKIM 公钥发布在 selector._domainkey.domain。留空会尝试常见 selector；查特定密钥时，请复制 DKIM-Signature 的 s= 值。" },
+      { question: "DNS 查询发往哪里？", answer: "在浏览器内通过 Cloudflare DNS-over-HTTPS 发起。被查域名对该解析器可见。GetOpenInbox 不保存查询历史。" },
+      { question: "与邮件头分析器有何不同？", answer: "本工具检查域名 DNS。邮件头分析器读取粘贴或收到的邮件中的 Authentication-Results 与投递路径——某一通真实投递的接收方报告。" },
+    ], body: `使用本 **SPF、DKIM、DMARC 检查器**查看发送域发布的 **DNS 记录**，并附带 **MX** 以了解邮件应收往何处。查询在浏览器内通过 DNS-over-HTTPS 完成。公开记录只是**配置信号**：不能证明任何邮件安全，也不能替代[真实投递上的 Authentication-Results](/zh/tools/email-header-analyzer/)。
+
+## 如何输入
+
+1. 输入根域或邮件域（例如 \`example.com\`）。也可输入邮箱，仅使用域名部分。
+2. 可选填写 DKIM selector（\`DKIM-Signature\` 的 \`s=\`）。留空则尝试常见 selector。
+3. 选择**检查记录**。
+
+## 报告含义
+
+| 检查 | DNS 名称 | 作用 |
+| --- | --- | --- |
+| MX | \`example.com\` MX | 接收邮件交换主机与优先级 |
+| SPF | 以 \`v=spf1\` 开头的 TXT | 信封域的授权发送方（[RFC 7208](https://www.rfc-editor.org/info/rfc7208/)） |
+| DKIM | \`selector._domainkey.example.com\` TXT | 验签用公钥（[RFC 6376](https://www.rfc-editor.org/info/rfc6376/)） |
+| DMARC | \`_dmarc.example.com\` TXT（\`v=DMARC1\`） | 可见 From 域的策略与对齐（[RFC 9989](https://www.rfc-editor.org/info/rfc9989/)） |
+
+SPF 部分还会统计已发布记录上的 **会产生 DNS 查询的机制**（\`include\`、\`a\`、\`mx\`、\`ptr\`、\`exists\`、\`redirect\`）。接收方评估时最多 **10 次**；本工具不会完整递归每个 include。
+
+## 结果怎么用
+
+- 实际发信域**缺少 SPF 或 DMARC**，通常表示策略信号偏弱，或你查错了域（品牌域 vs 邮件子域）。
+- **找不到 DKIM** 多半是 selector 不对。从真实邮件复制 \`s=\` 再查。
+- DMARC \`p=none\` 多为监控；\`quarantine\`/\`reject\` 更强，但仍不保证进收件箱。
+- DNS 看起来正常后，向[临时收件箱](/zh/)发测试信，或[粘贴邮件头](/zh/tools/email-header-analyzer/)，查看接收方对该次投递的评分。
+
+## 限制
+
+- 不模拟完整 SMTP 或垃圾邮件过滤。
+- 不能证明无法钓鱼；被攻陷但仍通过认证的账户仍可能发有害邮件。
+- 深层 SPF 树需要运维人工复核。
+- 黑名单、BIMI、MTA-STS、TLS-RPT 不在本页范围。
+
+解读收信 pass/fail 请看[如何阅读 SPF、DKIM、DMARC 结果](/zh/developers/spf-dkim-dmarc-email-headers/)与[逐步分析邮件头](/zh/developers/analyze-email-headers/)。` },
     "how-long-does-temporary-email-last": { title: "临时邮箱能用多久？", description: "GetOpenInbox 会话约 30 分钟。了解临时邮箱常见有效期、过期含义，以及如何按任务选择。", body: `**临时邮箱有效期**是一次性地址仍能接收并显示邮件的时间窗口。在 GetOpenInbox，**当前会话约 30 分钟**。其他服务从几分钟到数天不等——请以页面倒计时为准，并假定过期后该地址不可恢复。
 
 ## 一般时长
