@@ -33,7 +33,7 @@ function pageFor(page, language) {
     title: translation?.title ?? page.title,
     description: translation?.description ?? page.description,
     body: translation?.body ?? page.body,
-    faq: language === "en" ? page.faq : [],
+    faq: translation?.faq ?? (language === "en" ? page.faq : []),
     pathname: localizedPath(page.pathname, language),
   };
 }

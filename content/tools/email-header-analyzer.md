@@ -32,6 +32,8 @@ faq:
 
 GetOpenInbox provides an **online email header analyzer** with two paths: **paste headers in your browser**, or **receive a test message in a temporary inbox** and inspect authentication plus raw source. Paste analysis is processed locally and does not upload your headers by default. After a test message arrives in the inbox, you can inspect the raw source in the format defined by [RFC 5322](https://www.rfc-editor.org/info/rfc5322/), review reported SPF, DKIM, and DMARC results, and scan common sender, link, and attachment-name warning signals. A green authentication result is **not** proof that a message is safe.
 
+This page is the interactive tool. For a reading order or deeper authentication explanations, use the [step-by-step header guide](/developers/analyze-email-headers/) and [SPF/DKIM/DMARC results guide](/developers/spf-dkim-dmarc-email-headers/)—those tutorials do not replace the paste/inbox analyzer above.
+
 Use the tool above to paste headers, or [create a temporary inbox](/) when you need to analyze a freshly delivered test message.
 
 ## How to analyze pasted headers
