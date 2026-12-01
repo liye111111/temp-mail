@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64エンコード・デコード — ブラウザー内 — GetOpenInbox</title>
+  <meta name="description" content="ブラウザーでUTF-8テキストをBase64変換。入力はローカルに留まり、GetOpenInboxへアップロードされません。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/ja/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/base64-encode-decode/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="Base64エンコード・デコード — ブラウザー内 — GetOpenInbox">
+  <meta property="og:description" content="ブラウザーでUTF-8テキストをBase64変換。入力はローカルに留まり、GetOpenInboxへアップロードされません。">
+  <meta property="og:url" content="https://getopeninbox.com/ja/tools/base64-encode-decode/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"Base64エンコード・デコード — ブラウザー内","description":"ブラウザーでUTF-8テキストをBase64変換。入力はローカルに留まり、GetOpenInboxへアップロードされません。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/tools/base64-encode-decode/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://getopeninbox.com/ja/tools/"},{"@type":"ListItem","position":3,"name":"Base64エンコード・デコード — ブラウザー内","item":"https://getopeninbox.com/ja/tools/base64-encode-decode/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Base64は暗号ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。転送用のエンコードであり暗号化ではありません。文字列を読める人はデコードできます。"}},{"@type":"Question","name":"入力はアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。処理はブラウザー内です。貼り付けたテキストはGetOpenInboxに送られません。"}},{"@type":"Question","name":"文字セットは？","acceptedAnswer":{"@type":"Answer","text":"UTF-8バイトとしてエンコード／デコードします。不正なBase64はエラーになります。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/tools/">ツール</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">ツール</span><h1>Base64エンコード・デコード — ブラウザー内</h1><p class="dek">ブラウザーでUTF-8テキストをBase64変換。入力はローカルに留まり、GetOpenInboxへアップロードされません。</p><time datetime="2026-12-01">更新日 2026-12-01</time></header>
+    <div class="article-body"><div id="base64-tool-app" class="header-analyzer-mount" aria-live="polite"></div><p>この<strong>Base64エンコード／デコード</strong>ツールで、UTF-8テキストをブラウザー内で変換します。入力はGetOpenInboxへアップロードされません。</p>
+<h2>使い方</h2>
+<ol>
+<li>平文またはBase64を貼り付けます。</li>
+<li><strong>エンコード</strong>または<strong>デコード</strong>を選びます。</li>
+<li>結果をコピーします。</li>
+</ol>
+<h2>注意</h2>
+<ul>
+<li>Base64は<strong>暗号化ではありません</strong>。</li>
+<li>クエリ文字列には<a href="/ja/tools/url-encode-decode/">URLエンコード</a>を、JWT確認には<a href="/ja/tools/jwt-decoder/">JWTデコーダー</a>（署名未検証）を使ってください。</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>Base64は暗号ですか？</summary><p>いいえ。転送用のエンコードであり暗号化ではありません。文字列を読める人はデコードできます。</p></details><details><summary>入力はアップロードされますか？</summary><p>いいえ。処理はブラウザー内です。貼り付けたテキストはGetOpenInboxに送られません。</p></details><details><summary>文字セットは？</summary><p>UTF-8バイトとしてエンコード／デコードします。不正なBase64はエラーになります。</p></details></section>
+  </article>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/url-encode-decode/">URLエンコード・デコード — ブラウザー内</a></li><li><a href="/ja/tools/json-formatter/">JSON整形・検証・圧縮 — ブラウザー内</a></li><li><a href="/ja/tools/jwt-decoder/">JWTデコーダー — 署名検証なし</a></li><li><a href="/ja/tools/uuid-generator/">UUID・トークン生成 — Web Crypto</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/base64-tool.min.js" defer></script>
+</body>
+</html>

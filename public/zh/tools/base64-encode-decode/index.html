@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 编码 / 解码 — 浏览器本地 — GetOpenInbox</title>
+  <meta name="description" content="在浏览器用 UTF-8 文本做 Base64 编解码。输入留在本地，不会上传到 GetOpenInbox。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/base64-encode-decode/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/base64-encode-decode/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="Base64 编码 / 解码 — 浏览器本地 — GetOpenInbox">
+  <meta property="og:description" content="在浏览器用 UTF-8 文本做 Base64 编解码。输入留在本地，不会上传到 GetOpenInbox。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/base64-encode-decode/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Base64 编码 / 解码 — 浏览器本地","description":"在浏览器用 UTF-8 文本做 Base64 编解码。输入留在本地，不会上传到 GetOpenInbox。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/base64-encode-decode/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"Base64 编码 / 解码 — 浏览器本地","item":"https://getopeninbox.com/zh/tools/base64-encode-decode/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Base64 是加密吗？","acceptedAnswer":{"@type":"Answer","text":"不是。它是便于传输的编码，不是加密。能看到 Base64 字符串的人就能解码。"}},{"@type":"Question","name":"输入会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。编解码在浏览器内完成，粘贴内容不会发到 GetOpenInbox。"}},{"@type":"Question","name":"使用什么字符集？","acceptedAnswer":{"@type":"Answer","text":"按 UTF-8 字节编码/解码。非法 Base64 会报错而不是静默损坏。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>Base64 编码 / 解码 — 浏览器本地</h1><p class="dek">在浏览器用 UTF-8 文本做 Base64 编解码。输入留在本地，不会上传到 GetOpenInbox。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="base64-tool-app" class="header-analyzer-mount" aria-live="polite"></div><p>使用本 <strong>Base64 编解码</strong>工具在浏览器内转换 UTF-8 文本。输入不会上传到 GetOpenInbox。</p>
+<h2>用法</h2>
+<ol>
+<li>粘贴明文或 Base64。</li>
+<li>选择<strong>编码</strong>或<strong>解码</strong>。</li>
+<li>复制结果。</li>
+</ol>
+<h2>注意</h2>
+<ul>
+<li>Base64 <strong>不是</strong>加密或访问控制。</li>
+<li>查询串请优先用 <a href="/zh/tools/url-encode-decode/">URL 编解码</a>；JWT 请用 <a href="/zh/tools/jwt-decoder/">JWT 解码器</a>（不验签）。</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>Base64 是加密吗？</summary><p>不是。它是便于传输的编码，不是加密。能看到 Base64 字符串的人就能解码。</p></details><details><summary>输入会上传吗？</summary><p>不会。编解码在浏览器内完成，粘贴内容不会发到 GetOpenInbox。</p></details><details><summary>使用什么字符集？</summary><p>按 UTF-8 字节编码/解码。非法 Base64 会报错而不是静默损坏。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/url-encode-decode/">URL 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/json-formatter/">JSON 格式化 / 校验 / 压缩 — 浏览器本地</a></li><li><a href="/zh/tools/jwt-decoder/">JWT 解码器 — 不验证签名</a></li><li><a href="/zh/tools/uuid-generator/">UUID / Token 生成 — 浏览器 Web Crypto</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/base64-tool.min.js" defer></script>
+</body>
+</html>

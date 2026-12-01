@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UUID / Token 生成 — 浏览器 Web Crypto — GetOpenInbox</title>
+  <meta name="description" content="用浏览器 Web Crypto 生成 UUID v4 与随机令牌。不会上传到 GetOpenInbox。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/uuid-generator/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/uuid-generator/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/uuid-generator/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/uuid-generator/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/uuid-generator/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="UUID / Token 生成 — 浏览器 Web Crypto — GetOpenInbox">
+  <meta property="og:description" content="用浏览器 Web Crypto 生成 UUID v4 与随机令牌。不会上传到 GetOpenInbox。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/uuid-generator/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"UUID / Token 生成 — 浏览器 Web Crypto","description":"用浏览器 Web Crypto 生成 UUID v4 与随机令牌。不会上传到 GetOpenInbox。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/uuid-generator/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"UUID / Token 生成 — 浏览器 Web Crypto","item":"https://getopeninbox.com/zh/tools/uuid-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"生成哪个 UUID 版本？","acceptedAnswer":{"@type":"Answer","text":"在支持的浏览器中通过 crypto.randomUUID 生成 UUID v4，不是基于时间的 v1 或基于名称的 v3/v5。"}},{"@type":"Question","name":"生成值会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。使用 Web Crypto 在本地生成。"}},{"@type":"Question","name":"能当密码用吗？","acceptedAnswer":{"@type":"Answer","text":"请当作不透明标识或 API 测试令牌。密码策略、哈希与存储仍由你的应用负责。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>UUID / Token 生成 — 浏览器 Web Crypto</h1><p class="dek">用浏览器 Web Crypto 生成 UUID v4 与随机令牌。不会上传到 GetOpenInbox。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="uuid-generator-app" class="header-analyzer-mount" aria-live="polite"></div><p>使用浏览器 <strong>Web Crypto</strong> 在本地生成 <strong>UUID v4</strong> 与<strong>随机令牌</strong>。输出留在本机。</p>
+<h2>用法</h2>
+<ol>
+<li>选择 UUID v4、32 位十六进制令牌或 URL 安全令牌。</li>
+<li>设置生成数量（最多 100）。</li>
+<li>选择<strong>生成</strong>并复制列表。</li>
+</ol>
+<h2>适用场景</h2>
+<ul>
+<li>QA / 预发测试夹具 ID。</li>
+<li>手动 API 调用的关联 ID。</li>
+<li>不需要服务端序号的一次性标签。</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>生成哪个 UUID 版本？</summary><p>在支持的浏览器中通过 crypto.randomUUID 生成 UUID v4，不是基于时间的 v1 或基于名称的 v3/v5。</p></details><details><summary>生成值会上传吗？</summary><p>不会。使用 Web Crypto 在本地生成。</p></details><details><summary>能当密码用吗？</summary><p>请当作不透明标识或 API 测试令牌。密码策略、哈希与存储仍由你的应用负责。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/jwt-decoder/">JWT 解码器 — 不验证签名</a></li><li><a href="/zh/tools/json-formatter/">JSON 格式化 / 校验 / 压缩 — 浏览器本地</a></li><li><a href="/zh/tools/qr-code-generator/">二维码生成 — 浏览器本地 PNG</a></li><li><a href="/zh/tools/base64-encode-decode/">Base64 编码 / 解码 — 浏览器本地</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/uuid-generator.min.js" defer></script>
+</body>
+</html>

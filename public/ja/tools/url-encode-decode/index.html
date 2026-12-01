@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URLエンコード・デコード — ブラウザー内 — GetOpenInbox</title>
+  <meta name="description" content="ブラウザーでencodeURIComponentによるパーセント符号化。テキストはローカルのままGetOpenInbox上で処理します。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/ja/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="URLエンコード・デコード — ブラウザー内 — GetOpenInbox">
+  <meta property="og:description" content="ブラウザーでencodeURIComponentによるパーセント符号化。テキストはローカルのままGetOpenInbox上で処理します。">
+  <meta property="og:url" content="https://getopeninbox.com/ja/tools/url-encode-decode/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"URLエンコード・デコード — ブラウザー内","description":"ブラウザーでencodeURIComponentによるパーセント符号化。テキストはローカルのままGetOpenInbox上で処理します。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/tools/url-encode-decode/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://getopeninbox.com/ja/tools/"},{"@type":"ListItem","position":3,"name":"URLエンコード・デコード — ブラウザー内","item":"https://getopeninbox.com/ja/tools/url-encode-decode/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"どの規則ですか？","acceptedAnswer":{"@type":"Answer","text":"エンコードは encodeURIComponent、デコードは decodeURIComponent です。一般的なフォーム向けに + を空白としても扱います。"}},{"@type":"Question","name":"テキストはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。処理はブラウザー内です。"}},{"@type":"Question","name":"URL全体をエンコードすべき？","acceptedAnswer":{"@type":"Answer","text":"通常はクエリ値やパス断片だけを符号化します。https:// まで含めると必要な予約文字が壊れることがあります。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/tools/">ツール</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">ツール</span><h1>URLエンコード・デコード — ブラウザー内</h1><p class="dek">ブラウザーでencodeURIComponentによるパーセント符号化。テキストはローカルのままGetOpenInbox上で処理します。</p><time datetime="2026-12-01">更新日 2026-12-01</time></header>
+    <div class="article-body"><div id="url-codec-app" class="header-analyzer-mount" aria-live="polite"></div><p>この<strong>URLエンコード／デコード</strong>は、ブラウザーの <code>encodeURIComponent</code> / <code>decodeURIComponent</code> で<strong>パーセント符号化</strong>します。処理は端末内です。</p>
+<h2>使い方</h2>
+<ol>
+<li>文字列または符号化値を貼り付けます。</li>
+<li><strong>エンコード</strong>または<strong>デコード</strong>を選びます。</li>
+<li>クエリやテスト用に結果をコピーします。</li>
+</ol>
+<h2>ヒント</h2>
+<ul>
+<li><strong>構成要素</strong>を符号化し、必ずしもURL全体ではありません。</li>
+<li>不完全な <code>%</code> 列はデコードエラーになります。</li>
+<li>バイナリには<a href="/ja/tools/base64-encode-decode/">Base64</a>を検討してください。</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>どの規則ですか？</summary><p>エンコードは encodeURIComponent、デコードは decodeURIComponent です。一般的なフォーム向けに + を空白としても扱います。</p></details><details><summary>テキストはアップロードされますか？</summary><p>いいえ。処理はブラウザー内です。</p></details><details><summary>URL全体をエンコードすべき？</summary><p>通常はクエリ値やパス断片だけを符号化します。https:// まで含めると必要な予約文字が壊れることがあります。</p></details></section>
+  </article>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/base64-encode-decode/">Base64エンコード・デコード — ブラウザー内</a></li><li><a href="/ja/tools/json-formatter/">JSON整形・検証・圧縮 — ブラウザー内</a></li><li><a href="/ja/tools/jwt-decoder/">JWTデコーダー — 署名検証なし</a></li><li><a href="/ja/tools/unix-timestamp-converter/">Unixタイムスタンプ変換 — 秒・ミリ秒・ISO</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/url-codec.min.js" defer></script>
+</body>
+</html>

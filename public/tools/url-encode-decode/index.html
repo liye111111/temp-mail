@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Encode &amp; Decode Online — Browser Local — GetOpenInbox</title>
+  <meta name="description" content="Percent-encode or decode URL components in your browser with encodeURIComponent. Text stays local on GetOpenInbox.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="URL Encode &amp; Decode Online — Browser Local — GetOpenInbox">
+  <meta property="og:description" content="Percent-encode or decode URL components in your browser with encodeURIComponent. Text stays local on GetOpenInbox.">
+  <meta property="og:url" content="https://getopeninbox.com/tools/url-encode-decode/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"en","headline":"URL Encode & Decode Online — Browser Local","description":"Percent-encode or decode URL components in your browser with encodeURIComponent. Text stays local on GetOpenInbox.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/tools/url-encode-decode/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getopeninbox.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://getopeninbox.com/tools/"},{"@type":"ListItem","position":3,"name":"URL Encode & Decode Online — Browser Local","item":"https://getopeninbox.com/tools/url-encode-decode/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which encoding rules does this tool use?","acceptedAnswer":{"@type":"Answer","text":"Encode uses the browser encodeURIComponent function. Decode uses decodeURIComponent and also treats + as a space for common form encodings."}},{"@type":"Question","name":"Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Encoding and decoding run in your browser. GetOpenInbox does not receive the text you paste here."}},{"@type":"Question","name":"Should I encode a full URL or only a component?","acceptedAnswer":{"@type":"Answer","text":"Prefer encoding individual query values or path segments. Encoding an entire URL including https:// can break reserved characters you still need."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">GetOpenInbox</a><nav aria-label="Primary"><a href="/">Temporary inbox</a><a href="/comparisons/">Comparisons</a><a href="/developers/">Developers</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">Tools</span><h1>URL Encode &amp; Decode Online — Browser Local</h1><p class="dek">Percent-encode or decode URL components in your browser with encodeURIComponent. Text stays local on GetOpenInbox.</p><time datetime="2026-12-01">Updated 2026-12-01</time></header>
+    <div class="article-body"><div id="url-codec-app" class="header-analyzer-mount" aria-live="polite"></div><p>Use this <strong>URL encode and decode</strong> helper to apply <strong>percent-encoding</strong> with the browser’s <code>encodeURIComponent</code> / <code>decodeURIComponent</code> APIs. Processing stays on your device.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Paste a string or percent-encoded value above.</li>
+<li>Choose <strong>Encode</strong> or <strong>Decode</strong>.</li>
+<li>Copy the result into a query string, redirect, or test harness.</li>
+</ol>
+<h2>Tips</h2>
+<ul>
+<li>Encode <strong>components</strong> (parameter values), not always the entire URL.</li>
+<li>Incomplete <code>%</code> sequences cause decode errors—fix them before retrying.</li>
+<li>For binary-safe blobs, use <a href="/tools/base64-encode-decode/">Base64</a> instead of stuffing raw bytes into a query string.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>This page does not validate that a string is a legal absolute URL.</li>
+<li>Internationalized domain names (IDNA / Punycode) are out of scope here.</li>
+<li>Privacy: your input is not uploaded; treat sensitive tokens carefully even in local tools.</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>Which encoding rules does this tool use?</summary><p>Encode uses the browser encodeURIComponent function. Decode uses decodeURIComponent and also treats + as a space for common form encodings.</p></details><details><summary>Is my text uploaded?</summary><p>No. Encoding and decoding run in your browser. GetOpenInbox does not receive the text you paste here.</p></details><details><summary>Should I encode a full URL or only a component?</summary><p>Prefer encoding individual query values or path segments. Encoding an entire URL including https:// can break reserved characters you still need.</p></details></section>
+  </article>
+  <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/base64-encode-decode/">Base64 Encode &amp; Decode Online — Browser Local</a></li><li><a href="/tools/json-formatter/">JSON Formatter, Validator &amp; Compressor — Browser Local</a></li><li><a href="/tools/jwt-decoder/">JWT Decoder Online — No Signature Verification</a></li><li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter — Seconds, Milliseconds &amp; ISO</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox provides temporary email for low-risk, short-term use.</p><a href="/">Create a temporary inbox</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/url-codec.min.js" defer></script>
+</body>
+</html>

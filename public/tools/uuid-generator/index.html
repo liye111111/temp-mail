@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UUID &amp; Token Generator — Browser Web Crypto — GetOpenInbox</title>
+  <meta name="description" content="Generate UUID v4 values and random tokens in your browser with Web Crypto. Nothing is uploaded to GetOpenInbox.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/tools/uuid-generator/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/uuid-generator/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/uuid-generator/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/uuid-generator/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/uuid-generator/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="UUID &amp; Token Generator — Browser Web Crypto — GetOpenInbox">
+  <meta property="og:description" content="Generate UUID v4 values and random tokens in your browser with Web Crypto. Nothing is uploaded to GetOpenInbox.">
+  <meta property="og:url" content="https://getopeninbox.com/tools/uuid-generator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"en","headline":"UUID & Token Generator — Browser Web Crypto","description":"Generate UUID v4 values and random tokens in your browser with Web Crypto. Nothing is uploaded to GetOpenInbox.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/tools/uuid-generator/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getopeninbox.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://getopeninbox.com/tools/"},{"@type":"ListItem","position":3,"name":"UUID & Token Generator — Browser Web Crypto","item":"https://getopeninbox.com/tools/uuid-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which UUID version is generated?","acceptedAnswer":{"@type":"Answer","text":"UUID version 4 via crypto.randomUUID when the browser supports it. Values are random, not time-based (v1) or name-based (v3/v5)."}},{"@type":"Question","name":"Are generated values uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Generation uses Web Crypto in your browser. GetOpenInbox does not receive the output."}},{"@type":"Question","name":"Can I use these as passwords?","acceptedAnswer":{"@type":"Answer","text":"Treat them as opaque identifiers or API test tokens. Password policy, hashing, and storage rules still apply in your application."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">GetOpenInbox</a><nav aria-label="Primary"><a href="/">Temporary inbox</a><a href="/comparisons/">Comparisons</a><a href="/developers/">Developers</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">Tools</span><h1>UUID &amp; Token Generator — Browser Web Crypto</h1><p class="dek">Generate UUID v4 values and random tokens in your browser with Web Crypto. Nothing is uploaded to GetOpenInbox.</p><time datetime="2026-12-01">Updated 2026-12-01</time></header>
+    <div class="article-body"><div id="uuid-generator-app" class="header-analyzer-mount" aria-live="polite"></div><p>Generate <strong>UUID v4</strong> identifiers and <strong>random tokens</strong> locally with the browser <strong>Web Crypto</strong> API. Output stays on your device.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Choose UUID v4, a 32-character hex token, or a URL-safe token.</li>
+<li>Set how many values to create (up to 100).</li>
+<li>Select <strong>Generate</strong>, then copy the list when needed.</li>
+</ol>
+<h2>Good fits</h2>
+<ul>
+<li>Test fixture IDs for QA and staging apps.</li>
+<li>Correlation IDs in manual API calls.</li>
+<li>Disposable labels when you do not need a server-issued sequence.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Requires a browser that exposes <code>crypto.getRandomValues</code> (and <code>randomUUID</code> for UUID mode).</li>
+<li>This page does not guarantee global uniqueness across offline clones beyond UUID v4 assumptions.</li>
+<li>Do not confuse random tokens with authenticated sessions—pair them with your real auth stack.</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>Which UUID version is generated?</summary><p>UUID version 4 via crypto.randomUUID when the browser supports it. Values are random, not time-based (v1) or name-based (v3/v5).</p></details><details><summary>Are generated values uploaded?</summary><p>No. Generation uses Web Crypto in your browser. GetOpenInbox does not receive the output.</p></details><details><summary>Can I use these as passwords?</summary><p>Treat them as opaque identifiers or API test tokens. Password policy, hashing, and storage rules still apply in your application.</p></details></section>
+  </article>
+  <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/jwt-decoder/">JWT Decoder Online — No Signature Verification</a></li><li><a href="/tools/json-formatter/">JSON Formatter, Validator &amp; Compressor — Browser Local</a></li><li><a href="/tools/qr-code-generator/">QR Code Generator Online — Browser Local PNG</a></li><li><a href="/tools/base64-encode-decode/">Base64 Encode &amp; Decode Online — Browser Local</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox provides temporary email for low-risk, short-term use.</p><a href="/">Create a temporary inbox</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/uuid-generator.min.js" defer></script>
+</body>
+</html>

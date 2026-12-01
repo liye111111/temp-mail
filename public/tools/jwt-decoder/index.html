@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWT Decoder Online — No Signature Verification — GetOpenInbox</title>
+  <meta name="description" content="Decode JWT header and payload in your browser. Signatures are shown but not verified. Tokens are not uploaded.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="JWT Decoder Online — No Signature Verification — GetOpenInbox">
+  <meta property="og:description" content="Decode JWT header and payload in your browser. Signatures are shown but not verified. Tokens are not uploaded.">
+  <meta property="og:url" content="https://getopeninbox.com/tools/jwt-decoder/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"en","headline":"JWT Decoder Online — No Signature Verification","description":"Decode JWT header and payload in your browser. Signatures are shown but not verified. Tokens are not uploaded.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/tools/jwt-decoder/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getopeninbox.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://getopeninbox.com/tools/"},{"@type":"ListItem","position":3,"name":"JWT Decoder Online — No Signature Verification","item":"https://getopeninbox.com/tools/jwt-decoder/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this tool verify the JWT signature?","acceptedAnswer":{"@type":"Answer","text":"No. It only Base64URL-decodes the header and payload and displays the signature string. Cryptographic verification requires the correct key and algorithm checks elsewhere."}},{"@type":"Question","name":"Are tokens uploaded to GetOpenInbox?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding runs in your browser. Still avoid pasting production secrets into any shared screen or recording."}},{"@type":"Question","name":"Why show exp / iat / nbf?","acceptedAnswer":{"@type":"Answer","text":"These common numeric claims are converted to ISO timestamps for readability. Clock skew and trust still depend on your verifier."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">GetOpenInbox</a><nav aria-label="Primary"><a href="/">Temporary inbox</a><a href="/comparisons/">Comparisons</a><a href="/developers/">Developers</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">Tools</span><h1>JWT Decoder Online — No Signature Verification</h1><p class="dek">Decode JWT header and payload in your browser. Signatures are shown but not verified. Tokens are not uploaded.</p><time datetime="2026-12-01">Updated 2026-12-01</time></header>
+    <div class="article-body"><div id="jwt-decoder-app" class="header-analyzer-mount" aria-live="polite"></div><p>Use this <strong>JWT decoder</strong> to inspect a JSON Web Token’s <strong>header</strong> and <strong>payload</strong> locally. The <strong>signature is not verified</strong>—treat results as structural debugging only.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Paste a three-part JWT (<code>header.payload.signature</code>) into the tool above.</li>
+<li>Select <strong>Decode</strong> to view JSON for the header and payload.</li>
+<li>Review <code>exp</code>, <code>iat</code>, and <code>nbf</code> when present; confirm trust with your own verifier and keys.</li>
+</ol>
+<h2>Important safety notes</h2>
+<ul>
+<li>Decoding is <strong>not</strong> authentication. A well-formed token can still be forged or expired.</li>
+<li>Do not paste production refresh tokens into shared demos or screenshots.</li>
+<li>Algorithm (<code>alg</code>) in the header is advisory here; secure verifiers reject unexpected algorithms.</li>
+</ul>
+<h2>Related local tools</h2>
+<p>Pretty-print nested claims with the <a href="/tools/json-formatter/">JSON formatter</a>. Convert claim timestamps with the <a href="/tools/unix-timestamp-converter/">Unix timestamp converter</a>. Generate test identifiers with the <a href="/tools/uuid-generator/">UUID generator</a>.</p>
+</div>
+    <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>Does this tool verify the JWT signature?</summary><p>No. It only Base64URL-decodes the header and payload and displays the signature string. Cryptographic verification requires the correct key and algorithm checks elsewhere.</p></details><details><summary>Are tokens uploaded to GetOpenInbox?</summary><p>No. Decoding runs in your browser. Still avoid pasting production secrets into any shared screen or recording.</p></details><details><summary>Why show exp / iat / nbf?</summary><p>These common numeric claims are converted to ISO timestamps for readability. Clock skew and trust still depend on your verifier.</p></details></section>
+  </article>
+  <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/json-formatter/">JSON Formatter, Validator &amp; Compressor — Browser Local</a></li><li><a href="/tools/base64-encode-decode/">Base64 Encode &amp; Decode Online — Browser Local</a></li><li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter — Seconds, Milliseconds &amp; ISO</a></li><li><a href="/tools/uuid-generator/">UUID &amp; Token Generator — Browser Web Crypto</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox provides temporary email for low-risk, short-term use.</p><a href="/">Create a temporary inbox</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/jwt-decoder.min.js" defer></script>
+</body>
+</html>

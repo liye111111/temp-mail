@@ -31,10 +31,12 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260804.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/sanitize-html": "^2.16.0",
     "esbuild": "^0.28.1",
     "gray-matter": "^4.0.3",
     "marked": "^18.0.9",
-    "@types/sanitize-html": "^2.16.0",
+    "qrcode": "^1.5.4",
     "typescript": "^5.9.2",
     "wrangler": "^4.118.0"
   },

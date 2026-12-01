@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON 格式化 / 校验 / 压缩 — 浏览器本地 — GetOpenInbox</title>
+  <meta name="description" content="在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/json-formatter/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/json-formatter/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/json-formatter/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/json-formatter/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/json-formatter/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="JSON 格式化 / 校验 / 压缩 — 浏览器本地 — GetOpenInbox">
+  <meta property="og:description" content="在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/json-formatter/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"JSON 格式化 / 校验 / 压缩 — 浏览器本地","description":"在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/json-formatter/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"JSON 格式化 / 校验 / 压缩 — 浏览器本地","item":"https://getopeninbox.com/zh/tools/json-formatter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"使用格式化工具时 JSON 会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。格式化、校验与压缩均在浏览器内完成。粘贴的 JSON 不会发送到 GetOpenInbox。"}},{"@type":"Question","name":"校验检查什么？","acceptedAnswer":{"@type":"Answer","text":"用浏览器 JSON 解析器检查语法。有效只表示结构合法，不表示 schema 或业务规则正确。"}},{"@type":"Question","name":"格式化与压缩有何区别？","acceptedAnswer":{"@type":"Answer","text":"格式化带缩进便于阅读；压缩去掉无关空白，便于复制或演示更小载荷。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>JSON 格式化 / 校验 / 压缩 — 浏览器本地</h1><p class="dek">在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="json-formatter-app" class="header-analyzer-mount" aria-live="polite"></div><p>使用本 <strong>JSON 格式化工具</strong>在浏览器内<strong>美化</strong>、<strong>校验</strong>或<strong>压缩</strong> JSON。粘贴内容留在本机，不会上传到 GetOpenInbox。</p>
+<h2>用法</h2>
+<ol>
+<li>将 JSON 粘贴到上方工具。</li>
+<li>选<strong>格式化</strong>缩进、<strong>压缩</strong>单行，或<strong>校验</strong>仅查语法。</li>
+<li>需要时复制结果。</li>
+</ol>
+<h2>限制</h2>
+<ul>
+<li>不强制 JSON Schema / OpenAPI。</li>
+<li>MessagePack、NDJSON 流水线不在范围。</li>
+<li>超大粘贴可能受浏览器内存限制。</li>
+</ul>
+<p>相关：<a href="/zh/tools/base64-encode-decode/">Base64</a>、<a href="/zh/tools/jwt-decoder/">JWT 解码</a>、<a href="/zh/tools/url-encode-decode/">URL 编解码</a>。</p>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>使用格式化工具时 JSON 会上传吗？</summary><p>不会。格式化、校验与压缩均在浏览器内完成。粘贴的 JSON 不会发送到 GetOpenInbox。</p></details><details><summary>校验检查什么？</summary><p>用浏览器 JSON 解析器检查语法。有效只表示结构合法，不表示 schema 或业务规则正确。</p></details><details><summary>格式化与压缩有何区别？</summary><p>格式化带缩进便于阅读；压缩去掉无关空白，便于复制或演示更小载荷。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/base64-encode-decode/">Base64 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/jwt-decoder/">JWT 解码器 — 不验证签名</a></li><li><a href="/zh/tools/url-encode-decode/">URL 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/uuid-generator/">UUID / Token 生成 — 浏览器 Web Crypto</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/json-formatter.min.js" defer></script>
+</body>
+</html>

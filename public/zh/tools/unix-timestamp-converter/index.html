@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unix 时间戳转换 — 秒 / 毫秒 / ISO — GetOpenInbox</title>
+  <meta name="description" content="在浏览器将 Unix 时间戳与 UTC/本地日期互转。数值留在本地。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/unix-timestamp-converter/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/unix-timestamp-converter/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/unix-timestamp-converter/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/unix-timestamp-converter/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/unix-timestamp-converter/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="Unix 时间戳转换 — 秒 / 毫秒 / ISO — GetOpenInbox">
+  <meta property="og:description" content="在浏览器将 Unix 时间戳与 UTC/本地日期互转。数值留在本地。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/unix-timestamp-converter/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Unix 时间戳转换 — 秒 / 毫秒 / ISO","description":"在浏览器将 Unix 时间戳与 UTC/本地日期互转。数值留在本地。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/unix-timestamp-converter/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"Unix 时间戳转换 — 秒 / 毫秒 / ISO","item":"https://getopeninbox.com/zh/tools/unix-timestamp-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"支持秒还是毫秒？","acceptedAnswer":{"@type":"Answer","text":"两者皆可。绝对值 ≥ 1e12 视为毫秒，否则视为秒。"}},{"@type":"Question","name":"输入会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。使用浏览器 Date API 在本地转换。"}},{"@type":"Question","name":"显示哪个时区？","acceptedAnswer":{"@type":"Answer","text":"同时给出 UTC / ISO-8601 与浏览器本地时区字符串。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>Unix 时间戳转换 — 秒 / 毫秒 / ISO</h1><p class="dek">在浏览器将 Unix 时间戳与 UTC/本地日期互转。数值留在本地。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="unix-timestamp-app" class="header-analyzer-mount" aria-live="polite"></div><p>在浏览器内将 <strong>Unix 时间</strong>（纪元秒或毫秒）与可读日期互转。数值不会上传到 GetOpenInbox。</p>
+<h2>用法</h2>
+<ol>
+<li>输入数字时间戳或可解析的日期时间字符串。</li>
+<li>选择 <strong>Unix → 日期</strong>、<strong>日期 → Unix</strong>，或<strong>使用当前时间</strong>。</li>
+<li>查看秒、毫秒、ISO、UTC 与本地表示。</li>
+</ol>
+<h2>常见用途</h2>
+<ul>
+<li>调试以纪元秒存储的 API <code>created_at</code>。</li>
+<li>配合 <a href="/zh/tools/jwt-decoder/">JWT 解码器</a> 查看 <code>exp</code> / <code>iat</code>。</li>
+<li>对齐 UTC 服务器与本地笔记本时钟。</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>支持秒还是毫秒？</summary><p>两者皆可。绝对值 ≥ 1e12 视为毫秒，否则视为秒。</p></details><details><summary>输入会上传吗？</summary><p>不会。使用浏览器 Date API 在本地转换。</p></details><details><summary>显示哪个时区？</summary><p>同时给出 UTC / ISO-8601 与浏览器本地时区字符串。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/jwt-decoder/">JWT 解码器 — 不验证签名</a></li><li><a href="/zh/tools/json-formatter/">JSON 格式化 / 校验 / 压缩 — 浏览器本地</a></li><li><a href="/zh/tools/uuid-generator/">UUID / Token 生成 — 浏览器 Web Crypto</a></li><li><a href="/zh/tools/url-encode-decode/">URL 编码 / 解码 — 浏览器本地</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/unix-timestamp.min.js" defer></script>
+</body>
+</html>

@@ -209,6 +209,128 @@ SPF欄は公開レコード上の**DNS照会コスト機構**（\`include\`、\`
 - ブラックリスト、BIMI、MTA-STS、TLS-RPTは本ページの対象外です。
 
 受信メールのpass/failの読み方は[SPF・DKIM・DMARCの結果の読み方](/ja/developers/spf-dkim-dmarc-email-headers/)と[ヘッダー分析の手順](/ja/developers/analyze-email-headers/)を参照してください。` },
+    "json-formatter": { title: "JSON整形・検証・圧縮 — ブラウザー内", description: "ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。", faq: [
+      { question: "フォーマッタ利用時にJSONはアップロードされますか？", answer: "いいえ。整形・検証・圧縮はブラウザー内で行います。貼り付けたJSONはGetOpenInboxに送られません。" },
+      { question: "検証は何を確認しますか？", answer: "ブラウザーのJSONパーサーで構文を確認します。有効は整形式という意味で、スキーマや業務ルールの正しさではありません。" },
+      { question: "整形と圧縮の違いは？", answer: "整形はインデント付きで読みやすくします。圧縮は不要な空白を除き、コピー用に短くします。" },
+    ], body: `この**JSONフォーマッタ**で、ブラウザー内だけ**整形**・**検証**・**圧縮**できます。貼り付けたテキストは端末に留まり、GetOpenInboxへアップロードされません。
+
+## 使い方
+
+1. 上のツールにJSONを貼り付けます。
+2. **整形**でインデント、**圧縮**で1行化、**検証**で構文のみ確認します。
+3. 必要なら結果をコピーします。
+
+## 制限
+
+- JSON Schema や OpenAPI の強制はしません。
+- MessagePack や NDJSON パイプラインは対象外です。
+- 極端に大きい貼り付けはブラウザーメモリの制約を受けます。
+
+関連: [Base64](/ja/tools/base64-encode-decode/)、[JWTデコーダー](/ja/tools/jwt-decoder/)、[URLエンコード](/ja/tools/url-encode-decode/)。` },
+    "base64-encode-decode": { title: "Base64エンコード・デコード — ブラウザー内", description: "ブラウザーでUTF-8テキストをBase64変換。入力はローカルに留まり、GetOpenInboxへアップロードされません。", faq: [
+      { question: "Base64は暗号ですか？", answer: "いいえ。転送用のエンコードであり暗号化ではありません。文字列を読める人はデコードできます。" },
+      { question: "入力はアップロードされますか？", answer: "いいえ。処理はブラウザー内です。貼り付けたテキストはGetOpenInboxに送られません。" },
+      { question: "文字セットは？", answer: "UTF-8バイトとしてエンコード／デコードします。不正なBase64はエラーになります。" },
+    ], body: `この**Base64エンコード／デコード**ツールで、UTF-8テキストをブラウザー内で変換します。入力はGetOpenInboxへアップロードされません。
+
+## 使い方
+
+1. 平文またはBase64を貼り付けます。
+2. **エンコード**または**デコード**を選びます。
+3. 結果をコピーします。
+
+## 注意
+
+- Base64は**暗号化ではありません**。
+- クエリ文字列には[URLエンコード](/ja/tools/url-encode-decode/)を、JWT確認には[JWTデコーダー](/ja/tools/jwt-decoder/)（署名未検証）を使ってください。` },
+    "url-encode-decode": { title: "URLエンコード・デコード — ブラウザー内", description: "ブラウザーでencodeURIComponentによるパーセント符号化。テキストはローカルのままGetOpenInbox上で処理します。", faq: [
+      { question: "どの規則ですか？", answer: "エンコードは encodeURIComponent、デコードは decodeURIComponent です。一般的なフォーム向けに + を空白としても扱います。" },
+      { question: "テキストはアップロードされますか？", answer: "いいえ。処理はブラウザー内です。" },
+      { question: "URL全体をエンコードすべき？", answer: "通常はクエリ値やパス断片だけを符号化します。https:// まで含めると必要な予約文字が壊れることがあります。" },
+    ], body: `この**URLエンコード／デコード**は、ブラウザーの \`encodeURIComponent\` / \`decodeURIComponent\` で**パーセント符号化**します。処理は端末内です。
+
+## 使い方
+
+1. 文字列または符号化値を貼り付けます。
+2. **エンコード**または**デコード**を選びます。
+3. クエリやテスト用に結果をコピーします。
+
+## ヒント
+
+- **構成要素**を符号化し、必ずしもURL全体ではありません。
+- 不完全な \`%\` 列はデコードエラーになります。
+- バイナリには[Base64](/ja/tools/base64-encode-decode/)を検討してください。` },
+    "jwt-decoder": { title: "JWTデコーダー — 署名検証なし", description: "ブラウザーでJWTのヘッダーとペイロードをデコード。署名は表示のみで検証しません。トークンはアップロードされません。", faq: [
+      { question: "署名は検証しますか？", answer: "いいえ。ヘッダーとペイロードのBase64URLデコードと署名文字列の表示のみです。暗号検証は正しい鍵とアルゴリズム確認が別途必要です。" },
+      { question: "トークンはアップロードされますか？", answer: "いいえ。デコードはブラウザー内です。本番シークレットの共有画面貼り付けは避けてください。" },
+      { question: "なぜ exp / iat / nbf を表示？", answer: "よくある数値クレームをISO時刻に直し読みやすくします。時計ずれや信頼は検証側の責任です。" },
+    ], body: `この**JWTデコーダー**で、JSON Web Tokenの**ヘッダー**と**ペイロード**をローカル確認します。**署名は検証しません**—構造のデバッグ専用です。
+
+## 使い方
+
+1. 3部構成のJWT（\`header.payload.signature\`）を貼り付けます。
+2. **デコード**でJSONを表示します。
+3. \`exp\` / \`iat\` / \`nbf\` があれば確認し、信頼は自前の検証器と鍵で判断してください。
+
+## 安全上の注意
+
+- デコードは認証ではありません。整形式でも偽造・期限切れがあり得ます。
+- 本番リフレッシュトークンをデモ画面に貼らないでください。
+- ヘッダーの \`alg\` は参考情報です。安全な検証器は想定外アルゴリズムを拒否します。
+
+関連: [JSON整形](/ja/tools/json-formatter/)、[Unixタイムスタンプ](/ja/tools/unix-timestamp-converter/)、[UUID生成](/ja/tools/uuid-generator/)。` },
+    "unix-timestamp-converter": { title: "Unixタイムスタンプ変換 — 秒・ミリ秒・ISO", description: "ブラウザーでUnix時刻とUTC/ローカル日時を相互変換。値はローカルに留まります。", faq: [
+      { question: "秒とミリ秒のどちら？", answer: "両方。絶対値が1e12以上ならミリ秒、それ以外は秒として扱います。" },
+      { question: "入力はアップロード？", answer: "いいえ。ブラウザーの Date API で変換します。" },
+      { question: "どのタイムゾーン？", answer: "UTC / ISO-8601 とブラウザーのローカル表示の両方を出します。" },
+    ], body: `**Unix時刻**（エポック秒またはミリ秒）と人間が読める日時を、ブラウザー内で相互変換します。値はGetOpenInboxへアップロードされません。
+
+## 使い方
+
+1. 数値タイムスタンプまたはISOなどの日時文字列を入力します。
+2. **Unix → 日時**、**日時 → Unix**、または**現在時刻**を選びます。
+3. 秒・ミリ秒・ISO・UTC・ローカルを確認します。
+
+## 用途例
+
+- APIの \`created_at\`（エポック秒）の確認。
+- [JWTデコーダー](/ja/tools/jwt-decoder/)と併用した \`exp\` / \`iat\` の確認。
+- UTCサーバーとノートPC時計のすり合わせ。` },
+    "uuid-generator": { title: "UUID・トークン生成 — Web Crypto", description: "ブラウザーのWeb CryptoでUUID v4と乱数トークンを生成。GetOpenInboxへはアップロードされません。", faq: [
+      { question: "どのUUID版？", answer: "対応ブラウザーでは crypto.randomUUID によるUUID v4です。時刻ベース(v1)や名前ベース(v3/v5)ではありません。" },
+      { question: "生成値はアップロード？", answer: "いいえ。Web Cryptoでローカル生成します。" },
+      { question: "パスワードに使えますか？", answer: "不透明なIDやAPIテスト用トークンとして扱ってください。パスワード方針・ハッシュ・保存はアプリ側の責任です。" },
+    ], body: `ブラウザーの**Web Crypto**で**UUID v4**と**乱数トークン**をローカル生成します。出力は端末に留まります。
+
+## 使い方
+
+1. UUID v4、32文字16進、またはURLセーフトークンを選びます。
+2. 件数（最大100）を設定します。
+3. **生成**してリストをコピーします。
+
+## 向いている用途
+
+- QA/ステージングのテスト用ID。
+- 手動API呼び出しの相関ID。
+- サーバー採番が不要な使い捨てラベル。` },
+    "qr-code-generator": { title: "QRコード生成 — ブラウザー内PNG", description: "ブラウザーでテキストやURLからQRを作りPNG保存。入力はGetOpenInboxへアップロードされません。", faq: [
+      { question: "QR生成でテキストはアップロード？", answer: "いいえ。画像はブラウザー内で描画します。入力テキストやURLは送られません。" },
+      { question: "何を符号化できますか？", answer: "平文やURLが向いています。極端に長いデータは失敗するか、読み取りにくい密なコードになります。" },
+      { question: "画像を保存できますか？", answer: "はい。生成後にPNGダウンロードでキャンバスからローカル保存できます。" },
+    ], body: `テキストやURLから**QRコード**をブラウザー内で生成し、**PNG**をダウンロードできます。入力はGetOpenInboxへアップロードされません。
+
+## 使い方
+
+1. 上にテキストまたはURLを入力します。
+2. **QRを生成**します。
+3. カメラで読み取るか、**PNGをダウンロード**します。
+
+## ヒント
+
+- 短いHTTPSリンクが読み取りやすいです。
+- 印刷やスライド前にスマホで確認してください。
+- QRに入れた秘密は、撮影できる人に読まれます。` },
     "how-long-does-temporary-email-last": { title: "一時メールはどのくらい使えますか？", description: "GetOpenInboxのセッションは約30分。一時メールの一般的な有効期間、期限切れの意味、用途に合った選び方を説明します。", body: `**一時メールの有効期間**とは、使い捨てアドレスがメールを受信・表示できる時間です。GetOpenInboxでは**現在のセッションは約30分**です。他サービスは数分〜数日まで様々なので、画面のタイマーを確認し、期限後はそのアドレスを使えない前提で扱ってください。
 
 ## 一般的な期間
@@ -523,6 +645,128 @@ SPF 部分还会统计已发布记录上的 **会产生 DNS 查询的机制**（
 - 黑名单、BIMI、MTA-STS、TLS-RPT 不在本页范围。
 
 解读收信 pass/fail 请看[如何阅读 SPF、DKIM、DMARC 结果](/zh/developers/spf-dkim-dmarc-email-headers/)与[逐步分析邮件头](/zh/developers/analyze-email-headers/)。` },
+    "json-formatter": { title: "JSON 格式化 / 校验 / 压缩 — 浏览器本地", description: "在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。", faq: [
+      { question: "使用格式化工具时 JSON 会上传吗？", answer: "不会。格式化、校验与压缩均在浏览器内完成。粘贴的 JSON 不会发送到 GetOpenInbox。" },
+      { question: "校验检查什么？", answer: "用浏览器 JSON 解析器检查语法。有效只表示结构合法，不表示 schema 或业务规则正确。" },
+      { question: "格式化与压缩有何区别？", answer: "格式化带缩进便于阅读；压缩去掉无关空白，便于复制或演示更小载荷。" },
+    ], body: `使用本 **JSON 格式化工具**在浏览器内**美化**、**校验**或**压缩** JSON。粘贴内容留在本机，不会上传到 GetOpenInbox。
+
+## 用法
+
+1. 将 JSON 粘贴到上方工具。
+2. 选**格式化**缩进、**压缩**单行，或**校验**仅查语法。
+3. 需要时复制结果。
+
+## 限制
+
+- 不强制 JSON Schema / OpenAPI。
+- MessagePack、NDJSON 流水线不在范围。
+- 超大粘贴可能受浏览器内存限制。
+
+相关：[Base64](/zh/tools/base64-encode-decode/)、[JWT 解码](/zh/tools/jwt-decoder/)、[URL 编解码](/zh/tools/url-encode-decode/)。` },
+    "base64-encode-decode": { title: "Base64 编码 / 解码 — 浏览器本地", description: "在浏览器用 UTF-8 文本做 Base64 编解码。输入留在本地，不会上传到 GetOpenInbox。", faq: [
+      { question: "Base64 是加密吗？", answer: "不是。它是便于传输的编码，不是加密。能看到 Base64 字符串的人就能解码。" },
+      { question: "输入会上传吗？", answer: "不会。编解码在浏览器内完成，粘贴内容不会发到 GetOpenInbox。" },
+      { question: "使用什么字符集？", answer: "按 UTF-8 字节编码/解码。非法 Base64 会报错而不是静默损坏。" },
+    ], body: `使用本 **Base64 编解码**工具在浏览器内转换 UTF-8 文本。输入不会上传到 GetOpenInbox。
+
+## 用法
+
+1. 粘贴明文或 Base64。
+2. 选择**编码**或**解码**。
+3. 复制结果。
+
+## 注意
+
+- Base64 **不是**加密或访问控制。
+- 查询串请优先用 [URL 编解码](/zh/tools/url-encode-decode/)；JWT 请用 [JWT 解码器](/zh/tools/jwt-decoder/)（不验签）。` },
+    "url-encode-decode": { title: "URL 编码 / 解码 — 浏览器本地", description: "在浏览器用 encodeURIComponent 做百分号编解码。文本留在本地，于 GetOpenInbox 页面处理。", faq: [
+      { question: "使用哪套规则？", answer: "编码用 encodeURIComponent，解码用 decodeURIComponent；并对常见表单把 + 当作空格。" },
+      { question: "文本会上传吗？", answer: "不会。处理在浏览器本地完成。" },
+      { question: "该编码完整 URL 还是片段？", answer: "通常只编码查询值或路径片段。连 https:// 一起编码可能破坏仍需保留的保留字符。" },
+    ], body: `本 **URL 编解码**工具使用浏览器 \`encodeURIComponent\` / \`decodeURIComponent\` 做**百分号编码**。处理留在本机。
+
+## 用法
+
+1. 粘贴字符串或已编码值。
+2. 选择**编码**或**解码**。
+3. 将结果用于查询串或测试。
+
+## 提示
+
+- 优先编码**组成部分**，不必总是整段 URL。
+- 不完整的 \`%\` 序列会导致解码失败。
+- 二进制载荷请考虑 [Base64](/zh/tools/base64-encode-decode/)。` },
+    "jwt-decoder": { title: "JWT 解码器 — 不验证签名", description: "在浏览器解码 JWT 的 header 与 payload。签名仅展示不验证。令牌不会上传。", faq: [
+      { question: "会验证 JWT 签名吗？", answer: "不会。只做 header/payload 的 Base64URL 解码并展示签名字符串。密码学验证需在别处使用正确密钥与算法检查。" },
+      { question: "令牌会上传到 GetOpenInbox 吗？", answer: "不会。解码在浏览器本地。仍请避免把生产密钥贴到共享屏幕或录像中。" },
+      { question: "为何显示 exp / iat / nbf？", answer: "将这些常见数值声明转成 ISO 时间便于阅读。时钟偏差与是否可信仍取决于你的校验方。" },
+    ], body: `使用本 **JWT 解码器**在本地查看 JSON Web Token 的 **header** 与 **payload**。**不验证签名**——仅用于结构调试。
+
+## 用法
+
+1. 粘贴三段式 JWT（\`header.payload.signature\`）。
+2. 选择**解码**查看 JSON。
+3. 如有 \`exp\` / \`iat\` / \`nbf\` 请对照；是否信任需用自有校验器与密钥判断。
+
+## 安全说明
+
+- 解码不等于认证。结构正确仍可能伪造或过期。
+- 不要把生产 refresh token 贴到演示画面。
+- header 中的 \`alg\` 仅供参考；安全校验器应拒绝意外算法。
+
+相关：[JSON 格式化](/zh/tools/json-formatter/)、[Unix 时间戳](/zh/tools/unix-timestamp-converter/)、[UUID 生成](/zh/tools/uuid-generator/)。` },
+    "unix-timestamp-converter": { title: "Unix 时间戳转换 — 秒 / 毫秒 / ISO", description: "在浏览器将 Unix 时间戳与 UTC/本地日期互转。数值留在本地。", faq: [
+      { question: "支持秒还是毫秒？", answer: "两者皆可。绝对值 ≥ 1e12 视为毫秒，否则视为秒。" },
+      { question: "输入会上传吗？", answer: "不会。使用浏览器 Date API 在本地转换。" },
+      { question: "显示哪个时区？", answer: "同时给出 UTC / ISO-8601 与浏览器本地时区字符串。" },
+    ], body: `在浏览器内将 **Unix 时间**（纪元秒或毫秒）与可读日期互转。数值不会上传到 GetOpenInbox。
+
+## 用法
+
+1. 输入数字时间戳或可解析的日期时间字符串。
+2. 选择 **Unix → 日期**、**日期 → Unix**，或**使用当前时间**。
+3. 查看秒、毫秒、ISO、UTC 与本地表示。
+
+## 常见用途
+
+- 调试以纪元秒存储的 API \`created_at\`。
+- 配合 [JWT 解码器](/zh/tools/jwt-decoder/) 查看 \`exp\` / \`iat\`。
+- 对齐 UTC 服务器与本地笔记本时钟。` },
+    "uuid-generator": { title: "UUID / Token 生成 — 浏览器 Web Crypto", description: "用浏览器 Web Crypto 生成 UUID v4 与随机令牌。不会上传到 GetOpenInbox。", faq: [
+      { question: "生成哪个 UUID 版本？", answer: "在支持的浏览器中通过 crypto.randomUUID 生成 UUID v4，不是基于时间的 v1 或基于名称的 v3/v5。" },
+      { question: "生成值会上传吗？", answer: "不会。使用 Web Crypto 在本地生成。" },
+      { question: "能当密码用吗？", answer: "请当作不透明标识或 API 测试令牌。密码策略、哈希与存储仍由你的应用负责。" },
+    ], body: `使用浏览器 **Web Crypto** 在本地生成 **UUID v4** 与**随机令牌**。输出留在本机。
+
+## 用法
+
+1. 选择 UUID v4、32 位十六进制令牌或 URL 安全令牌。
+2. 设置生成数量（最多 100）。
+3. 选择**生成**并复制列表。
+
+## 适用场景
+
+- QA / 预发测试夹具 ID。
+- 手动 API 调用的关联 ID。
+- 不需要服务端序号的一次性标签。` },
+    "qr-code-generator": { title: "二维码生成 — 浏览器本地 PNG", description: "在浏览器从文本或 URL 生成二维码并下载 PNG。输入不会上传到 GetOpenInbox。", faq: [
+      { question: "生成二维码会上传文本吗？", answer: "不会。图像在浏览器内绘制。输入的文本或 URL 不会发送到 GetOpenInbox。" },
+      { question: "可以编码什么？", answer: "明文或 URL 较合适。极长载荷可能失败，或生成难以扫描的密集码。" },
+      { question: "可以下载图片吗？", answer: "可以。生成后用「下载 PNG」从画布保存到本地。" },
+    ], body: `在浏览器内从文本或 URL 生成**二维码**，并下载 **PNG**。输入不会上传到 GetOpenInbox。
+
+## 用法
+
+1. 在上方输入文本或 URL。
+2. 选择**生成二维码**。
+3. 用相机扫描，或选择**下载 PNG**。
+
+## 提示
+
+- 较短的 HTTPS 链接更易扫描。
+- 打印或放进幻灯片前先用手机试扫。
+- 二维码中的机密仍是机密——能拍照的人就能读到。` },
     "how-long-does-temporary-email-last": { title: "临时邮箱能用多久？", description: "GetOpenInbox 会话约 30 分钟。了解临时邮箱常见有效期、过期含义，以及如何按任务选择。", body: `**临时邮箱有效期**是一次性地址仍能接收并显示邮件的时间窗口。在 GetOpenInbox，**当前会话约 30 分钟**。其他服务从几分钟到数天不等——请以页面倒计时为准，并假定过期后该地址不可恢复。
 
 ## 一般时长

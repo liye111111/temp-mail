@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL 编码 / 解码 — 浏览器本地 — GetOpenInbox</title>
+  <meta name="description" content="在浏览器用 encodeURIComponent 做百分号编解码。文本留在本地，于 GetOpenInbox 页面处理。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/url-encode-decode/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/url-encode-decode/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="URL 编码 / 解码 — 浏览器本地 — GetOpenInbox">
+  <meta property="og:description" content="在浏览器用 encodeURIComponent 做百分号编解码。文本留在本地，于 GetOpenInbox 页面处理。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/url-encode-decode/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"URL 编码 / 解码 — 浏览器本地","description":"在浏览器用 encodeURIComponent 做百分号编解码。文本留在本地，于 GetOpenInbox 页面处理。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/url-encode-decode/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"URL 编码 / 解码 — 浏览器本地","item":"https://getopeninbox.com/zh/tools/url-encode-decode/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"使用哪套规则？","acceptedAnswer":{"@type":"Answer","text":"编码用 encodeURIComponent，解码用 decodeURIComponent；并对常见表单把 + 当作空格。"}},{"@type":"Question","name":"文本会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。处理在浏览器本地完成。"}},{"@type":"Question","name":"该编码完整 URL 还是片段？","acceptedAnswer":{"@type":"Answer","text":"通常只编码查询值或路径片段。连 https:// 一起编码可能破坏仍需保留的保留字符。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>URL 编码 / 解码 — 浏览器本地</h1><p class="dek">在浏览器用 encodeURIComponent 做百分号编解码。文本留在本地，于 GetOpenInbox 页面处理。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="url-codec-app" class="header-analyzer-mount" aria-live="polite"></div><p>本 <strong>URL 编解码</strong>工具使用浏览器 <code>encodeURIComponent</code> / <code>decodeURIComponent</code> 做<strong>百分号编码</strong>。处理留在本机。</p>
+<h2>用法</h2>
+<ol>
+<li>粘贴字符串或已编码值。</li>
+<li>选择<strong>编码</strong>或<strong>解码</strong>。</li>
+<li>将结果用于查询串或测试。</li>
+</ol>
+<h2>提示</h2>
+<ul>
+<li>优先编码<strong>组成部分</strong>，不必总是整段 URL。</li>
+<li>不完整的 <code>%</code> 序列会导致解码失败。</li>
+<li>二进制载荷请考虑 <a href="/zh/tools/base64-encode-decode/">Base64</a>。</li>
+</ul>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>使用哪套规则？</summary><p>编码用 encodeURIComponent，解码用 decodeURIComponent；并对常见表单把 + 当作空格。</p></details><details><summary>文本会上传吗？</summary><p>不会。处理在浏览器本地完成。</p></details><details><summary>该编码完整 URL 还是片段？</summary><p>通常只编码查询值或路径片段。连 https:// 一起编码可能破坏仍需保留的保留字符。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/base64-encode-decode/">Base64 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/json-formatter/">JSON 格式化 / 校验 / 压缩 — 浏览器本地</a></li><li><a href="/zh/tools/jwt-decoder/">JWT 解码器 — 不验证签名</a></li><li><a href="/zh/tools/unix-timestamp-converter/">Unix 时间戳转换 — 秒 / 毫秒 / ISO</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/url-codec.min.js" defer></script>
+</body>
+</html>

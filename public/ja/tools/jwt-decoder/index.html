@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWTデコーダー — 署名検証なし — GetOpenInbox</title>
+  <meta name="description" content="ブラウザーでJWTのヘッダーとペイロードをデコード。署名は表示のみで検証しません。トークンはアップロードされません。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/ja/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="JWTデコーダー — 署名検証なし — GetOpenInbox">
+  <meta property="og:description" content="ブラウザーでJWTのヘッダーとペイロードをデコード。署名は表示のみで検証しません。トークンはアップロードされません。">
+  <meta property="og:url" content="https://getopeninbox.com/ja/tools/jwt-decoder/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"JWTデコーダー — 署名検証なし","description":"ブラウザーでJWTのヘッダーとペイロードをデコード。署名は表示のみで検証しません。トークンはアップロードされません。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/tools/jwt-decoder/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://getopeninbox.com/ja/tools/"},{"@type":"ListItem","position":3,"name":"JWTデコーダー — 署名検証なし","item":"https://getopeninbox.com/ja/tools/jwt-decoder/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"署名は検証しますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ヘッダーとペイロードのBase64URLデコードと署名文字列の表示のみです。暗号検証は正しい鍵とアルゴリズム確認が別途必要です。"}},{"@type":"Question","name":"トークンはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。デコードはブラウザー内です。本番シークレットの共有画面貼り付けは避けてください。"}},{"@type":"Question","name":"なぜ exp / iat / nbf を表示？","acceptedAnswer":{"@type":"Answer","text":"よくある数値クレームをISO時刻に直し読みやすくします。時計ずれや信頼は検証側の責任です。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/tools/">ツール</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">ツール</span><h1>JWTデコーダー — 署名検証なし</h1><p class="dek">ブラウザーでJWTのヘッダーとペイロードをデコード。署名は表示のみで検証しません。トークンはアップロードされません。</p><time datetime="2026-12-01">更新日 2026-12-01</time></header>
+    <div class="article-body"><div id="jwt-decoder-app" class="header-analyzer-mount" aria-live="polite"></div><p>この<strong>JWTデコーダー</strong>で、JSON Web Tokenの<strong>ヘッダー</strong>と<strong>ペイロード</strong>をローカル確認します。<strong>署名は検証しません</strong>—構造のデバッグ専用です。</p>
+<h2>使い方</h2>
+<ol>
+<li>3部構成のJWT（<code>header.payload.signature</code>）を貼り付けます。</li>
+<li><strong>デコード</strong>でJSONを表示します。</li>
+<li><code>exp</code> / <code>iat</code> / <code>nbf</code> があれば確認し、信頼は自前の検証器と鍵で判断してください。</li>
+</ol>
+<h2>安全上の注意</h2>
+<ul>
+<li>デコードは認証ではありません。整形式でも偽造・期限切れがあり得ます。</li>
+<li>本番リフレッシュトークンをデモ画面に貼らないでください。</li>
+<li>ヘッダーの <code>alg</code> は参考情報です。安全な検証器は想定外アルゴリズムを拒否します。</li>
+</ul>
+<p>関連: <a href="/ja/tools/json-formatter/">JSON整形</a>、<a href="/ja/tools/unix-timestamp-converter/">Unixタイムスタンプ</a>、<a href="/ja/tools/uuid-generator/">UUID生成</a>。</p>
+</div>
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>署名は検証しますか？</summary><p>いいえ。ヘッダーとペイロードのBase64URLデコードと署名文字列の表示のみです。暗号検証は正しい鍵とアルゴリズム確認が別途必要です。</p></details><details><summary>トークンはアップロードされますか？</summary><p>いいえ。デコードはブラウザー内です。本番シークレットの共有画面貼り付けは避けてください。</p></details><details><summary>なぜ exp / iat / nbf を表示？</summary><p>よくある数値クレームをISO時刻に直し読みやすくします。時計ずれや信頼は検証側の責任です。</p></details></section>
+  </article>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/json-formatter/">JSON整形・検証・圧縮 — ブラウザー内</a></li><li><a href="/ja/tools/base64-encode-decode/">Base64エンコード・デコード — ブラウザー内</a></li><li><a href="/ja/tools/unix-timestamp-converter/">Unixタイムスタンプ変換 — 秒・ミリ秒・ISO</a></li><li><a href="/ja/tools/uuid-generator/">UUID・トークン生成 — Web Crypto</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/jwt-decoder.min.js" defer></script>
+</body>
+</html>

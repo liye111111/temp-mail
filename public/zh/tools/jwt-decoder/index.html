@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWT 解码器 — 不验证签名 — GetOpenInbox</title>
+  <meta name="description" content="在浏览器解码 JWT 的 header 与 payload。签名仅展示不验证。令牌不会上传。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/tools/jwt-decoder/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/jwt-decoder/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="JWT 解码器 — 不验证签名 — GetOpenInbox">
+  <meta property="og:description" content="在浏览器解码 JWT 的 header 与 payload。签名仅展示不验证。令牌不会上传。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/tools/jwt-decoder/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"JWT 解码器 — 不验证签名","description":"在浏览器解码 JWT 的 header 与 payload。签名仅展示不验证。令牌不会上传。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/tools/jwt-decoder/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://getopeninbox.com/zh/tools/"},{"@type":"ListItem","position":3,"name":"JWT 解码器 — 不验证签名","item":"https://getopeninbox.com/zh/tools/jwt-decoder/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"会验证 JWT 签名吗？","acceptedAnswer":{"@type":"Answer","text":"不会。只做 header/payload 的 Base64URL 解码并展示签名字符串。密码学验证需在别处使用正确密钥与算法检查。"}},{"@type":"Question","name":"令牌会上传到 GetOpenInbox 吗？","acceptedAnswer":{"@type":"Answer","text":"不会。解码在浏览器本地。仍请避免把生产密钥贴到共享屏幕或录像中。"}},{"@type":"Question","name":"为何显示 exp / iat / nbf？","acceptedAnswer":{"@type":"Answer","text":"将这些常见数值声明转成 ISO 时间便于阅读。时钟偏差与是否可信仍取决于你的校验方。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/tools/">工具</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">工具</span><h1>JWT 解码器 — 不验证签名</h1><p class="dek">在浏览器解码 JWT 的 header 与 payload。签名仅展示不验证。令牌不会上传。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
+    <div class="article-body"><div id="jwt-decoder-app" class="header-analyzer-mount" aria-live="polite"></div><p>使用本 <strong>JWT 解码器</strong>在本地查看 JSON Web Token 的 <strong>header</strong> 与 <strong>payload</strong>。<strong>不验证签名</strong>——仅用于结构调试。</p>
+<h2>用法</h2>
+<ol>
+<li>粘贴三段式 JWT（<code>header.payload.signature</code>）。</li>
+<li>选择<strong>解码</strong>查看 JSON。</li>
+<li>如有 <code>exp</code> / <code>iat</code> / <code>nbf</code> 请对照；是否信任需用自有校验器与密钥判断。</li>
+</ol>
+<h2>安全说明</h2>
+<ul>
+<li>解码不等于认证。结构正确仍可能伪造或过期。</li>
+<li>不要把生产 refresh token 贴到演示画面。</li>
+<li>header 中的 <code>alg</code> 仅供参考；安全校验器应拒绝意外算法。</li>
+</ul>
+<p>相关：<a href="/zh/tools/json-formatter/">JSON 格式化</a>、<a href="/zh/tools/unix-timestamp-converter/">Unix 时间戳</a>、<a href="/zh/tools/uuid-generator/">UUID 生成</a>。</p>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>会验证 JWT 签名吗？</summary><p>不会。只做 header/payload 的 Base64URL 解码并展示签名字符串。密码学验证需在别处使用正确密钥与算法检查。</p></details><details><summary>令牌会上传到 GetOpenInbox 吗？</summary><p>不会。解码在浏览器本地。仍请避免把生产密钥贴到共享屏幕或录像中。</p></details><details><summary>为何显示 exp / iat / nbf？</summary><p>将这些常见数值声明转成 ISO 时间便于阅读。时钟偏差与是否可信仍取决于你的校验方。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/json-formatter/">JSON 格式化 / 校验 / 压缩 — 浏览器本地</a></li><li><a href="/zh/tools/base64-encode-decode/">Base64 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/unix-timestamp-converter/">Unix 时间戳转换 — 秒 / 毫秒 / ISO</a></li><li><a href="/zh/tools/uuid-generator/">UUID / Token 生成 — 浏览器 Web Crypto</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  <script src="/jwt-decoder.min.js" defer></script>
+</body>
+</html>

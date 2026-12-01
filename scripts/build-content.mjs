@@ -78,11 +78,21 @@ for (const page of localizedPages) {
   const relatedPages = page.related.map((slug) => localizedPages.find((candidate) => candidate.slug === slug && candidate.locale === page.locale)).filter(Boolean);
   const relatedHtml = relatedPages.length ? `<aside class="related"><h2>${escapeHtml(ui.related)}</h2><ul>${relatedPages.map((item) => `<li><a href="${item.pathname}">${escapeHtml(item.title)}</a></li>`).join("")}</ul></aside>` : "";
   const categoryPath = `${ui.prefix}/${page.category}/`;
-  const toolWidget = page.slug === "email-header-analyzer"
-    ? `<div id="header-analyzer-app" class="header-analyzer-mount" aria-live="polite"></div>`
-    : page.slug === "spf-dkim-dmarc-checker"
-      ? `<div id="domain-auth-checker-app" class="header-analyzer-mount" aria-live="polite"></div>`
-      : "";
+  const toolApps = {
+    "email-header-analyzer": { mountId: "header-analyzer-app", script: "/header-analyzer.min.js" },
+    "spf-dkim-dmarc-checker": { mountId: "domain-auth-checker-app", script: "/domain-auth-checker.min.js" },
+    "json-formatter": { mountId: "json-formatter-app", script: "/json-formatter.min.js" },
+    "base64-encode-decode": { mountId: "base64-tool-app", script: "/base64-tool.min.js" },
+    "url-encode-decode": { mountId: "url-codec-app", script: "/url-codec.min.js" },
+    "jwt-decoder": { mountId: "jwt-decoder-app", script: "/jwt-decoder.min.js" },
+    "unix-timestamp-converter": { mountId: "unix-timestamp-app", script: "/unix-timestamp.min.js" },
+    "uuid-generator": { mountId: "uuid-generator-app", script: "/uuid-generator.min.js" },
+    "qr-code-generator": { mountId: "qr-code-generator-app", script: "/qr-code-generator.min.js" },
+  };
+  const toolApp = toolApps[page.slug];
+  const toolWidget = toolApp
+    ? `<div id="${toolApp.mountId}" class="header-analyzer-mount" aria-live="polite"></div>`
+    : "";
   const articleBody = applyTemplate(articleTemplate, {
     HOME_PATH: `${ui.prefix}/`, HOME_LABEL: escapeHtml(ui.home), CATEGORY_LABEL: escapeHtml(categoryLabel), CATEGORY_PATH: categoryPath,
     TITLE: escapeHtml(page.title), DESCRIPTION: escapeHtml(page.description), UPDATED_LABEL: escapeHtml(ui.updated), UPDATED_AT: page.updatedAt,
@@ -96,11 +106,7 @@ for (const page of localizedPages) {
   ] }] };
   if (page.faq.length) graph["@graph"].push({ "@type": "FAQPage", mainEntity: page.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) });
   const basePathname = englishPages.find((item) => item.slug === page.slug).pathname;
-  const toolScripts = page.slug === "email-header-analyzer"
-    ? `<script src="/header-analyzer.min.js" defer></script>`
-    : page.slug === "spf-dkim-dmarc-checker"
-      ? `<script src="/domain-auth-checker.min.js" defer></script>`
-      : "";
+  const toolScripts = toolApp ? `<script src="${toolApp.script}" defer></script>` : "";
   const html = shell({
     title: `${page.title} — GetOpenInbox`,
     description: page.description,
