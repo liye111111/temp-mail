@@ -4,7 +4,7 @@ description: "Paste email headers in your browser or receive a test message in a
 slug: email-header-analyzer
 category: tools
 publishedAt: 2026-08-17
-updatedAt: 2026-11-27
+updatedAt: 2026-12-01
 author: GetOpenInbox
 keywords:
   - email header analyzer
@@ -25,7 +25,7 @@ faq:
   - question: Can the analyzer prove that an email is safe?
     answer: No. It explains common technical signals and warnings, but no automated header check can guarantee sender identity or harmless content.
   - question: How long do I have to finish the analysis?
-    answer: Paste analysis runs locally and has no inbox timer. Temporary inbox sessions last about 10 minutes; create a new address if the timer expires before you finish.
+    answer: Paste analysis runs locally and has no inbox timer. Temporary inbox sessions last about 30 minutes; create a new address if the timer expires before you finish.
   - question: Why might SPF fail on a legitimate message?
     answer: Forwarding, shared sending infrastructure, or temporary DNS issues can fail SPF even when the original message was legitimate. Read the evaluated domain and alignment before drawing conclusions.
 ---
@@ -51,7 +51,7 @@ Paste analysis runs in your browser. Use non-sensitive samples when possible.
 4. Review the authentication and risk sections shown for that message.
 5. Open the raw source to inspect delivery headers, `Authentication-Results`, and MIME structure.
 
-The inbox session currently lasts about **10 minutes**. Use non-sensitive test data and finish the review before the timer expires. If the session ends, create a [new temporary inbox](/) and resend the test message.
+The inbox session currently lasts about **30 minutes**. Use non-sensitive test data and finish the review before the timer expires. If the session ends, create a [new temporary inbox](/) and resend the test message.
 
 ## What the report shows
 

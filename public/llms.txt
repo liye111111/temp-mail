@@ -7,7 +7,7 @@
 - Website: https://getopeninbox.com/
 - Cost: Free
 - Registration: Not required
-- Inbox session: 10 minutes
+- Inbox session: about 30 minutes
 - Primary use cases: Low-risk registrations, trials, newsletters, login codes and email verification
 - Security features: SPF, DKIM and DMARC result display; sender-domain consistency checks; suspicious-link and attachment-name warnings; raw RFC 5322 message viewer
 - Scope: These lightweight checks explain common signals but do not guarantee that a message or sender is safe
@@ -30,51 +30,51 @@ Temporary email content expires automatically from object storage. Limited opera
 
 ## Published resources
 
+- [Burner Email vs Temporary Email: What’s the Difference?](https://getopeninbox.com/comparisons/burner-email-vs-temporary-email/): Compare burner email, temporary inboxes, aliases, and secondary accounts by lifespan, privacy, recovery, and appropriate use.
 - [Temporary Email for Testing: A Practical Guide for Developers and QA](https://getopeninbox.com/developers/temporary-email-for-testing/): Learn where temporary inboxes fit in email testing, what they can validate, and when teams need a dedicated test environment instead.
 - [Why Verification Emails Don’t Arrive — A Practical Checklist](https://getopeninbox.com/developers/why-verification-email-not-arriving/): Diagnose why a verification or confirmation email never shows up—spam, delay, auth failure, blocked disposable domains, and short inbox sessions.
-- [Email Header Analyzer Online — SPF, DKIM, DMARC & Raw Source](https://getopeninbox.com/tools/email-header-analyzer/): Paste email headers in your browser or receive a test message in a temporary inbox. Review SPF, DKIM, DMARC, and raw source. Pass ≠ safe.
-- [How Long Does a Temporary Email Address Last?](https://getopeninbox.com/guides/how-long-does-temporary-email-last/): Learn how long temporary email sessions last, what happens when they expire, and how to choose a lifespan that matches your task.
+- [How Long Does a Temporary Email Address Last?](https://getopeninbox.com/guides/how-long-does-temporary-email-last/): GetOpenInbox sessions last about 30 minutes. Learn typical disposable-email lifetimes, what expiry means, and when a longer address is safer.
 - [How Websites Detect Temporary Email — Why Signups Get Blocked](https://getopeninbox.com/guides/how-websites-detect-temporary-email/): Learn the common signals sites use to spot disposable addresses—blocklists, DNS/MX, and behavior—and when temporary email is the wrong choice.
+- [What Is a Disposable Email and How Does It Work?](https://getopeninbox.com/guides/what-is-temporary-email/): Learn how disposable email works, when a temporary inbox is useful, and when you should use a permanent email address instead.
+- [Email Header Analyzer Online — SPF, DKIM, DMARC & Raw Source](https://getopeninbox.com/tools/email-header-analyzer/): Paste email headers in your browser or receive a test message in a temporary inbox. Review SPF, DKIM, DMARC, and raw source. Pass ≠ safe.
 - [Is Temporary Email Safe? Privacy, Security, and Common Risks](https://getopeninbox.com/guides/is-temporary-email-safe/): Learn what temporary email can protect, what it cannot hide, and when an expiring inbox is the wrong choice for security or recovery.
-- [Burner Email vs Temporary Email: What’s the Difference?](https://getopeninbox.com/comparisons/burner-email-vs-temporary-email/): Compare burner email, temporary inboxes, aliases, and secondary accounts by lifespan, privacy, recovery, and appropriate use.
 - [How to Analyze an Email Header Step by Step](https://getopeninbox.com/developers/analyze-email-headers/): Learn how to read an email header, trace delivery hops, interpret authentication results, and identify warning signs without overclaiming certainty.
 - [How to Read SPF, DKIM, and DMARC Results in Email Headers](https://getopeninbox.com/developers/spf-dkim-dmarc-email-headers/): Interpret SPF, DKIM, and DMARC results, understand domain alignment, and learn why authentication passes do not guarantee a safe message.
 - [What Is a Burner Email? Uses, Benefits, and Limitations](https://getopeninbox.com/guides/what-is-a-burner-email/): Understand what a burner email is, how it differs from a permanent inbox, and when a disposable address is or is not appropriate.
-- [What Is a Disposable Email and How Does It Work?](https://getopeninbox.com/guides/what-is-temporary-email/): Learn how disposable email works, when a temporary inbox is useful, and when you should use a permanent email address instead.
+- [バーナーメールと一時メールの違い](https://getopeninbox.com/ja/comparisons/burner-email-vs-temporary-email/): バーナーメール、一時受信箱、エイリアス、サブアカウントを期間、復旧、用途で比較します。
 - [テスト用一時メール：開発者とQAの実践ガイド](https://getopeninbox.com/ja/developers/temporary-email-for-testing/): メールテストで一時受信箱が役立つ範囲と、専用テスト環境が必要な場面を解説します。
 - [確認メールが届かない理由 — 実践チェックリスト](https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/): 確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。
-- [メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース](https://getopeninbox.com/ja/tools/email-header-analyzer/): ブラウザーでヘッダーを貼り付けるか、一時受信箱でテストメールを受信。SPF・DKIM・DMARCと生ソースを確認。pass ≠ 安全。
-- [一時メールはどのくらい使えますか？](https://getopeninbox.com/ja/guides/how-long-does-temporary-email-last/): 一時メールの有効期間、期限切れ後に起きること、用途に合った期間の選び方を説明します。
+- [一時メールはどのくらい使えますか？](https://getopeninbox.com/ja/guides/how-long-does-temporary-email-last/): GetOpenInboxのセッションは約30分。一時メールの一般的な有効期間、期限切れの意味、用途に合った選び方を説明します。
 - [サイトは一時メールをどう検出する？登録が拒否される理由](https://getopeninbox.com/ja/guides/how-websites-detect-temporary-email/): 使い捨てアドレスを見分ける主な信号（ブロックリスト、DNS/MX、行動）と、一時メールが向かない場面を解説します。
+- [使い捨てメールとは？仕組みと使い方](https://getopeninbox.com/ja/guides/what-is-temporary-email/): 使い捨てメールの仕組み、一時受信箱が役立つ場面、恒久的なメールを選ぶべき場面を解説します。
+- [メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース](https://getopeninbox.com/ja/tools/email-header-analyzer/): ブラウザーでヘッダーを貼り付けるか、一時受信箱でテストメールを受信。SPF・DKIM・DMARCと生ソースを確認。pass ≠ 安全。
 - [一時メールは安全？プライバシーと主なリスク](https://getopeninbox.com/ja/guides/is-temporary-email-safe/): 一時メールが保護できること、隠せない情報、重要な用途に適さない理由を説明します。
-- [バーナーメールと一時メールの違い](https://getopeninbox.com/ja/comparisons/burner-email-vs-temporary-email/): バーナーメール、一時受信箱、エイリアス、サブアカウントを期間、復旧、用途で比較します。
 - [メールヘッダーを分析する手順](https://getopeninbox.com/ja/developers/analyze-email-headers/): 配信経路、認証結果、警告サインを順番に読み、根拠の範囲内で判断する方法を解説します。
 - [メールヘッダーのSPF・DKIM・DMARC結果の読み方](https://getopeninbox.com/ja/developers/spf-dkim-dmarc-email-headers/): SPF、DKIM、DMARC、ドメイン整合性、認証成功が安全を保証しない理由を説明します。
 - [バーナーメールとは？用途、利点、制限](https://getopeninbox.com/ja/guides/what-is-a-burner-email/): バーナーメールの意味、恒久的な受信箱との違い、適切な用途を解説します。
-- [使い捨てメールとは？仕組みと使い方](https://getopeninbox.com/ja/guides/what-is-temporary-email/): 使い捨てメールの仕組み、一時受信箱が役立つ場面、恒久的なメールを選ぶべき場面を解説します。
+- [备用邮箱与临时邮箱有什么区别？](https://getopeninbox.com/zh/comparisons/burner-email-vs-temporary-email/): 从使用期限、隐私、找回和用途对比备用邮箱、临时收件箱、别名与永久账户。
 - [用于测试的临时邮箱：开发与 QA 实用指南](https://getopeninbox.com/zh/developers/temporary-email-for-testing/): 了解临时收件箱可以验证哪些邮件流程，以及何时需要专用测试环境。
 - [验证邮件为什么收不到？实用排查清单](https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/): 排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。
-- [在线邮件头分析器 — SPF、DKIM、DMARC 与原始源码](https://getopeninbox.com/zh/tools/email-header-analyzer/): 在浏览器粘贴邮件头，或用临时收件箱接收测试邮件。查看 SPF、DKIM、DMARC 与原始源码。通过 ≠ 安全。
-- [临时邮箱能用多久？](https://getopeninbox.com/zh/guides/how-long-does-temporary-email-last/): 了解临时邮箱会话时长、过期后会发生什么，以及如何按任务选择合适的有效期。
+- [临时邮箱能用多久？](https://getopeninbox.com/zh/guides/how-long-does-temporary-email-last/): GetOpenInbox 会话约 30 分钟。了解临时邮箱常见有效期、过期含义，以及如何按任务选择。
 - [网站如何检测临时邮箱？注册为何会被拒绝](https://getopeninbox.com/zh/guides/how-websites-detect-temporary-email/): 了解站点识别一次性地址的常见信号（黑名单、DNS/MX、行为），以及何时不该使用临时邮箱。
+- [什么是一次性邮箱？它如何工作？](https://getopeninbox.com/zh/guides/what-is-temporary-email/): 了解一次性邮箱的工作方式、适用场景，以及何时应该改用长期邮箱。
+- [在线邮件头分析器 — SPF、DKIM、DMARC 与原始源码](https://getopeninbox.com/zh/tools/email-header-analyzer/): 在浏览器粘贴邮件头，或用临时收件箱接收测试邮件。查看 SPF、DKIM、DMARC 与原始源码。通过 ≠ 安全。
 - [临时邮箱安全吗？隐私、安全与常见风险](https://getopeninbox.com/zh/guides/is-temporary-email-safe/): 了解临时邮箱能保护什么、不能隐藏什么，以及不应使用它的场景。
-- [备用邮箱与临时邮箱有什么区别？](https://getopeninbox.com/zh/comparisons/burner-email-vs-temporary-email/): 从使用期限、隐私、找回和用途对比备用邮箱、临时收件箱、别名与永久账户。
 - [如何逐步分析邮件头](https://getopeninbox.com/zh/developers/analyze-email-headers/): 学习追踪投递路径、解释认证结果、识别警告信号，并避免过度断言。
 - [如何解读邮件头中的 SPF、DKIM 和 DMARC](https://getopeninbox.com/zh/developers/spf-dkim-dmarc-email-headers/): 了解 SPF、DKIM、DMARC、域名对齐，以及认证通过为何不能保证邮件安全。
 - [什么是备用一次性邮箱？用途、优势与限制](https://getopeninbox.com/zh/guides/what-is-a-burner-email/): 了解 burner email 的含义、它与永久邮箱的区别以及适用范围。
-- [什么是一次性邮箱？它如何工作？](https://getopeninbox.com/zh/guides/what-is-temporary-email/): 了解一次性邮箱的工作方式、适用场景，以及何时应该改用长期邮箱。
-- [Developers](https://getopeninbox.com/developers/): Technical guides for email routing, testing and Cloudflare Workers.
-- [Tools](https://getopeninbox.com/tools/): Free tools for email privacy, deliverability and development.
-- [Guides](https://getopeninbox.com/guides/): Practical guides to temporary email, privacy and safer sign-ups.
 - [Comparisons](https://getopeninbox.com/comparisons/): Clear comparisons of disposable email and other privacy tools.
-- [開発者向け](https://getopeninbox.com/ja/developers/): メールルーティング、テスト、Cloudflare Workersの技術ガイド。
-- [ツール](https://getopeninbox.com/ja/tools/): メールプライバシー、配信、開発のための無料ツール。
-- [ガイド](https://getopeninbox.com/ja/guides/): 一時メール、プライバシー、安全な登録に関する実用ガイド。
+- [Developers](https://getopeninbox.com/developers/): Technical guides for email routing, testing and Cloudflare Workers.
+- [Guides](https://getopeninbox.com/guides/): Practical guides to temporary email, privacy and safer sign-ups.
+- [Tools](https://getopeninbox.com/tools/): Free tools for email privacy, deliverability and development.
 - [比較](https://getopeninbox.com/ja/comparisons/): 使い捨てメールとその他のプライバシーツールを分かりやすく比較します。
-- [开发者](https://getopeninbox.com/zh/developers/): 邮件路由、测试和 Cloudflare Workers 技术指南。
-- [工具](https://getopeninbox.com/zh/tools/): 用于邮件隐私、送达和开发的免费工具。
-- [指南](https://getopeninbox.com/zh/guides/): 关于临时邮箱、隐私和安全注册的实用指南。
+- [開発者向け](https://getopeninbox.com/ja/developers/): メールルーティング、テスト、Cloudflare Workersの技術ガイド。
+- [ガイド](https://getopeninbox.com/ja/guides/): 一時メール、プライバシー、安全な登録に関する実用ガイド。
+- [ツール](https://getopeninbox.com/ja/tools/): メールプライバシー、配信、開発のための無料ツール。
 - [对比](https://getopeninbox.com/zh/comparisons/): 清晰对比一次性邮箱与其他隐私工具。
+- [开发者](https://getopeninbox.com/zh/developers/): 邮件路由、测试和 Cloudflare Workers 技术指南。
+- [指南](https://getopeninbox.com/zh/guides/): 关于临时邮箱、隐私和安全注册的实用指南。
+- [工具](https://getopeninbox.com/zh/tools/): 用于邮件隐私、送达和开发的免费工具。
 
 ## Canonical source
 

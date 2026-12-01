@@ -4,7 +4,7 @@ description: Learn how disposable email works, when a temporary inbox is useful,
 slug: what-is-temporary-email
 category: guides
 publishedAt: 2026-08-17
-updatedAt: 2026-08-17
+updatedAt: 2026-12-01
 author: GetOpenInbox
 keywords:
   - disposable email
@@ -38,7 +38,7 @@ With GetOpenInbox, the basic flow is:
 3. Return to the inbox and open the incoming message.
 4. Review the sender, links, authentication results, and raw headers before acting.
 
-The current GetOpenInbox session lasts 10 minutes. Treat the address and every message in it as temporary.
+The current GetOpenInbox session lasts 30 minutes. Treat the address and every message in it as temporary.
 
 ## Appropriate uses
 

@@ -4,7 +4,7 @@ description: Learn where temporary inboxes fit in email testing, what they can v
 slug: temporary-email-for-testing
 category: developers
 publishedAt: 2026-08-17
-updatedAt: 2026-11-30
+updatedAt: 2026-12-01
 author: GetOpenInbox
 keywords:
   - temporary email for testing
@@ -40,7 +40,7 @@ With GetOpenInbox, create a [temporary address](/), run the user flow, then insp
 
 One successful delivery does not prove global deliverability. Gmail, Outlook, enterprise gateways, and other providers apply different reputation and filtering systems. A temporary inbox also does not replace local mail capture, provider sandboxes, integration tests, or monitored seed lists.
 
-The current inbox lasts 10 minutes, so it is not suitable for delayed workflows or tests that require durable history. GetOpenInbox also provides a receiving interface, not a general outbound-email test API.
+The current inbox lasts 30 minutes, so it is not suitable for delayed workflows or tests that require durable history. GetOpenInbox also provides a receiving interface, not a general outbound-email test API.
 
 ## A practical test checklist
 

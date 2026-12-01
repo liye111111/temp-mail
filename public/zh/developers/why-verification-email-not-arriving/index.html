@@ -26,14 +26,14 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/content.min.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"验证邮件为什么收不到？实用排查清单","description":"排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"开发者","item":"https://getopeninbox.com/zh/developers/"},{"@type":"ListItem","position":3,"name":"验证邮件为什么收不到？实用排查清单","item":"https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"验证邮件为什么收不到？实用排查清单","description":"排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。","datePublished":"2026-11-30","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"开发者","item":"https://getopeninbox.com/zh/developers/"},{"@type":"ListItem","position":3,"name":"验证邮件为什么收不到？实用排查清单","item":"https://getopeninbox.com/zh/developers/why-verification-email-not-arriving/"}]}]}</script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/developers/">开发者</a><a href="/zh/tools/">工具</a><a href="/zh/guides/">指南</a><a href="/zh/comparisons/">对比</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/developers/">开发者</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
   <main class="content-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/developers/">开发者</a></nav>
   <article class="article">
-    <header class="article-header"><span class="eyebrow">开发者</span><h1>验证邮件为什么收不到？实用排查清单</h1><p class="dek">排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。</p><time datetime="2026-11-30">更新于 2026-11-30</time></header>
+    <header class="article-header"><span class="eyebrow">开发者</span><h1>验证邮件为什么收不到？实用排查清单</h1><p class="dek">排查验证/确认邮件未到达的常见原因：垃圾箱、延迟、认证失败、一次性域名被拒，以及过短的收件会话。</p><time datetime="2026-12-01">更新于 2026-12-01</time></header>
     <div class="article-body"><p><strong>验证邮件收不到</strong>时，通常是平凡原因：地址写错、延迟或延期、进了垃圾邮件、发件认证有问题、一次性域名被拒，或——在临时收件箱上——会话已过期。在断定邮件系统坏掉之前，先按下面清单排查。</p>
 <h2>快速分流</h2>
 <ol>
@@ -42,7 +42,7 @@
 <li>检查垃圾箱/垃圾邮件，以及「推广」等分类。</li>
 <li>确认应用确实已排队发送（服务器日志、邮件服务控制台、Webhook）。</li>
 <li>若使用一次性地址，确认表单是<strong>接受了</strong>还是静默拒绝。</li>
-<li>在 GetOpenInbox 上确认<strong>约 10 分钟会话</strong>仍有效；过期收件箱不会继续等待邮件。</li>
+<li>在 GetOpenInbox 上确认<strong>约 30 分钟会话</strong>仍有效；过期收件箱不会继续等待邮件。</li>
 </ol>
 <h2>原因 1：地址或复制错误</h2>
 <p>最常见失败是发到了与你正在查看的收件箱不同的地址。复制一次、粘贴到表单，再逐字符核对。重新生成临时收件箱会得到<strong>新</strong>地址，旧确认信不会跟过来。</p>
@@ -55,7 +55,7 @@
 <h2>原因 5：注册时拦截一次性域名</h2>
 <p>有些产品在发信前就拒绝已知临时域名，用户（或测试者）永远收不到信，因为流程已中止。这是策略控制，不是 SMTP 失败。见<a href="/zh/guides/how-websites-detect-temporary-email/">网站如何检测临时邮箱</a>。对明确拦截一次性邮箱的应用做 QA 时，请用白名单或团队自有邮箱，而不是换另一个一次性域名。</p>
 <h2>原因 6：临时收件会话过期</h2>
-<p>GetOpenInbox 会话约 <strong>10 分钟</strong>。若应用发送慢，或标签页闲置，收件箱可能在验证信到达前过期。请新建<a href="/zh/">临时收件箱</a>，在计时内重发，并只用非敏感测试数据。过期邮件不可恢复。</p>
+<p>GetOpenInbox 会话约 <strong>30 分钟</strong>。若应用发送慢，或标签页闲置，收件箱可能在验证信到达前过期。请新建<a href="/zh/">临时收件箱</a>，在计时内重发，并只用非敏感测试数据。过期邮件不可恢复。</p>
 <h2>开发者 / QA 清单</h2>
 <table>
 <thead>
@@ -99,7 +99,7 @@
 <p>不保证第三方受理、Gmail/Outlook 收件箱投放、完全匿名或过期后找回。勿用于银行、医疗、密码找回或必须长期保留的账户。</p>
 <h2>下一步</h2>
 <ol>
-<li>仅当流程接受一次性地址且能在约 10 分钟内完成时，再<a href="/zh/">打开临时收件箱</a></li>
+<li>仅当流程接受一次性地址且能在约 30 分钟内完成时，再<a href="/zh/">打开临时收件箱</a></li>
 <li>若邮件在别处到达但内容异常，<a href="/zh/tools/email-header-analyzer/">分析邮件头</a></li>
 <li>若认证看起来坏了，先修 DNS/签名</li>
 </ol>

@@ -4,7 +4,7 @@ description: Learn the common signals sites use to spot disposable addresses—b
 slug: how-websites-detect-temporary-email
 category: guides
 publishedAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-01
 author: GetOpenInbox
 keywords:
   - how websites detect temporary email
@@ -88,7 +88,7 @@ If a form rejects the address, switch to a permanent mailbox for that service ra
 
 ## How GetOpenInbox fits
 
-[GetOpenInbox](/) gives you a disposable address without registration for short, low-risk tasks. The **current inbox session lasts about 10 minutes**; when it ends, treat the address and messages as gone. During the session you can review sender details and authentication signals such as SPF, DKIM, and DMARC on received mail—useful for spotting forged senders, but **not** a guarantee that another website will accept your address at signup.
+[GetOpenInbox](/) gives you a disposable address without registration for short, low-risk tasks. The **current inbox session lasts about 30 minutes**; when it ends, treat the address and messages as gone. During the session you can review sender details and authentication signals such as SPF, DKIM, and DMARC on received mail—useful for spotting forged senders, but **not** a guarantee that another website will accept your address at signup.
 
 GetOpenInbox does **not** promise:
 

@@ -26,14 +26,14 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/content.min.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"確認メールが届かない理由 — 実践チェックリスト","description":"確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"開発者向け","item":"https://getopeninbox.com/ja/developers/"},{"@type":"ListItem","position":3,"name":"確認メールが届かない理由 — 実践チェックリスト","item":"https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"確認メールが届かない理由 — 実践チェックリスト","description":"確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。","datePublished":"2026-11-30","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"開発者向け","item":"https://getopeninbox.com/ja/developers/"},{"@type":"ListItem","position":3,"name":"確認メールが届かない理由 — 実践チェックリスト","item":"https://getopeninbox.com/ja/developers/why-verification-email-not-arriving/"}]}]}</script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/developers/">開発者向け</a><a href="/ja/tools/">ツール</a><a href="/ja/guides/">ガイド</a><a href="/ja/comparisons/">比較</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
   <main class="content-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/developers/">開発者向け</a></nav>
   <article class="article">
-    <header class="article-header"><span class="eyebrow">開発者向け</span><h1>確認メールが届かない理由 — 実践チェックリスト</h1><p class="dek">確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。</p><time datetime="2026-11-30">更新日 2026-11-30</time></header>
+    <header class="article-header"><span class="eyebrow">開発者向け</span><h1>確認メールが届かない理由 — 実践チェックリスト</h1><p class="dek">確認・認証メールが届かない主な原因（迷惑メール、遅延、認証失敗、使い捨てドメイン拒否、短いセッション）を切り分けます。</p><time datetime="2026-12-01">更新日 2026-12-01</time></header>
     <div class="article-body"><p><strong>確認メールが届かない</strong>ときは、多くの場合、宛先の誤り、遅延や延期、迷惑メール判定、送信側の認証問題、使い捨てドメインの拒否、一時受信箱の期限切れといった日常的な原因です。メール基盤が壊れていると決めつける前に、次のチェックリストを順に確認してください。</p>
 <h2>すばやい切り分け</h2>
 <ol>
@@ -42,7 +42,7 @@
 <li>迷惑メール／ジャンク、プロモーション類のタブを確認する。</li>
 <li>アプリが実際に送信をキューしたか（サーバーログ、配信ダッシュボード、Webhook）を確認する。</li>
 <li>使い捨てアドレスを使う場合、フォームが受理したか、黙って拒否していないかを確認する。</li>
-<li>GetOpenInboxでは<strong>約10分のセッション</strong>が有効かを確認する。期限切れの受信箱は待ち続けません。</li>
+<li>GetOpenInboxでは<strong>約30分のセッション</strong>が有効かを確認する。期限切れの受信箱は待ち続けません。</li>
 </ol>
 <h2>原因1：宛先やコピーのミス</h2>
 <p>最も多い失敗は、見ている受信箱と違うアドレスへ送ることです。アドレスを一度コピーしてフォームに貼り、文字単位で照合してください。一時受信箱を再生成すると<strong>新しい</strong>アドレスになり、古い確認メールは追従しません。</p>
@@ -55,7 +55,7 @@
 <h2>原因5：登録時の使い捨てドメイン拒否</h2>
 <p>一部の製品は、メールを送る前に既知の一時ドメインを拒否します。SMTP失敗ではなくポリシー制御です。<a href="/ja/guides/how-websites-detect-temporary-email/">サイトは一時メールをどう検出するか</a>を参照し、使い捨てを弾くアプリのQAでは許可リストやチーム管理のメールを使ってください。</p>
 <h2>原因6：一時受信箱セッションの期限切れ</h2>
-<p>GetOpenInboxのセッションは約<strong>10分</strong>です。送信が遅い、またはタブを放置すると、確認メールより先に切れます。新しい<a href="/ja/">一時受信箱</a>を作り、タイマー内に再送し、低リスクなテストデータだけを使ってください。期限後の復旧はありません。</p>
+<p>GetOpenInboxのセッションは約<strong>30分</strong>です。送信が遅い、またはタブを放置すると、確認メールより先に切れます。新しい<a href="/ja/">一時受信箱</a>を作り、タイマー内に再送し、低リスクなテストデータだけを使ってください。期限後の復旧はありません。</p>
 <h2>開発者／QAチェックリスト</h2>
 <table>
 <thead>
@@ -99,7 +99,7 @@
 <p>第三者サイトでの受理、Gmail/Outlookでの受信トレイ配置、完全な匿名性、期限後の復旧は約束しません。銀行・医療・パスワード復旧・継続が必要なアカウントには使わないでください。</p>
 <h2>次のステップ</h2>
 <ol>
-<li>使い捨てを受理し、約10分以内に終えられるときだけ<a href="/ja/">一時受信箱</a>を開く</li>
+<li>使い捨てを受理し、約30分以内に終えられるときだけ<a href="/ja/">一時受信箱</a>を開く</li>
 <li>他で届いたが内容がおかしいときは<a href="/ja/tools/email-header-analyzer/">ヘッダーを解析</a>する</li>
 <li>認証が壊れているなら先にDNS／署名を直す</li>
 </ol>

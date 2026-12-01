@@ -4,7 +4,7 @@ description: Diagnose why a verification or confirmation email never shows up—
 slug: why-verification-email-not-arriving
 category: developers
 publishedAt: 2026-11-30
-updatedAt: 2026-11-30
+updatedAt: 2026-12-01
 author: GetOpenInbox
 keywords:
   - verification email not received
@@ -26,7 +26,7 @@ faq:
   - question: How long should I wait before troubleshooting?
     answer: Many systems send within seconds, but queues and rate limits can add minutes. If nothing arrives after a few minutes, verify the address, check spam, inspect server logs, and review authentication results on a message that did arrive elsewhere.
   - question: Can GetOpenInbox recover an expired verification message?
-    answer: No. The current inbox session lasts about 10 minutes. Treat expired addresses and messages as gone, then create a new inbox and resend if the flow still allows it.
+    answer: No. The current inbox session lasts about 30 minutes. Treat expired addresses and messages as gone, then create a new inbox and resend if the flow still allows it.
 ---
 
 A **verification email that never arrives** usually fails for a mundane reason: wrong address, delay or deferral, spam filtering, sender authentication problems, a disposable-domain block, or—on temporary inboxes—an expired session. Work through the checklist below before assuming the mail system is broken.
@@ -38,7 +38,7 @@ A **verification email that never arrives** usually fails for a mundane reason: 
 3. Check spam / junk and any “Promotions” or similar tabs.
 4. Confirm the application actually queued a send (server logs, provider dashboard, webhook events).
 5. If you use a disposable address, check whether the form **accepted** it or rejected it silently.
-6. On GetOpenInbox, check that the **~10-minute session** is still active; expired inboxes do not keep waiting mail.
+6. On GetOpenInbox, check that the **~30-minute session** is still active; expired inboxes do not keep waiting mail.
 
 ## Cause 1: address or copy mistakes
 
@@ -64,7 +64,7 @@ Some products refuse known temporary domains before any mail is sent. The user (
 
 ## Cause 6: temporary inbox session expired
 
-GetOpenInbox sessions last about **10 minutes**. If your app sends slowly, or you leave the tab idle, the inbox can expire before the verification mail arrives. Create a fresh [temporary inbox](/), resend while the timer is running, and keep non-sensitive test data only. Expired mail is not recoverable.
+GetOpenInbox sessions last about **30 minutes**. If your app sends slowly, or you leave the tab idle, the inbox can expire before the verification mail arrives. Create a fresh [temporary inbox](/), resend while the timer is running, and keep non-sensitive test data only. Expired mail is not recoverable.
 
 ## Developer / QA checklist
 
@@ -89,7 +89,7 @@ GetOpenInbox does **not** guarantee third-party acceptance, inbox placement at G
 
 ## Next steps
 
-1. Open a [temporary inbox](/) only if the flow accepts disposable addresses and you can finish within ~10 minutes.
+1. Open a [temporary inbox](/) only if the flow accepts disposable addresses and you can finish within ~30 minutes.
 2. If mail arrives elsewhere but looks wrong, [analyze the headers](/tools/email-header-analyzer/).
 3. If authentication looks broken, fix DNS/signing first—content tips will not help.
 

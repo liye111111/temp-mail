@@ -4,7 +4,7 @@ description: Compare burner email, temporary inboxes, aliases, and secondary acc
 slug: burner-email-vs-temporary-email
 category: comparisons
 publishedAt: 2026-08-17
-updatedAt: 2026-08-17
+updatedAt: 2026-12-01
 author: GetOpenInbox
 keywords:
   - burner email vs temporary email
@@ -35,7 +35,7 @@ faq:
 
 ## Choose a temporary inbox when
 
-Use temporary email when you only need an incoming message for a brief, low-risk task and will not need the address later. GetOpenInbox provides a 10-minute receiving session without registration and displays common authentication and link-warning signals.
+Use temporary email when you only need an incoming message for a brief, low-risk task and will not need the address later. GetOpenInbox provides a 30-minute receiving session without registration and displays common authentication and link-warning signals.
 
 ## Choose an alias or secondary account when
 
