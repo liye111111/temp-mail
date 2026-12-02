@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPF, DKIM &amp; DMARC Checker — Plus MX Lookup — GetOpenInbox</title>
-  <meta name="description" content="Check a domain’s SPF, DKIM, DMARC, and MX DNS records in your browser. Configuration signals only—not a message safety verdict.">
+  <title>SPF Checker, DKIM &amp; DMARC Checker — Free MX Lookup — GetOpenInbox</title>
+  <meta name="description" content="Free SPF checker, DKIM checker, and DMARC checker with MX lookup in your browser. DNS configuration signals only—not a message safety verdict.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#197c4d">
   <link rel="canonical" href="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
@@ -14,8 +14,8 @@
   <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="GetOpenInbox">
-  <meta property="og:title" content="SPF, DKIM &amp; DMARC Checker — Plus MX Lookup — GetOpenInbox">
-  <meta property="og:description" content="Check a domain’s SPF, DKIM, DMARC, and MX DNS records in your browser. Configuration signals only—not a message safety verdict.">
+  <meta property="og:title" content="SPF Checker, DKIM &amp; DMARC Checker — Free MX Lookup — GetOpenInbox">
+  <meta property="og:description" content="Free SPF checker, DKIM checker, and DMARC checker with MX lookup in your browser. DNS configuration signals only—not a message safety verdict.">
   <meta property="og:url" content="https://getopeninbox.com/tools/spf-dkim-dmarc-checker/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://getopeninbox.com/og.jpg">
@@ -26,20 +26,22 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/content.min.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"en","headline":"SPF, DKIM & DMARC Checker — Plus MX Lookup","description":"Check a domain’s SPF, DKIM, DMARC, and MX DNS records in your browser. Configuration signals only—not a message safety verdict.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/tools/spf-dkim-dmarc-checker/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getopeninbox.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://getopeninbox.com/tools/"},{"@type":"ListItem","position":3,"name":"SPF, DKIM & DMARC Checker — Plus MX Lookup","item":"https://getopeninbox.com/tools/spf-dkim-dmarc-checker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this SPF / DKIM / DMARC checker verify?","acceptedAnswer":{"@type":"Answer","text":"It looks up public DNS records for MX, SPF (TXT), DMARC (_dmarc TXT), and DKIM (selector._domainkey TXT). It explains published configuration; it does not re-authenticate a specific email message."}},{"@type":"Question","name":"Is a valid SPF or DMARC record proof that email is safe?","acceptedAnswer":{"@type":"Answer","text":"No. DNS authentication records authorize or describe sending policy. They do not prove message content is harmless or that a brand can be trusted."}},{"@type":"Question","name":"Why do I need a DKIM selector?","acceptedAnswer":{"@type":"Answer","text":"DKIM public keys are published at selector._domainkey.domain. If you leave the selector blank, the tool tries common selectors. For a specific key, copy the s= value from a DKIM-Signature header."}},{"@type":"Question","name":"Where do the DNS lookups go?","acceptedAnswer":{"@type":"Answer","text":"Lookups run in your browser through Cloudflare DNS-over-HTTPS. The domain you check is visible to that resolver. GetOpenInbox does not store your query history."}},{"@type":"Question","name":"How is this different from the email header analyzer?","acceptedAnswer":{"@type":"Answer","text":"This tool checks domain DNS records. The header analyzer reads Authentication-Results and routing from a pasted or received message—what a receiver reported for one delivery."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"en","headline":"SPF Checker, DKIM & DMARC Checker — Free MX Lookup","description":"Free SPF checker, DKIM checker, and DMARC checker with MX lookup in your browser. DNS configuration signals only—not a message safety verdict.","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/tools/spf-dkim-dmarc-checker/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getopeninbox.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://getopeninbox.com/tools/"},{"@type":"ListItem","position":3,"name":"SPF Checker, DKIM & DMARC Checker — Free MX Lookup","item":"https://getopeninbox.com/tools/spf-dkim-dmarc-checker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this SPF / DKIM / DMARC checker verify?","acceptedAnswer":{"@type":"Answer","text":"It looks up public DNS records for MX, SPF (TXT), DMARC (_dmarc TXT), and DKIM (selector._domainkey TXT). It explains published configuration; it does not re-authenticate a specific email message."}},{"@type":"Question","name":"How do I check if DMARC is enabled for a domain?","acceptedAnswer":{"@type":"Answer","text":"Enter the domain and run the check. A published _dmarc TXT starting with v=DMARC1 means a DMARC policy exists. Read the p= tag (none, quarantine, or reject) to see the policy mode—presence is not the same as inbox placement."}},{"@type":"Question","name":"Is a valid SPF or DMARC record proof that email is safe?","acceptedAnswer":{"@type":"Answer","text":"No. DNS authentication records authorize or describe sending policy. They do not prove message content is harmless or that a brand can be trusted."}},{"@type":"Question","name":"Why do I need a DKIM selector?","acceptedAnswer":{"@type":"Answer","text":"DKIM public keys are published at selector._domainkey.domain. If you leave the selector blank, the tool tries common selectors. For a specific key, copy the s= value from a DKIM-Signature header."}},{"@type":"Question","name":"Where do the DNS lookups go?","acceptedAnswer":{"@type":"Answer","text":"Lookups run in your browser through Cloudflare DNS-over-HTTPS. The domain you check is visible to that resolver. GetOpenInbox does not store your query history."}},{"@type":"Question","name":"How is this different from the email header analyzer?","acceptedAnswer":{"@type":"Answer","text":"This tool checks domain DNS records. The header analyzer reads Authentication-Results and routing from a pasted or received message—what a receiver reported for one delivery."}}]}]}</script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="/">GetOpenInbox</a><nav aria-label="Primary"><a href="/">Temporary inbox</a><a href="/guides/">Guides</a><a href="/comparisons/">Comparisons</a><a href="/developers/">Developers</a><a href="/tools/">Tools</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <header class="site-header"><a class="brand" href="/">GetOpenInbox</a><nav aria-label="Primary"><a href="/">Temporary inbox</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/comparisons/">Comparisons</a><a href="/developers/">Developers</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
   <main class="content-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a></nav>
   <article class="article">
-    <header class="article-header"><span class="eyebrow">Tools</span><h1>SPF, DKIM &amp; DMARC Checker — Plus MX Lookup</h1><p class="dek">Check a domain’s SPF, DKIM, DMARC, and MX DNS records in your browser. Configuration signals only—not a message safety verdict.</p><time datetime="2026-12-01">Updated 2026-12-01</time></header>
-    <div class="article-body"><div id="domain-auth-checker-app" class="header-analyzer-mount" aria-live="polite"></div><p>Use this <strong>SPF, DKIM, and DMARC checker</strong> to inspect the <strong>DNS records</strong> a sending domain publishes—plus <strong>MX</strong> so you can see where mail is supposed to be received. Lookups run in your browser via DNS-over-HTTPS. Published records are <strong>configuration signals only</strong>: they do not prove that any message is safe, and they are not a substitute for <a href="/tools/email-header-analyzer/">Authentication-Results on a real delivery</a>.</p>
-<h2>What to enter</h2>
+    <header class="article-header"><span class="eyebrow">Tools</span><h1>SPF Checker, DKIM &amp; DMARC Checker — Free MX Lookup</h1><p class="dek">Free SPF checker, DKIM checker, and DMARC checker with MX lookup in your browser. DNS configuration signals only—not a message safety verdict.</p><time datetime="2026-12-02">Updated 2026-12-02</time></header>
+    <div class="article-body"><div id="domain-auth-checker-app" class="header-analyzer-mount" aria-live="polite"></div><p>Use this free <strong>SPF checker</strong>, <strong>DKIM checker</strong>, and <strong>DMARC checker</strong>—with <strong>MX lookup</strong>—to inspect the <strong>DNS records</strong> a mail domain publishes. Lookups run in your browser via DNS-over-HTTPS. Published records are <strong>configuration signals only</strong>: they do not prove that any message is safe, and they are not a substitute for <a href="/tools/email-header-analyzer/">Authentication-Results on a real delivery</a>.</p>
+<h2>How to check SPF, DKIM, DMARC, and MX</h2>
 <ol>
 <li>Enter an apex or mail domain (for example <code>example.com</code>). Email addresses are accepted; only the domain part is checked.</li>
-<li>Optionally enter a DKIM selector (the <code>s=</code> value from a <code>DKIM-Signature</code>). Leave it blank to try common selectors.</li>
+<li>Optionally enter a DKIM selector (the <code>s=</code> value from a <code>DKIM-Signature</code>). Leave it blank to try common selectors such as <code>default</code>, <code>selector1</code>, or <code>google</code>.</li>
 <li>Select <strong>Check records</strong>.</li>
+<li>Review MX (where mail should be received), SPF (<code>v=spf1</code>), DKIM (<code>selector._domainkey</code>), and DMARC (<code>_dmarc</code> / <code>v=DMARC1</code>).</li>
+<li>If DNS looks healthy, send a low-risk test message to a <a href="/">temporary inbox</a> or <a href="/tools/email-header-analyzer/">paste headers</a> to see how a receiver scored that delivery.</li>
 </ol>
 <h2>What the report shows</h2>
 <table>
@@ -51,22 +53,22 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>MX</td>
+<td>MX lookup</td>
 <td><code>example.com</code> MX</td>
 <td>Shows receiving mail exchangers and priority</td>
 </tr>
 <tr>
-<td>SPF</td>
+<td>SPF checker</td>
 <td>TXT starting with <code>v=spf1</code></td>
 <td>Lists authorized senders for the envelope domain (<a href="https://www.rfc-editor.org/info/rfc7208/" rel="noopener noreferrer">RFC 7208</a>)</td>
 </tr>
 <tr>
-<td>DKIM</td>
+<td>DKIM checker</td>
 <td><code>selector._domainkey.example.com</code> TXT</td>
 <td>Publishes the public key used to verify signatures (<a href="https://www.rfc-editor.org/info/rfc6376/" rel="noopener noreferrer">RFC 6376</a>)</td>
 </tr>
 <tr>
-<td>DMARC</td>
+<td>DMARC checker</td>
 <td><code>_dmarc.example.com</code> TXT (<code>v=DMARC1</code>)</td>
 <td>Policy and alignment rules for the visible From domain (<a href="https://www.rfc-editor.org/info/rfc9989/" rel="noopener noreferrer">RFC 9989</a>)</td>
 </tr>
@@ -76,19 +78,47 @@
 <ul>
 <li><strong>Missing SPF or DMARC</strong> on a domain that sends mail usually means receivers have weaker policy signals—or you checked the wrong domain (brand vs. mail subdomain).</li>
 <li><strong>DKIM not found</strong> often means the selector is wrong. Copy <code>s=</code> from a real message, then re-check.</li>
-<li><strong>DMARC <code>p=none</code></strong> is monitoring mode; <code>quarantine</code> / <code>reject</code> are stronger policies but still do not guarantee inbox placement.</li>
-<li>After DNS looks healthy, send a test message to a <a href="/">temporary inbox</a> or <a href="/tools/email-header-analyzer/">paste headers</a> to see how a receiver scored that delivery.</li>
+<li><strong>DMARC present with <code>p=none</code></strong> means the policy is published in monitoring mode; <code>quarantine</code> / <code>reject</code> are stronger policies but still do not guarantee inbox placement.</li>
+<li><strong>MX missing or unexpected</strong> can explain bounce or misrouting before authentication even runs.</li>
+<li>After DNS looks healthy, confirm a real delivery with the <a href="/tools/email-header-analyzer/">email header analyzer</a> (paste or receive).</li>
 </ul>
+<h2>DNS check vs header analysis</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Use this checker</th>
+<th>Use the header analyzer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What did the domain publish?</td>
+<td>Yes — MX / SPF / DKIM / DMARC TXT</td>
+<td>No</td>
+</tr>
+<tr>
+<td>What did one receiver report for a message?</td>
+<td>No</td>
+<td>Yes — <code>Authentication-Results</code> and routing</td>
+</tr>
+<tr>
+<td>Do I need to paste private headers?</td>
+<td>No</td>
+<td>Yes (or receive a test mail)</td>
+</tr>
+</tbody></table>
+<p>Start here when you are configuring or auditing a sending domain. Switch to headers when a specific message failed, landed in spam, or looks spoofed.</p>
 <h2>Limits (read before trusting a green result)</h2>
 <ul>
 <li>This checker does <strong>not</strong> simulate a full SMTP transaction or spam filter.</li>
 <li>It does <strong>not</strong> prove phishing is impossible; compromised but authenticated accounts still send harmful mail.</li>
 <li>Nested SPF includes are summarized at the top level; deep trees need operator review.</li>
 <li>Blacklists, BIMI, MTA-STS, and TLS-RPT are out of scope for this page.</li>
+<li>It is not a full MXToolbox-style suite; focus is authentication DNS plus basic MX.</li>
 </ul>
 <p>For interpretation of pass/fail on received mail, read <a href="/developers/spf-dkim-dmarc-email-headers/">How to Read SPF, DKIM, and DMARC Results</a> and the <a href="/developers/analyze-email-headers/">step-by-step header guide</a>.</p>
 </div>
-    <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>What does this SPF / DKIM / DMARC checker verify?</summary><p>It looks up public DNS records for MX, SPF (TXT), DMARC (_dmarc TXT), and DKIM (selector._domainkey TXT). It explains published configuration; it does not re-authenticate a specific email message.</p></details><details><summary>Is a valid SPF or DMARC record proof that email is safe?</summary><p>No. DNS authentication records authorize or describe sending policy. They do not prove message content is harmless or that a brand can be trusted.</p></details><details><summary>Why do I need a DKIM selector?</summary><p>DKIM public keys are published at selector._domainkey.domain. If you leave the selector blank, the tool tries common selectors. For a specific key, copy the s= value from a DKIM-Signature header.</p></details><details><summary>Where do the DNS lookups go?</summary><p>Lookups run in your browser through Cloudflare DNS-over-HTTPS. The domain you check is visible to that resolver. GetOpenInbox does not store your query history.</p></details><details><summary>How is this different from the email header analyzer?</summary><p>This tool checks domain DNS records. The header analyzer reads Authentication-Results and routing from a pasted or received message—what a receiver reported for one delivery.</p></details></section>
+    <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>What does this SPF / DKIM / DMARC checker verify?</summary><p>It looks up public DNS records for MX, SPF (TXT), DMARC (_dmarc TXT), and DKIM (selector._domainkey TXT). It explains published configuration; it does not re-authenticate a specific email message.</p></details><details><summary>How do I check if DMARC is enabled for a domain?</summary><p>Enter the domain and run the check. A published _dmarc TXT starting with v=DMARC1 means a DMARC policy exists. Read the p= tag (none, quarantine, or reject) to see the policy mode—presence is not the same as inbox placement.</p></details><details><summary>Is a valid SPF or DMARC record proof that email is safe?</summary><p>No. DNS authentication records authorize or describe sending policy. They do not prove message content is harmless or that a brand can be trusted.</p></details><details><summary>Why do I need a DKIM selector?</summary><p>DKIM public keys are published at selector._domainkey.domain. If you leave the selector blank, the tool tries common selectors. For a specific key, copy the s= value from a DKIM-Signature header.</p></details><details><summary>Where do the DNS lookups go?</summary><p>Lookups run in your browser through Cloudflare DNS-over-HTTPS. The domain you check is visible to that resolver. GetOpenInbox does not store your query history.</p></details><details><summary>How is this different from the email header analyzer?</summary><p>This tool checks domain DNS records. The header analyzer reads Authentication-Results and routing from a pasted or received message—what a receiver reported for one delivery.</p></details></section>
   </article>
   <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/email-header-analyzer/">Email Header Analyzer Online — SPF, DKIM, DMARC &amp; Raw Source</a></li><li><a href="/developers/spf-dkim-dmarc-email-headers/">How to Read SPF, DKIM, and DMARC Results in Email Headers</a></li><li><a href="/developers/analyze-email-headers/">How to Analyze an Email Header Step by Step</a></li><li><a href="/developers/temporary-email-for-testing/">Temporary Email for Testing: A Practical Guide for Developers and QA</a></li></ul></aside>
 </main>
