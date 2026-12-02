@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>一時メールは安全？プライバシーと主なリスク — GetOpenInbox</title>
-  <meta name="description" content="一時メールが保護できること、隠せない情報、重要な用途に適さない理由を説明します。">
+  <meta name="description" content="一時メールは低リスク用途で個人アドレスを隠せますが、開いているセッションは他人に読まれることがあり、匿名でも復旧用でもありません。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#197c4d">
   <link rel="canonical" href="https://getopeninbox.com/ja/guides/is-temporary-email-safe/">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="GetOpenInbox">
   <meta property="og:title" content="一時メールは安全？プライバシーと主なリスク — GetOpenInbox">
-  <meta property="og:description" content="一時メールが保護できること、隠せない情報、重要な用途に適さない理由を説明します。">
+  <meta property="og:description" content="一時メールは低リスク用途で個人アドレスを隠せますが、開いているセッションは他人に読まれることがあり、匿名でも復旧用でもありません。">
   <meta property="og:url" content="https://getopeninbox.com/ja/guides/is-temporary-email-safe/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://getopeninbox.com/og.jpg">
@@ -26,29 +26,44 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/content.min.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"一時メールは安全？プライバシーと主なリスク","description":"一時メールが保護できること、隠せない情報、重要な用途に適さない理由を説明します。","datePublished":"2026-08-17","dateModified":"2026-11-25","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/guides/is-temporary-email-safe/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://getopeninbox.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"一時メールは安全？プライバシーと主なリスク","item":"https://getopeninbox.com/ja/guides/is-temporary-email-safe/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"一時メールは安全？プライバシーと主なリスク","description":"一時メールは低リスク用途で個人アドレスを隠せますが、開いているセッションは他人に読まれることがあり、匿名でも復旧用でもありません。","datePublished":"2026-08-17","dateModified":"2026-12-02","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/guides/is-temporary-email-safe/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://getopeninbox.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"一時メールは安全？プライバシーと主なリスク","item":"https://getopeninbox.com/ja/guides/is-temporary-email-safe/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"一時メールは匿名ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。個人アドレスの開示は減らせますが、ブラウザー、端末、ネットワーク、サービスの活動までは隠せません。"}},{"@type":"Question","name":"他人に一時メールを読まれますか？","acceptedAnswer":{"@type":"Answer","text":"アクティブな受信箱セッションにアクセスできれば、はい。共有リンク、共有端末、タイマー中の肩越しなどは危険です。短い共有メールボックスと考え、期限後（GetOpenInboxでは約30分）は復旧できない前提にしてください。"}},{"@type":"Question","name":"銀行やパスワード復旧に使ってよいですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。金融、医療、機密、復旧、その他の重要アカウントには、保護された恒久アドレスを使ってください。"}},{"@type":"Question","name":"SPF・DKIM・DMARCのpassは安全を意味しますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。認証結果は技術信号に過ぎず、認証済みドメインや侵害アカウントから有害メールが来ることもあります。ヘッダー解析は証拠確認であり安全判定ではありません。"}}]}]}</script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/guides/">ガイド</a><a href="/ja/comparisons/">比較</a><a href="/ja/developers/">開発者向け</a><a href="/ja/tools/">ツール</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
   <main class="content-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/guides/">ガイド</a></nav>
   <article class="article">
-    <header class="article-header"><span class="eyebrow">ガイド</span><h1>一時メールは安全？プライバシーと主なリスク</h1><p class="dek">一時メールが保護できること、隠せない情報、重要な用途に適さない理由を説明します。</p><time datetime="2026-11-25">更新日 2026-11-25</time></header>
+    <header class="article-header"><span class="eyebrow">ガイド</span><h1>一時メールは安全？プライバシーと主なリスク</h1><p class="dek">一時メールは低リスク用途で個人アドレスを隠せますが、開いているセッションは他人に読まれることがあり、匿名でも復旧用でもありません。</p><time datetime="2026-12-02">更新日 2026-12-02</time></header>
     <div class="article-body"><p>一時メールは<strong>低リスクで短期間の連絡</strong>には便利ですが、機密性や継続性が必要なアカウントには向きません。個人アドレスの露出を減らせても、匿名性や将来のアクセスは保証しません。</p>
 <h2>保護できること</h2>
 <p>Webサイトに個人のメールアドレスを渡さず、ニュースレターや試用後の連絡を普段の受信箱から分離できます。ただしIPアドレス、Cookie、端末情報、入力したプロフィールや決済情報まで隠すものではありません。</p>
+<h2>他人に一時メールを読まれますか？</h2>
+<p><strong>セッションが有効な間は、しばしばはい。</strong> GetOpenInboxを含む多くの一時メールは、パスワード付きアカウントではなく短いブラウザーセッションにメールを結びます。同じセッションURL／トークンを別端末で開く、共有PCでタブを残す、タイマー中にアドレスを覗かれる、といった場合、その間に届いたメールを読まれる可能性があります。</p>
+<p>GetOpenInboxの現在のセッションは約<strong>30分</strong>です（<a href="/ja/guides/how-long-does-temporary-email-last/">一時メールの有効期間</a>）。画面を見られている状態で機密のワンタイムコードを扱わず、終わったらタブを閉じてください。期限後のメールは復元できない前提です。不特定多数が同じアドレスを開ける公開／共有型サービスは、さらに高リスクです。</p>
 <h2>主なリスク</h2>
 <ul>
 <li>期限切れ後はログインコードや復旧リンクを受け取れません。</li>
 <li>セッションを取得した第三者にメールを読まれる可能性があります。</li>
 <li>フィッシングや危険な添付ファイルを受信することがあります。</li>
+<li>既知の使い捨てドメインを拒否するサイトがあります。</li>
 <li>SPF、DKIM、DMARCの成功は送信者の善意を保証しません。</li>
 </ul>
-<p>銀行、医療、行政、機密業務、パスワード復旧、価値のある購入には、強固なパスワードと多要素認証で保護した恒久アドレスを使用してください。</p>
+<h2>使わない場面</h2>
+<p>銀行、医療、行政、機密業務、パスワード復旧、価値のある購入、後から必要なアカウントには使わないでください。強固なパスワードと多要素認証で保護した恒久アドレスを使用してください。</p>
+<h2>より安全な使い方</h2>
+<ol>
+<li>長期価値のない低リスク用途に限定する。</li>
+<li>個人・金融・医療・機密データをメールに書かない。</li>
+<li>自分の端末の非公開セッションを使い、共有画面に受信箱を残さない。</li>
+<li>クリック前に表示上の送信者とリンク先を確認する。他のメールボックスのヘッダーは<a href="/ja/tools/email-header-analyzer/">メールヘッダー解析</a>で確認（ローカル貼り付けまたはテスト受信）。passは安全証明ではありません。</li>
+<li>SPF・DKIM・DMARCと自動警告は証拠であり判定ではありません。ドメインDNSは<a href="/ja/tools/spf-dkim-dmarc-checker/">SPF・DKIM・DMARCチェッカー</a>へ。</li>
+<li>終わったらセッションを閉じ、期限後は復元できない前提にする。</li>
+</ol>
+<p>条件が合うときだけ<a href="/ja/">一時受信箱を作成</a>してください。より長く使える選択肢は<a href="/ja/comparisons/burner-email-vs-temporary-email/">バーナーと一時メールの比較</a>を参照してください。</p>
 </div>
-    
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>一時メールは匿名ですか？</summary><p>いいえ。個人アドレスの開示は減らせますが、ブラウザー、端末、ネットワーク、サービスの活動までは隠せません。</p></details><details><summary>他人に一時メールを読まれますか？</summary><p>アクティブな受信箱セッションにアクセスできれば、はい。共有リンク、共有端末、タイマー中の肩越しなどは危険です。短い共有メールボックスと考え、期限後（GetOpenInboxでは約30分）は復旧できない前提にしてください。</p></details><details><summary>銀行やパスワード復旧に使ってよいですか？</summary><p>いいえ。金融、医療、機密、復旧、その他の重要アカウントには、保護された恒久アドレスを使ってください。</p></details><details><summary>SPF・DKIM・DMARCのpassは安全を意味しますか？</summary><p>いいえ。認証結果は技術信号に過ぎず、認証済みドメインや侵害アカウントから有害メールが来ることもあります。ヘッダー解析は証拠確認であり安全判定ではありません。</p></details></section>
   </article>
-  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/guides/what-is-temporary-email/">使い捨てメールとは？仕組みと使い方</a></li><li><a href="/ja/guides/what-is-a-burner-email/">バーナーメールとは？用途、利点、制限</a></li><li><a href="/ja/comparisons/burner-email-vs-temporary-email/">バーナーメールと一時メールの違い</a></li><li><a href="/ja/guides/how-websites-detect-temporary-email/">サイトは一時メールをどう検出する？登録が拒否される理由</a></li></ul></aside>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/guides/what-is-temporary-email/">使い捨てメールとは？仕組みと使い方</a></li><li><a href="/ja/guides/how-long-does-temporary-email-last/">一時メールはどのくらい使えますか？</a></li><li><a href="/ja/comparisons/burner-email-vs-temporary-email/">バーナーメールと一時メールの違い</a></li><li><a href="/ja/guides/how-websites-detect-temporary-email/">サイトは一時メールをどう検出する？登録が拒否される理由</a></li><li><a href="/ja/tools/email-header-analyzer/">メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース</a></li></ul></aside>
 </main>
 
   <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
