@@ -21,7 +21,12 @@ if (fs.existsSync(manifestPath)) {
   for (const item of previous) if (item.outputFile && fs.existsSync(item.outputFile)) fs.rmSync(item.outputFile);
 }
 
-const activeCategories = [...new Set(englishPages.filter((page) => page.category !== "pages").map((page) => page.category))];
+const categoryOrder = ["comparisons", "guides", "tools", "developers"];
+const discoveredCategories = [...new Set(englishPages.filter((page) => page.category !== "pages").map((page) => page.category))];
+const activeCategories = [
+  ...categoryOrder.filter((category) => discoveredCategories.includes(category)),
+  ...discoveredCategories.filter((category) => !categoryOrder.includes(category)),
+];
 const manifest = [];
 const localizedPath = (pathname, language) => language === "en" ? pathname : `/${language}${pathname}`;
 

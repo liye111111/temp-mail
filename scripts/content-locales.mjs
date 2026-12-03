@@ -287,22 +287,28 @@ SPF欄は公開レコード上の**DNS照会コスト機構**（\`include\`、\`
 - MXToolbox級の総合スイートではなく、認証DNSと基本MXに焦点を当てています。
 
 受信メールのpass/failの読み方は[SPF・DKIM・DMARCの結果の読み方](/ja/developers/spf-dkim-dmarc-email-headers/)と[ヘッダー分析の手順](/ja/developers/analyze-email-headers/)を参照してください。` },
-    "json-formatter": { title: "JSON整形・検証・圧縮 — ブラウザー内", description: "ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。", faq: [
-      { question: "フォーマッタ利用時にJSONはアップロードされますか？", answer: "いいえ。整形・検証・圧縮はブラウザー内で行います。貼り付けたJSONはGetOpenInboxに送られません。" },
+    "json-formatter": { title: "JSON整形・YAML変換・検証 — ブラウザー内", description: "ブラウザーでJSON整形・検証・圧縮、JSON⇄YAML変換、結果コピー。テキストは端末内に留まりアップロードされません。", faq: [
+      { question: "JSONやYAMLはアップロードされますか？", answer: "いいえ。整形・検証・圧縮・JSON⇄YAMLはブラウザー内です。貼り付けたテキストはGetOpenInboxに送られません。" },
       { question: "検証は何を確認しますか？", answer: "ブラウザーのJSONパーサーで構文を確認します。有効は整形式という意味で、スキーマや業務ルールの正しさではありません。" },
-      { question: "整形と圧縮の違いは？", answer: "整形はインデント付きで読みやすくします。圧縮は不要な空白を除き、コピー用に短くします。" },
-    ], body: `この**JSONフォーマッタ**で、ブラウザー内だけ**整形**・**検証**・**圧縮**できます。貼り付けたテキストは端末に留まり、GetOpenInboxへアップロードされません。
+      { question: "JSON → YAML / YAML → JSON は？", answer: "JSON→YAMLはJSONを解析してYAMLを出力。YAML→JSONはYAMLを解析して整形JSONにします。特殊なYAMLタグは対象外です。" },
+      { question: "コピーは何をコピーしますか？", answer: "結果欄があればそれを、なければ入力欄をクリップボードへ。多くのブラウザーではHTTPSが必要です。" },
+    ], body: `この**JSONフォーマッタ**で、ブラウザー内だけ**整形**・**検証**・**圧縮**、**JSON⇄YAML**変換、**コピー**ができます。貼り付けたテキストは端末に留まり、GetOpenInboxへアップロードされません。
 
 ## 使い方
 
-1. 上のツールにJSONを貼り付けます。
-2. **整形**でインデント、**圧縮**で1行化、**検証**で構文のみ確認します。
-3. 必要なら結果をコピーします。
+1. 上のツールにJSONまたはYAMLを貼り付けます。
+2. ツールバーから操作を選びます：
+   - **整形** — インデント付きJSON
+   - **圧縮** — 1行JSON
+   - **検証** — 構文のみ
+   - **JSON → YAML** / **YAML → JSON** — 形式変換
+   - **コピー** — 結果優先、なければ入力
+3. **サンプル**または**クリア**でリセットできます。
 
 ## 制限
 
 - JSON Schema や OpenAPI の強制はしません。
-- MessagePack や NDJSON パイプラインは対象外です。
+- 一般的なマップ／リスト／スカラー向け。特殊タグや複雑なアンカーは対象外です。
 - 極端に大きい貼り付けはブラウザーメモリの制約を受けます。
 
 関連: [Base64](/ja/tools/base64-encode-decode/)、[JWTデコーダー](/ja/tools/jwt-decoder/)、[URLエンコード](/ja/tools/url-encode-decode/)。` },
@@ -801,22 +807,28 @@ SPF 部分还会统计已发布记录上的 **会产生 DNS 查询的机制**（
 - 不是 MXToolbox 级全套工具；聚焦认证 DNS 与基础 MX。
 
 解读收信 pass/fail 请看[如何阅读 SPF、DKIM、DMARC 结果](/zh/developers/spf-dkim-dmarc-email-headers/)与[逐步分析邮件头](/zh/developers/analyze-email-headers/)。` },
-    "json-formatter": { title: "JSON 格式化 / 校验 / 压缩 — 浏览器本地", description: "在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。", faq: [
-      { question: "使用格式化工具时 JSON 会上传吗？", answer: "不会。格式化、校验与压缩均在浏览器内完成。粘贴的 JSON 不会发送到 GetOpenInbox。" },
+    "json-formatter": { title: "JSON 格式化 / YAML 互转 / 校验 — 浏览器本地", description: "在浏览器中格式化、校验、压缩 JSON，JSON⇄YAML 互转并复制结果。文本留在本机，不会上传。", faq: [
+      { question: "JSON 或 YAML 会上传吗？", answer: "不会。格式化、校验、压缩与 JSON⇄YAML 均在浏览器内完成，粘贴内容不会发送到 GetOpenInbox。" },
       { question: "校验检查什么？", answer: "用浏览器 JSON 解析器检查语法。有效只表示结构合法，不表示 schema 或业务规则正确。" },
-      { question: "格式化与压缩有何区别？", answer: "格式化带缩进便于阅读；压缩去掉无关空白，便于复制或演示更小载荷。" },
-    ], body: `使用本 **JSON 格式化工具**在浏览器内**美化**、**校验**或**压缩** JSON。粘贴内容留在本机，不会上传到 GetOpenInbox。
+      { question: "JSON → YAML / YAML → JSON 如何工作？", answer: "JSON→YAML 先解析 JSON 再输出 YAML；YAML→JSON 先解析 YAML 再美化 JSON。复杂 YAML 标签不在范围内。" },
+      { question: "复制会复制什么？", answer: "优先复制结果区；若无结果则复制输入框。多数浏览器需 HTTPS。" },
+    ], body: `使用本 **JSON 格式化工具**在浏览器内**美化**、**校验**、**压缩**、**JSON⇄YAML** 互转，并**复制**结果。粘贴内容留在本机，不会上传到 GetOpenInbox。
 
 ## 用法
 
-1. 将 JSON 粘贴到上方工具。
-2. 选**格式化**缩进、**压缩**单行，或**校验**仅查语法。
-3. 需要时复制结果。
+1. 将 JSON 或 YAML 粘贴到上方工具。
+2. 从工具栏选择操作：
+   - **格式化** — 缩进 JSON
+   - **压缩** — 单行 JSON
+   - **校验** — 仅查语法
+   - **JSON → YAML** / **YAML → JSON** — 格式转换
+   - **复制** — 优先结果，否则输入
+3. 可用**示例**或**清空**重置。
 
 ## 限制
 
 - 不强制 JSON Schema / OpenAPI。
-- MessagePack、NDJSON 流水线不在范围。
+- YAML 覆盖常见 map/list/标量；特殊标签与复杂锚点不在范围。
 - 超大粘贴可能受浏览器内存限制。
 
 相关：[Base64](/zh/tools/base64-encode-decode/)、[JWT 解码](/zh/tools/jwt-decoder/)、[URL 编解码](/zh/tools/url-encode-decode/)。` },

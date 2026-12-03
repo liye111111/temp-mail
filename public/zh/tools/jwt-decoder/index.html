@@ -51,7 +51,7 @@
 </div>
     <section class="article-faq"><h2>常见问题</h2><details><summary>会验证 JWT 签名吗？</summary><p>不会。只做 header/payload 的 Base64URL 解码并展示签名字符串。密码学验证需在别处使用正确密钥与算法检查。</p></details><details><summary>令牌会上传到 GetOpenInbox 吗？</summary><p>不会。解码在浏览器本地。仍请避免把生产密钥贴到共享屏幕或录像中。</p></details><details><summary>为何显示 exp / iat / nbf？</summary><p>将这些常见数值声明转成 ISO 时间便于阅读。时钟偏差与是否可信仍取决于你的校验方。</p></details></section>
   </article>
-  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/json-formatter/">JSON 格式化 / 校验 / 压缩 — 浏览器本地</a></li><li><a href="/zh/tools/base64-encode-decode/">Base64 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/unix-timestamp-converter/">Unix 时间戳转换 — 秒 / 毫秒 / ISO</a></li><li><a href="/zh/tools/uuid-generator/">UUID / Token 生成 — 浏览器 Web Crypto</a></li></ul></aside>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/json-formatter/">JSON 格式化 / YAML 互转 / 校验 — 浏览器本地</a></li><li><a href="/zh/tools/base64-encode-decode/">Base64 编码 / 解码 — 浏览器本地</a></li><li><a href="/zh/tools/unix-timestamp-converter/">Unix 时间戳转换 — 秒 / 毫秒 / ISO</a></li><li><a href="/zh/tools/uuid-generator/">UUID / Token 生成 — 浏览器 Web Crypto</a></li></ul></aside>
 </main>
 
   <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>

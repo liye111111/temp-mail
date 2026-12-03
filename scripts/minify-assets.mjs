@@ -7,7 +7,7 @@ const assets = [
   { input: "public/language-20260818.js", output: "public/language.min.js", loader: "js" },
   { input: "public/header-analyzer-20261127.js", output: "public/header-analyzer.min.js", loader: "js" },
   { input: "public/domain-auth-checker-20261201.js", output: "public/domain-auth-checker.min.js", loader: "js" },
-  { input: "public/json-formatter-20261201.js", output: "public/json-formatter.min.js", loader: "js" },
+  { input: "public/json-formatter-20261203.js", output: "public/json-formatter.min.js", loader: "js", bundle: true },
   { input: "public/base64-tool-20261201.js", output: "public/base64-tool.min.js", loader: "js" },
   { input: "public/url-codec-20261201.js", output: "public/url-codec.min.js", loader: "js" },
   { input: "public/jwt-decoder-20261201.js", output: "public/jwt-decoder.min.js", loader: "js" },

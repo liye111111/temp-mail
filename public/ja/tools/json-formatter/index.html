@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON整形・検証・圧縮 — ブラウザー内 — GetOpenInbox</title>
-  <meta name="description" content="ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。">
+  <title>JSON整形・YAML変換・検証 — ブラウザー内 — GetOpenInbox</title>
+  <meta name="description" content="ブラウザーでJSON整形・検証・圧縮、JSON⇄YAML変換、結果コピー。テキストは端末内に留まりアップロードされません。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#197c4d">
   <link rel="canonical" href="https://getopeninbox.com/ja/tools/json-formatter/">
@@ -14,8 +14,8 @@
   <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/tools/json-formatter/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="GetOpenInbox">
-  <meta property="og:title" content="JSON整形・検証・圧縮 — ブラウザー内 — GetOpenInbox">
-  <meta property="og:description" content="ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。">
+  <meta property="og:title" content="JSON整形・YAML変換・検証 — ブラウザー内 — GetOpenInbox">
+  <meta property="og:description" content="ブラウザーでJSON整形・検証・圧縮、JSON⇄YAML変換、結果コピー。テキストは端末内に留まりアップロードされません。">
   <meta property="og:url" content="https://getopeninbox.com/ja/tools/json-formatter/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://getopeninbox.com/og.jpg">
@@ -26,30 +26,37 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/content.min.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"JSON整形・検証・圧縮 — ブラウザー内","description":"ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/tools/json-formatter/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://getopeninbox.com/ja/tools/"},{"@type":"ListItem","position":3,"name":"JSON整形・検証・圧縮 — ブラウザー内","item":"https://getopeninbox.com/ja/tools/json-formatter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"フォーマッタ利用時にJSONはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。整形・検証・圧縮はブラウザー内で行います。貼り付けたJSONはGetOpenInboxに送られません。"}},{"@type":"Question","name":"検証は何を確認しますか？","acceptedAnswer":{"@type":"Answer","text":"ブラウザーのJSONパーサーで構文を確認します。有効は整形式という意味で、スキーマや業務ルールの正しさではありません。"}},{"@type":"Question","name":"整形と圧縮の違いは？","acceptedAnswer":{"@type":"Answer","text":"整形はインデント付きで読みやすくします。圧縮は不要な空白を除き、コピー用に短くします。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"JSON整形・YAML変換・検証 — ブラウザー内","description":"ブラウザーでJSON整形・検証・圧縮、JSON⇄YAML変換、結果コピー。テキストは端末内に留まりアップロードされません。","datePublished":"2026-12-01","dateModified":"2026-12-03","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/tools/json-formatter/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://getopeninbox.com/ja/tools/"},{"@type":"ListItem","position":3,"name":"JSON整形・YAML変換・検証 — ブラウザー内","item":"https://getopeninbox.com/ja/tools/json-formatter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"JSONやYAMLはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。整形・検証・圧縮・JSON⇄YAMLはブラウザー内です。貼り付けたテキストはGetOpenInboxに送られません。"}},{"@type":"Question","name":"検証は何を確認しますか？","acceptedAnswer":{"@type":"Answer","text":"ブラウザーのJSONパーサーで構文を確認します。有効は整形式という意味で、スキーマや業務ルールの正しさではありません。"}},{"@type":"Question","name":"JSON → YAML / YAML → JSON は？","acceptedAnswer":{"@type":"Answer","text":"JSON→YAMLはJSONを解析してYAMLを出力。YAML→JSONはYAMLを解析して整形JSONにします。特殊なYAMLタグは対象外です。"}},{"@type":"Question","name":"コピーは何をコピーしますか？","acceptedAnswer":{"@type":"Answer","text":"結果欄があればそれを、なければ入力欄をクリップボードへ。多くのブラウザーではHTTPSが必要です。"}}]}]}</script>
 </head>
 <body>
   <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><a href="/ja/developers/">開発者向け</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
   <main class="content-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/tools/">ツール</a></nav>
   <article class="article">
-    <header class="article-header"><span class="eyebrow">ツール</span><h1>JSON整形・検証・圧縮 — ブラウザー内</h1><p class="dek">ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。</p><time datetime="2026-12-01">更新日 2026-12-01</time></header>
-    <div class="article-body"><div id="json-formatter-app" class="header-analyzer-mount" aria-live="polite"></div><p>この<strong>JSONフォーマッタ</strong>で、ブラウザー内だけ<strong>整形</strong>・<strong>検証</strong>・<strong>圧縮</strong>できます。貼り付けたテキストは端末に留まり、GetOpenInboxへアップロードされません。</p>
+    <header class="article-header"><span class="eyebrow">ツール</span><h1>JSON整形・YAML変換・検証 — ブラウザー内</h1><p class="dek">ブラウザーでJSON整形・検証・圧縮、JSON⇄YAML変換、結果コピー。テキストは端末内に留まりアップロードされません。</p><time datetime="2026-12-03">更新日 2026-12-03</time></header>
+    <div class="article-body"><div id="json-formatter-app" class="header-analyzer-mount" aria-live="polite"></div><p>この<strong>JSONフォーマッタ</strong>で、ブラウザー内だけ<strong>整形</strong>・<strong>検証</strong>・<strong>圧縮</strong>、<strong>JSON⇄YAML</strong>変換、<strong>コピー</strong>ができます。貼り付けたテキストは端末に留まり、GetOpenInboxへアップロードされません。</p>
 <h2>使い方</h2>
 <ol>
-<li>上のツールにJSONを貼り付けます。</li>
-<li><strong>整形</strong>でインデント、<strong>圧縮</strong>で1行化、<strong>検証</strong>で構文のみ確認します。</li>
-<li>必要なら結果をコピーします。</li>
+<li>上のツールにJSONまたはYAMLを貼り付けます。</li>
+<li>ツールバーから操作を選びます：<ul>
+<li><strong>整形</strong> — インデント付きJSON</li>
+<li><strong>圧縮</strong> — 1行JSON</li>
+<li><strong>検証</strong> — 構文のみ</li>
+<li><strong>JSON → YAML</strong> / <strong>YAML → JSON</strong> — 形式変換</li>
+<li><strong>コピー</strong> — 結果優先、なければ入力</li>
+</ul>
+</li>
+<li><strong>サンプル</strong>または<strong>クリア</strong>でリセットできます。</li>
 </ol>
 <h2>制限</h2>
 <ul>
 <li>JSON Schema や OpenAPI の強制はしません。</li>
-<li>MessagePack や NDJSON パイプラインは対象外です。</li>
+<li>一般的なマップ／リスト／スカラー向け。特殊タグや複雑なアンカーは対象外です。</li>
 <li>極端に大きい貼り付けはブラウザーメモリの制約を受けます。</li>
 </ul>
 <p>関連: <a href="/ja/tools/base64-encode-decode/">Base64</a>、<a href="/ja/tools/jwt-decoder/">JWTデコーダー</a>、<a href="/ja/tools/url-encode-decode/">URLエンコード</a>。</p>
 </div>
-    <section class="article-faq"><h2>よくある質問</h2><details><summary>フォーマッタ利用時にJSONはアップロードされますか？</summary><p>いいえ。整形・検証・圧縮はブラウザー内で行います。貼り付けたJSONはGetOpenInboxに送られません。</p></details><details><summary>検証は何を確認しますか？</summary><p>ブラウザーのJSONパーサーで構文を確認します。有効は整形式という意味で、スキーマや業務ルールの正しさではありません。</p></details><details><summary>整形と圧縮の違いは？</summary><p>整形はインデント付きで読みやすくします。圧縮は不要な空白を除き、コピー用に短くします。</p></details></section>
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>JSONやYAMLはアップロードされますか？</summary><p>いいえ。整形・検証・圧縮・JSON⇄YAMLはブラウザー内です。貼り付けたテキストはGetOpenInboxに送られません。</p></details><details><summary>検証は何を確認しますか？</summary><p>ブラウザーのJSONパーサーで構文を確認します。有効は整形式という意味で、スキーマや業務ルールの正しさではありません。</p></details><details><summary>JSON → YAML / YAML → JSON は？</summary><p>JSON→YAMLはJSONを解析してYAMLを出力。YAML→JSONはYAMLを解析して整形JSONにします。特殊なYAMLタグは対象外です。</p></details><details><summary>コピーは何をコピーしますか？</summary><p>結果欄があればそれを、なければ入力欄をクリップボードへ。多くのブラウザーではHTTPSが必要です。</p></details></section>
   </article>
   <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/base64-encode-decode/">Base64エンコード・デコード — ブラウザー内</a></li><li><a href="/ja/tools/jwt-decoder/">JWTデコーダー — 署名検証なし</a></li><li><a href="/ja/tools/url-encode-decode/">URLエンコード・デコード — ブラウザー内</a></li><li><a href="/ja/tools/uuid-generator/">UUID・トークン生成 — Web Crypto</a></li></ul></aside>
 </main>

@@ -26,11 +26,13 @@
   },
   "dependencies": {
     "jose": "^6.2.8",
+    "js-yaml": "^3.15.1",
     "postal-mime": "^2.7.5",
     "sanitize-html": "^2.17.6"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260804.1",
+    "@types/js-yaml": "^3.12.5",
     "@types/qrcode": "^1.5.6",
     "@types/sanitize-html": "^2.16.0",
     "esbuild": "^0.28.1",

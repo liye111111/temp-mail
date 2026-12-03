@@ -31,6 +31,7 @@ Temporary email content expires automatically from object storage. Limited opera
 ## Published resources
 
 - [Burner Email vs Temporary Email: What’s the Difference?](https://getopeninbox.com/comparisons/burner-email-vs-temporary-email/): Compare burner email, temporary inboxes, aliases, and secondary accounts by lifespan, privacy, recovery, and appropriate use—plus when GetOpenInbox fits.
+- [JSON Formatter, YAML Converter & Validator — Browser Local](https://getopeninbox.com/tools/json-formatter/): Format, validate, compress JSON, convert JSON ⇄ YAML, and copy results in your browser. Text stays local on GetOpenInbox.
 - [Is Temporary Email Safe? Privacy, Security, and Common Risks](https://getopeninbox.com/guides/is-temporary-email-safe/): Temporary email can hide your personal address for low-risk tasks—but others may see an open session, and it is not anonymous or safe for recovery accounts.
 - [SPF Checker, DKIM & DMARC Checker — Free MX Lookup](https://getopeninbox.com/tools/spf-dkim-dmarc-checker/): Free SPF checker, DKIM checker, and DMARC checker with MX lookup in your browser. DNS configuration signals only—not a message safety verdict.
 - [Temporary Email for Testing: A Practical Guide for Developers and QA](https://getopeninbox.com/developers/temporary-email-for-testing/): Learn where temporary inboxes fit in email testing, what they can validate, and when teams need a dedicated test environment instead.
@@ -40,7 +41,6 @@ Temporary email content expires automatically from object storage. Limited opera
 - [What Is a Disposable Email and How Does It Work?](https://getopeninbox.com/guides/what-is-temporary-email/): Learn how disposable email works, when a temporary inbox is useful, and when you should use a permanent email address instead.
 - [Base64 Encode & Decode Online — Browser Local](https://getopeninbox.com/tools/base64-encode-decode/): Encode or decode Base64 in your browser with UTF-8 text. Input stays local and is not uploaded to GetOpenInbox.
 - [Email Header Analyzer Online — SPF, DKIM, DMARC & Raw Source](https://getopeninbox.com/tools/email-header-analyzer/): Paste email headers in your browser or receive a test message in a temporary inbox. Review SPF, DKIM, DMARC, and raw source. Pass ≠ safe.
-- [JSON Formatter, Validator & Compressor — Browser Local](https://getopeninbox.com/tools/json-formatter/): Format, validate, or minify JSON in your browser. Text stays on the device and is not uploaded to GetOpenInbox.
 - [JWT Decoder Online — No Signature Verification](https://getopeninbox.com/tools/jwt-decoder/): Decode JWT header and payload in your browser. Signatures are shown but not verified. Tokens are not uploaded.
 - [QR Code Generator Online — Browser Local PNG](https://getopeninbox.com/tools/qr-code-generator/): Create a QR code from text or a URL in your browser and download a PNG. Input is not uploaded to GetOpenInbox.
 - [Unix Timestamp Converter — Seconds, Milliseconds & ISO](https://getopeninbox.com/tools/unix-timestamp-converter/): Convert Unix timestamps to UTC/local dates and back in your browser. Values stay local on GetOpenInbox.
@@ -50,6 +50,7 @@ Temporary email content expires automatically from object storage. Limited opera
 - [How to Read SPF, DKIM, and DMARC Results in Email Headers](https://getopeninbox.com/developers/spf-dkim-dmarc-email-headers/): Interpret SPF, DKIM, and DMARC results, understand domain alignment, and learn why authentication passes do not guarantee a safe message.
 - [What Is a Burner Email? Uses, Benefits, and Limitations](https://getopeninbox.com/guides/what-is-a-burner-email/): Understand what a burner email is, how it differs from a permanent inbox, and when a disposable address is or is not appropriate.
 - [バーナーメールと一時メールの違い](https://getopeninbox.com/ja/comparisons/burner-email-vs-temporary-email/): バーナーメール、一時受信箱、エイリアス、サブアカウントを期間・復旧・用途で比較し、GetOpenInboxが合う場面を示します。
+- [JSON整形・YAML変換・検証 — ブラウザー内](https://getopeninbox.com/ja/tools/json-formatter/): ブラウザーでJSON整形・検証・圧縮、JSON⇄YAML変換、結果コピー。テキストは端末内に留まりアップロードされません。
 - [一時メールは安全？プライバシーと主なリスク](https://getopeninbox.com/ja/guides/is-temporary-email-safe/): 一時メールは低リスク用途で個人アドレスを隠せますが、開いているセッションは他人に読まれることがあり、匿名でも復旧用でもありません。
 - [SPFチェッカー・DKIM・DMARCチェッカー — 無料MX照会](https://getopeninbox.com/ja/tools/spf-dkim-dmarc-checker/): ブラウザーで無料のSPF／DKIM／DMARCチェッカーとMX照会。DNS設定の信号であり、メール安全の証明ではありません。
 - [テスト用一時メール：開発者とQAの実践ガイド](https://getopeninbox.com/ja/developers/temporary-email-for-testing/): メールテストで一時受信箱が役立つ範囲と、専用テスト環境が必要な場面を解説します。
@@ -59,7 +60,6 @@ Temporary email content expires automatically from object storage. Limited opera
 - [使い捨てメールとは？仕組みと使い方](https://getopeninbox.com/ja/guides/what-is-temporary-email/): 使い捨てメールの仕組み、一時受信箱が役立つ場面、恒久的なメールを選ぶべき場面を解説します。
 - [Base64エンコード・デコード — ブラウザー内](https://getopeninbox.com/ja/tools/base64-encode-decode/): ブラウザーでUTF-8テキストをBase64変換。入力はローカルに留まり、GetOpenInboxへアップロードされません。
 - [メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース](https://getopeninbox.com/ja/tools/email-header-analyzer/): ブラウザーでヘッダーを貼り付けるか、一時受信箱でテストメールを受信。SPF・DKIM・DMARCと生ソースを確認。pass ≠ 安全。
-- [JSON整形・検証・圧縮 — ブラウザー内](https://getopeninbox.com/ja/tools/json-formatter/): ブラウザーでJSONを整形・検証・圧縮。テキストは端末内に留まり、GetOpenInboxへアップロードされません。
 - [JWTデコーダー — 署名検証なし](https://getopeninbox.com/ja/tools/jwt-decoder/): ブラウザーでJWTのヘッダーとペイロードをデコード。署名は表示のみで検証しません。トークンはアップロードされません。
 - [QRコード生成 — ブラウザー内PNG](https://getopeninbox.com/ja/tools/qr-code-generator/): ブラウザーでテキストやURLからQRを作りPNG保存。入力はGetOpenInboxへアップロードされません。
 - [Unixタイムスタンプ変換 — 秒・ミリ秒・ISO](https://getopeninbox.com/ja/tools/unix-timestamp-converter/): ブラウザーでUnix時刻とUTC/ローカル日時を相互変換。値はローカルに留まります。
@@ -69,6 +69,7 @@ Temporary email content expires automatically from object storage. Limited opera
 - [メールヘッダーのSPF・DKIM・DMARC結果の読み方](https://getopeninbox.com/ja/developers/spf-dkim-dmarc-email-headers/): SPF、DKIM、DMARC、ドメイン整合性、認証成功が安全を保証しない理由を説明します。
 - [バーナーメールとは？用途、利点、制限](https://getopeninbox.com/ja/guides/what-is-a-burner-email/): バーナーメールの意味、恒久的な受信箱との違い、適切な用途を解説します。
 - [备用邮箱与临时邮箱有什么区别？](https://getopeninbox.com/zh/comparisons/burner-email-vs-temporary-email/): 从期限、隐私、找回与用途对比 burner、临时收件箱、别名与永久账户，并说明 GetOpenInbox 适用场景。
+- [JSON 格式化 / YAML 互转 / 校验 — 浏览器本地](https://getopeninbox.com/zh/tools/json-formatter/): 在浏览器中格式化、校验、压缩 JSON，JSON⇄YAML 互转并复制结果。文本留在本机，不会上传。
 - [临时邮箱安全吗？隐私、安全与常见风险](https://getopeninbox.com/zh/guides/is-temporary-email-safe/): 临时邮箱可在低风险场景隐藏个人地址，但开启中的会话可能被他人看到；它既非匿名，也不适合找回类账户。
 - [SPF 检查器、DKIM 与 DMARC 检查器 — 免费 MX 查询](https://getopeninbox.com/zh/tools/spf-dkim-dmarc-checker/): 在浏览器免费做 SPF / DKIM / DMARC 检查与 MX 查询。仅为 DNS 配置信号，不是邮件安全裁决。
 - [用于测试的临时邮箱：开发与 QA 实用指南](https://getopeninbox.com/zh/developers/temporary-email-for-testing/): 了解临时收件箱可以验证哪些邮件流程，以及何时需要专用测试环境。
@@ -78,7 +79,6 @@ Temporary email content expires automatically from object storage. Limited opera
 - [什么是一次性邮箱？它如何工作？](https://getopeninbox.com/zh/guides/what-is-temporary-email/): 了解一次性邮箱的工作方式、适用场景，以及何时应该改用长期邮箱。
 - [Base64 编码 / 解码 — 浏览器本地](https://getopeninbox.com/zh/tools/base64-encode-decode/): 在浏览器用 UTF-8 文本做 Base64 编解码。输入留在本地，不会上传到 GetOpenInbox。
 - [在线邮件头分析器 — SPF、DKIM、DMARC 与原始源码](https://getopeninbox.com/zh/tools/email-header-analyzer/): 在浏览器粘贴邮件头，或用临时收件箱接收测试邮件。查看 SPF、DKIM、DMARC 与原始源码。通过 ≠ 安全。
-- [JSON 格式化 / 校验 / 压缩 — 浏览器本地](https://getopeninbox.com/zh/tools/json-formatter/): 在浏览器中格式化、校验或压缩 JSON。文本留在本机，不会上传到 GetOpenInbox。
 - [JWT 解码器 — 不验证签名](https://getopeninbox.com/zh/tools/jwt-decoder/): 在浏览器解码 JWT 的 header 与 payload。签名仅展示不验证。令牌不会上传。
 - [二维码生成 — 浏览器本地 PNG](https://getopeninbox.com/zh/tools/qr-code-generator/): 在浏览器从文本或 URL 生成二维码并下载 PNG。输入不会上传到 GetOpenInbox。
 - [Unix 时间戳转换 — 秒 / 毫秒 / ISO](https://getopeninbox.com/zh/tools/unix-timestamp-converter/): 在浏览器将 Unix 时间戳与 UTC/本地日期互转。数值留在本地。
