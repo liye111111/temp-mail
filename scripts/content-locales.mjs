@@ -521,6 +521,103 @@ GetOpenInboxのセッションは約**30分**です。送信が遅い、また�
 
 - [RFC 5321](https://www.rfc-editor.org/info/rfc5321/)、[RFC 5322](https://www.rfc-editor.org/info/rfc5322/)
 - [RFC 7208](https://www.rfc-editor.org/info/rfc7208/)、[RFC 6376](https://www.rfc-editor.org/info/rfc6376/)、[RFC 9989](https://www.rfc-editor.org/info/rfc9989/)、[RFC 8601](https://www.rfc-editor.org/info/rfc8601/)
+- [CISA Secure Our World](https://www.cisa.gov/secure-our-world)` },
+    "how-to-view-email-headers": { title: "Gmail・Outlook・Apple Mailでメールヘッダーを表示する方法", description: "Gmail、Outlook、Apple Mailから完全なメールヘッダーをコピーし、解析ツールへ貼り付けるか、一時受信箱でテストメールを受け取ります。", faq: [
+      { question: "Gmailでメールヘッダーを見るには？", answer: "パソコンでメールを開き、返信の横のその他（⋮）→「メッセージのソースを表示」を選び、「クリップボードにコピー」でヘッダーを含む原文をコピーします。" },
+      { question: "Outlookでメールヘッダーを見るには？", answer: "新しいOutlookまたはWeb版では、メールを開き、その他→表示→メッセージの詳細を選びヘッダーをコピーします。クラシック版Windowsでは、メッセージウィンドウでファイル→プロパティ→インターネットヘッダーを使います。" },
+      { question: "ヘッダーをコピーしたあと何をすればよいですか？", answer: "メールヘッダー解析ツールに貼り付けてAuthentication-Resultsなどを読むか、ライブ配信で受信側が付与したヘッダーが必要なら一時受信箱へテスト送信します。" },
+      { question: "メールヘッダーは安全の証明になりますか？", answer: "いいえ。経路と認証の手がかりにはなりますが、信頼できる受信前の項目は偽造され得て、認証済みアカウントから有害メールが来ることもあります。" },
+    ], body: `**メールヘッダー**は、アドレス、タイムスタンプ、配送ホップ、多くの場合SPF・DKIM・DMARCの結果など、メッセージに付随する技術メタデータです。クライアントの原文／メッセージ詳細を開き、ヘッダー一式をコピーして[メールヘッダー解析](/ja/tools/email-header-analyzer/)へ貼り付けるか、受信側が付けた新しいヘッダーが必要なら[一時受信箱](/ja/)でテストメールを受け取ります。
+
+メニュー名はクライアントの版で変わります。表示が違うときは各提供者の最新ヘルプを優先してください。
+
+## ヘッダーを見る理由
+
+| 目的 | ヘッダーで分かること | 限界 |
+| --- | --- | --- |
+| 認証の確認 | \`Authentication-Results\`のSPF/DKIM/DMARC | pass≠安全 |
+| 身分の比較 | 表示上の\`From\`と\`Return-Path\`／署名ドメイン | 差が正当な場合もある |
+| 配送の追跡 | \`Received\`ホップの経路と遅延の手がかり | 早いホップは偽造され得る |
+| サポート／QA | 転送で書き換えずに証拠を共有 | 共有前に秘密情報を伏せる |
+
+インターネットメッセージ形式は[RFC 5322](https://www.rfc-editor.org/info/rfc5322/)、認証結果の記録は多くの場合[RFC 8601](https://www.rfc-editor.org/info/rfc8601/)です。
+
+## Gmailでメールヘッダーを表示する
+
+公式手順：[Gmail ヘルプ — メールのヘッダーを確認する](https://support.google.com/mail/answer/29436)。
+
+1. パソコンで[Gmail](https://mail.google.com/)を開き、対象メールを開く。
+2. **返信**の横の**その他**（⋮）をクリック。
+3. **メッセージのソースを表示**を選ぶ。
+4. **クリップボードにコピー**（または原文全体を選択してコピー）。
+5. [オンラインメールヘッダー解析](/ja/tools/email-header-analyzer/)に貼り付ける。
+
+モバイルアプリでは完全なソース表示がないことが多いです。完全なヘッダーが必要ならデスクトップブラウザを使ってください。
+
+## Outlookでメールヘッダーを表示する
+
+公式手順：[Microsoft サポート — Outlook でインターネットメッセージヘッダーを表示する](https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook)。
+
+### 新しいOutlookまたはWeb版
+
+1. Outlook／Outlook on the webでメールを開く。
+2. **その他の操作**（⋯）をクリック。
+3. **表示** → **メッセージの詳細**を選ぶ。
+4. 詳細ペインからヘッダー文字列をコピーする。
+5. [メールヘッダー解析](/ja/tools/email-header-analyzer/)に貼り付ける。
+
+### クラシック Outlook for Windows
+
+1. メールをダブルクリックして独立ウィンドウで開く。
+2. **ファイル** → **プロパティ**。
+3. **インターネットヘッダー**欄をすべてコピーする。
+4. 解析ツールに貼り付ける。
+
+Outlookモバイルでは完全なインターネットヘッダーを出せないことが多いです。Webまたはデスクトップを使ってください。
+
+## Apple Mailでメールヘッダーを表示する
+
+1. macOSのApple Mailでメールを開く。
+2. **表示** → **メッセージ** → **すべてのヘッダー**（文言は版により異なる）、または利用できる場合は**メッセージ** → **ソースを表示**。
+3. 最初のフィールドから本文前の空行までのヘッダーブロックをコピーする。
+4. [メールヘッダー解析](/ja/tools/email-header-analyzer/)に貼り付ける。
+
+生ソースが隠れている場合は、メッセージを添付として自分に転送して \`.eml\` をテキストで開くか、原文を表示できる別クライアントを使ってください。
+
+## コピーしたあと：貼り付け vs 受信
+
+| 方法 | 向いている場面 | 注意 |
+| --- | --- | --- |
+| **ヘッダーを貼り付け** | すでにGmail／Outlook等にあるメール | GetOpenInboxの貼り付け解析は既定でブラウザ内処理し、ヘッダーをアップロードしません |
+| **一時受信箱** | 送信を制御でき、ライブ配送で受信側が付与した\`Authentication-Results\`／\`Received\`が欲しい | [一時受信箱](/ja/)を作りテスト送信し、認証／原文ビューを開く。セッションは約**30分** |
+
+「このメールはどこから来た？」程度なら貼り付けで十分なことが多いです。GetOpenInboxへの実配信の証拠が必要なQAでは受信箱パスを使ってください。
+
+続き：[メールヘッダーをステップで解析する](/ja/developers/analyze-email-headers/)、[SPF・DKIM・DMARCの読み方](/ja/developers/spf-dkim-dmarc-email-headers/)。貼り付け結果ではなく公開DNSレコードを見るなら[SPF/DKIM/DMARCチェッカー](/ja/tools/spf-dkim-dmarc-checker/)。
+
+## ヘッダーで証明できないこと
+
+- メールが安全・正当・フィッシング無しであること
+- 表示名が信頼できること
+- 信頼できる受信システムより前の全ホップが真正であること
+- 他の受信者のGmail／Outlook受信トレイに必ず入ること
+
+ヘッダー確認は証拠集めです。不審なメールは[CISA Secure Our World](https://www.cisa.gov/secure-our-world)や組織の手順に従い、調査のために危険な添付を開かないでください。
+
+## チェックリスト
+
+1. 通常の転送より**ソース表示／メッセージ詳細**を使う（転送はヘッダーを書き換える）。
+2. \`From\`／\`Subject\`だけでなく**ヘッダー一式**をコピーする。
+3. [ヘッダー解析](/ja/tools/email-header-analyzer/)へ貼るか、[一時受信箱](/ja/)で受信して確認する。
+4. 認証結果は文脈付きで読む—passは技術信号であり安全判定ではない。
+5. 秘密を含むメールの貼り付けは避け、可能なら非機密サンプルを使う。
+
+## 参考
+
+- [Gmail ヘルプ：メールのヘッダーを確認する](https://support.google.com/mail/answer/29436)
+- [Microsoft サポート：Outlook でインターネットメッセージヘッダーを表示する](https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook)
+- [RFC 5322](https://www.rfc-editor.org/info/rfc5322/)
+- [RFC 8601](https://www.rfc-editor.org/info/rfc8601/)
 - [CISA Secure Our World](https://www.cisa.gov/secure-our-world)` }
   },
   zh: {
@@ -1041,6 +1138,103 @@ GetOpenInbox 会话约 **30 分钟**。若应用发送慢，或标签页闲置�
 
 - [RFC 5321](https://www.rfc-editor.org/info/rfc5321/)、[RFC 5322](https://www.rfc-editor.org/info/rfc5322/)
 - [RFC 7208](https://www.rfc-editor.org/info/rfc7208/)、[RFC 6376](https://www.rfc-editor.org/info/rfc6376/)、[RFC 9989](https://www.rfc-editor.org/info/rfc9989/)、[RFC 8601](https://www.rfc-editor.org/info/rfc8601/)
+- [CISA Secure Our World](https://www.cisa.gov/secure-our-world)` },
+    "how-to-view-email-headers": { title: "如何在 Gmail、Outlook 与 Apple Mail 中查看邮件头", description: "从 Gmail、Outlook 或 Apple Mail 复制完整邮件头，粘贴到分析器；或用临时收件箱接收测试邮件以查看接收方写入的头。", faq: [
+      { question: "如何在 Gmail 中查看邮件头？", answer: "在电脑上打开邮件，点击回复旁的更多（⋮），选择“显示原始邮件”，再用“复制到剪贴板”复制含邮件头的完整原文。" },
+      { question: "如何在 Outlook 中查看邮件头？", answer: "在新版 Outlook 或网页版中，打开邮件后选择“更多操作 → 查看 → 查看邮件详细信息”，再复制邮件头。经典 Windows 版 Outlook 请打开独立窗口，使用“文件 → 属性 → Internet 邮件头”。" },
+      { question: "复制邮件头之后做什么？", answer: "粘贴到邮件头分析器以阅读 Authentication-Results 等字段；若需要实时投递中接收方新写入的头，请把测试信发到临时收件箱。" },
+      { question: "邮件头能证明邮件安全吗？", answer: "不能。邮件头提供路由与认证线索，但在可信接收之前的字段可能被伪造，且已通过认证的账户仍可能发送有害内容。" },
+    ], body: `**邮件头**是随邮件传输的技术元数据：地址、时间戳、投递跳数，以及常见的 SPF、DKIM、DMARC 结果。打开客户端的“原始邮件 / 邮件详细信息”，复制完整邮件头块，再粘贴到[邮件头分析器](/zh/tools/email-header-analyzer/)；若需要接收方新写入的头，可用[临时收件箱](/zh/)接收测试邮件。
+
+菜单文案会随客户端版本变化。若与下文不一致，请以服务商当前帮助文档为准。
+
+## 为什么要看邮件头？
+
+| 目标 | 邮件头能帮什么 | 局限 |
+| --- | --- | --- |
+| 检查认证 | 阅读 \`Authentication-Results\` 中的 SPF/DKIM/DMARC | 通过 ≠ 安全 |
+| 对比身份 | 比较可见 \`From\` 与 \`Return-Path\` / 签名域 | 差异也可能合理 |
+| 追踪投递 | 用 \`Received\` 跳数看路径与延迟线索 | 较早跳数可能被伪造 |
+| 支持 / QA | 在不普通转发改写的情况下共享证据 | 共享前请脱敏 |
+
+互联网邮件格式见 [RFC 5322](https://www.rfc-editor.org/info/rfc5322/)。认证结果通常按 [RFC 8601](https://www.rfc-editor.org/info/rfc8601/) 记录。
+
+## 在 Gmail 中查看邮件头
+
+官方说明：[Gmail 帮助 — 通过完整邮件头追踪邮件](https://support.google.com/mail/answer/29436)。
+
+1. 在电脑打开 [Gmail](https://mail.google.com/) 并打开目标邮件。
+2. 在**回复**旁点击**更多**（⋮）。
+3. 选择**显示原始邮件**。
+4. 点击**复制到剪贴板**（或全选原文复制）。
+5. 粘贴到[在线邮件头分析器](/zh/tools/email-header-analyzer/)。
+
+手机 Gmail 应用常常没有完整“显示原始邮件”入口。需要完整邮件头时请用桌面浏览器。
+
+## 在 Outlook 中查看邮件头
+
+官方说明：[Microsoft 支持 — 在 Outlook 中查看 Internet 邮件头](https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook)。
+
+### 新版 Outlook 或网页版
+
+1. 在 Outlook / Outlook on the web 打开邮件。
+2. 点击**更多操作**（⋯）。
+3. 选择**查看** → **查看邮件详细信息**。
+4. 在详细信息面板中选中并复制邮件头文本。
+5. 粘贴到[邮件头分析器](/zh/tools/email-header-analyzer/)。
+
+### 经典 Windows 版 Outlook
+
+1. 双击邮件，使其在独立窗口打开。
+2. 选择**文件** → **属性**。
+3. 复制 **Internet 邮件头**框中的全部内容。
+4. 粘贴到分析器。
+
+Outlook 移动端通常无法导出完整 Internet 邮件头。请改用网页或桌面客户端。
+
+## 在 Apple Mail 中查看邮件头
+
+1. 在 macOS 的 Apple Mail 中打开邮件。
+2. 选择**显示** → **邮件** → **所有标题**（文案因系统版本而异），或在可用时使用**邮件** → **显示原始来源 / 查看源代码**。
+3. 复制从首个字段到正文前空行之间的邮件头块。
+4. 粘贴到[邮件头分析器](/zh/tools/email-header-analyzer/)。
+
+若当前 Mail 版本隐藏原始来源，可将邮件作为附件转发给自己，用文本编辑器打开 \`.eml\`，或换用能显示原文的客户端。
+
+## 复制之后：粘贴 vs 收信
+
+| 方式 | 最适合 | 说明 |
+| --- | --- | --- |
+| **粘贴邮件头** | 邮件已在 Gmail、Outlook 等邮箱中 | GetOpenInbox 的粘贴分析默认在浏览器本地处理，不会默认上传邮件头 |
+| **临时收件箱** | 你能控制发送，并需要实时投递中接收方写入的 \`Authentication-Results\` / \`Received\` | [创建临时收件箱](/zh/)，发送测试信，再打开认证/原文视图。会话约 **30 分钟** |
+
+对“这封邮件从哪来？”类问题，粘贴通常足够。若 QA 需要证明邮件确实投递进 GetOpenInbox，请用收信路径。
+
+延伸阅读：[逐步分析邮件头](/zh/developers/analyze-email-headers/)、[如何解读 SPF、DKIM、DMARC](/zh/developers/spf-dkim-dmarc-email-headers/)。若要查公开 DNS 记录（而非粘贴结果），用 [SPF/DKIM/DMARC 检查器](/zh/tools/spf-dkim-dmarc-checker/)。
+
+## 邮件头不能证明什么
+
+- 邮件安全、合法或没有钓鱼。
+- 显示名称可信。
+- 可信接收系统之前的每一跳都真实。
+- 其他收件人的 Gmail/Outlook 收件箱一定能收到。
+
+把邮件头审查当作取证。遇到可疑邮件，请遵循 [CISA Secure Our World](https://www.cisa.gov/secure-our-world) 与组织流程，不要为了调查去打开危险附件。
+
+## 快速清单
+
+1. 优先用**显示原始邮件 / 邮件详细信息**，不要用普通转发（转发会改写邮件头）。
+2. 复制**完整**邮件头块，而不只是 \`From\` / \`Subject\`。
+3. 粘贴到[邮件头分析器](/zh/tools/email-header-analyzer/)，或在[临时收件箱](/zh/)中接收后查看。
+4. 结合上下文阅读认证结果——通过是技术信号，不是安全裁决。
+5. 尽量避免粘贴含机密的邮件；可能时使用非敏感样本。
+
+## 参考
+
+- [Gmail 帮助：通过完整邮件头追踪邮件](https://support.google.com/mail/answer/29436)
+- [Microsoft 支持：在 Outlook 中查看 Internet 邮件头](https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook)
+- [RFC 5322](https://www.rfc-editor.org/info/rfc5322/)
+- [RFC 8601](https://www.rfc-editor.org/info/rfc8601/)
 - [CISA Secure Our World](https://www.cisa.gov/secure-our-world)` }
   }
 };

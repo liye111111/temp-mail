@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail・Outlook・Apple Mailでメールヘッダーを表示する方法 — GetOpenInbox</title>
+  <meta name="description" content="Gmail、Outlook、Apple Mailから完全なメールヘッダーをコピーし、解析ツールへ貼り付けるか、一時受信箱でテストメールを受け取ります。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/ja/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="Gmail・Outlook・Apple Mailでメールヘッダーを表示する方法 — GetOpenInbox">
+  <meta property="og:description" content="Gmail、Outlook、Apple Mailから完全なメールヘッダーをコピーし、解析ツールへ貼り付けるか、一時受信箱でテストメールを受け取ります。">
+  <meta property="og:url" content="https://getopeninbox.com/ja/developers/how-to-view-email-headers/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"Gmail・Outlook・Apple Mailでメールヘッダーを表示する方法","description":"Gmail、Outlook、Apple Mailから完全なメールヘッダーをコピーし、解析ツールへ貼り付けるか、一時受信箱でテストメールを受け取ります。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/ja/developers/how-to-view-email-headers/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://getopeninbox.com/ja/"},{"@type":"ListItem","position":2,"name":"開発者向け","item":"https://getopeninbox.com/ja/developers/"},{"@type":"ListItem","position":3,"name":"Gmail・Outlook・Apple Mailでメールヘッダーを表示する方法","item":"https://getopeninbox.com/ja/developers/how-to-view-email-headers/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gmailでメールヘッダーを見るには？","acceptedAnswer":{"@type":"Answer","text":"パソコンでメールを開き、返信の横のその他（⋮）→「メッセージのソースを表示」を選び、「クリップボードにコピー」でヘッダーを含む原文をコピーします。"}},{"@type":"Question","name":"Outlookでメールヘッダーを見るには？","acceptedAnswer":{"@type":"Answer","text":"新しいOutlookまたはWeb版では、メールを開き、その他→表示→メッセージの詳細を選びヘッダーをコピーします。クラシック版Windowsでは、メッセージウィンドウでファイル→プロパティ→インターネットヘッダーを使います。"}},{"@type":"Question","name":"ヘッダーをコピーしたあと何をすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"メールヘッダー解析ツールに貼り付けてAuthentication-Resultsなどを読むか、ライブ配信で受信側が付与したヘッダーが必要なら一時受信箱へテスト送信します。"}},{"@type":"Question","name":"メールヘッダーは安全の証明になりますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。経路と認証の手がかりにはなりますが、信頼できる受信前の項目は偽造され得て、認証済みアカウントから有害メールが来ることもあります。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/ja/">GetOpenInbox</a><nav aria-label="Primary"><a href="/ja/">一時受信箱</a><a href="/ja/comparisons/">比較</a><a href="/ja/guides/">ガイド</a><a href="/ja/tools/">ツール</a><a href="/ja/developers/">開発者向け</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ja/">ホーム</a><span>›</span><a href="/ja/developers/">開発者向け</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">開発者向け</span><h1>Gmail・Outlook・Apple Mailでメールヘッダーを表示する方法</h1><p class="dek">Gmail、Outlook、Apple Mailから完全なメールヘッダーをコピーし、解析ツールへ貼り付けるか、一時受信箱でテストメールを受け取ります。</p><time datetime="2026-12-04">更新日 2026-12-04</time></header>
+    <div class="article-body"><p><strong>メールヘッダー</strong>は、アドレス、タイムスタンプ、配送ホップ、多くの場合SPF・DKIM・DMARCの結果など、メッセージに付随する技術メタデータです。クライアントの原文／メッセージ詳細を開き、ヘッダー一式をコピーして<a href="/ja/tools/email-header-analyzer/">メールヘッダー解析</a>へ貼り付けるか、受信側が付けた新しいヘッダーが必要なら<a href="/ja/">一時受信箱</a>でテストメールを受け取ります。</p>
+<p>メニュー名はクライアントの版で変わります。表示が違うときは各提供者の最新ヘルプを優先してください。</p>
+<h2>ヘッダーを見る理由</h2>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>ヘッダーで分かること</th>
+<th>限界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>認証の確認</td>
+<td><code>Authentication-Results</code>のSPF/DKIM/DMARC</td>
+<td>pass≠安全</td>
+</tr>
+<tr>
+<td>身分の比較</td>
+<td>表示上の<code>From</code>と<code>Return-Path</code>／署名ドメイン</td>
+<td>差が正当な場合もある</td>
+</tr>
+<tr>
+<td>配送の追跡</td>
+<td><code>Received</code>ホップの経路と遅延の手がかり</td>
+<td>早いホップは偽造され得る</td>
+</tr>
+<tr>
+<td>サポート／QA</td>
+<td>転送で書き換えずに証拠を共有</td>
+<td>共有前に秘密情報を伏せる</td>
+</tr>
+</tbody></table>
+<p>インターネットメッセージ形式は<a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a>、認証結果の記録は多くの場合<a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a>です。</p>
+<h2>Gmailでメールヘッダーを表示する</h2>
+<p>公式手順：<a href="https://support.google.com/mail/answer/29436" rel="noopener noreferrer">Gmail ヘルプ — メールのヘッダーを確認する</a>。</p>
+<ol>
+<li>パソコンで<a href="https://mail.google.com/" rel="noopener noreferrer">Gmail</a>を開き、対象メールを開く。</li>
+<li><strong>返信</strong>の横の<strong>その他</strong>（⋮）をクリック。</li>
+<li><strong>メッセージのソースを表示</strong>を選ぶ。</li>
+<li><strong>クリップボードにコピー</strong>（または原文全体を選択してコピー）。</li>
+<li><a href="/ja/tools/email-header-analyzer/">オンラインメールヘッダー解析</a>に貼り付ける。</li>
+</ol>
+<p>モバイルアプリでは完全なソース表示がないことが多いです。完全なヘッダーが必要ならデスクトップブラウザを使ってください。</p>
+<h2>Outlookでメールヘッダーを表示する</h2>
+<p>公式手順：<a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook" rel="noopener noreferrer">Microsoft サポート — Outlook でインターネットメッセージヘッダーを表示する</a>。</p>
+<h3>新しいOutlookまたはWeb版</h3>
+<ol>
+<li>Outlook／Outlook on the webでメールを開く。</li>
+<li><strong>その他の操作</strong>（⋯）をクリック。</li>
+<li><strong>表示</strong> → <strong>メッセージの詳細</strong>を選ぶ。</li>
+<li>詳細ペインからヘッダー文字列をコピーする。</li>
+<li><a href="/ja/tools/email-header-analyzer/">メールヘッダー解析</a>に貼り付ける。</li>
+</ol>
+<h3>クラシック Outlook for Windows</h3>
+<ol>
+<li>メールをダブルクリックして独立ウィンドウで開く。</li>
+<li><strong>ファイル</strong> → <strong>プロパティ</strong>。</li>
+<li><strong>インターネットヘッダー</strong>欄をすべてコピーする。</li>
+<li>解析ツールに貼り付ける。</li>
+</ol>
+<p>Outlookモバイルでは完全なインターネットヘッダーを出せないことが多いです。Webまたはデスクトップを使ってください。</p>
+<h2>Apple Mailでメールヘッダーを表示する</h2>
+<ol>
+<li>macOSのApple Mailでメールを開く。</li>
+<li><strong>表示</strong> → <strong>メッセージ</strong> → <strong>すべてのヘッダー</strong>（文言は版により異なる）、または利用できる場合は<strong>メッセージ</strong> → <strong>ソースを表示</strong>。</li>
+<li>最初のフィールドから本文前の空行までのヘッダーブロックをコピーする。</li>
+<li><a href="/ja/tools/email-header-analyzer/">メールヘッダー解析</a>に貼り付ける。</li>
+</ol>
+<p>生ソースが隠れている場合は、メッセージを添付として自分に転送して <code>.eml</code> をテキストで開くか、原文を表示できる別クライアントを使ってください。</p>
+<h2>コピーしたあと：貼り付け vs 受信</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>向いている場面</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ヘッダーを貼り付け</strong></td>
+<td>すでにGmail／Outlook等にあるメール</td>
+<td>GetOpenInboxの貼り付け解析は既定でブラウザ内処理し、ヘッダーをアップロードしません</td>
+</tr>
+<tr>
+<td><strong>一時受信箱</strong></td>
+<td>送信を制御でき、ライブ配送で受信側が付与した<code>Authentication-Results</code>／<code>Received</code>が欲しい</td>
+<td><a href="/ja/">一時受信箱</a>を作りテスト送信し、認証／原文ビューを開く。セッションは約<strong>30分</strong></td>
+</tr>
+</tbody></table>
+<p>「このメールはどこから来た？」程度なら貼り付けで十分なことが多いです。GetOpenInboxへの実配信の証拠が必要なQAでは受信箱パスを使ってください。</p>
+<p>続き：<a href="/ja/developers/analyze-email-headers/">メールヘッダーをステップで解析する</a>、<a href="/ja/developers/spf-dkim-dmarc-email-headers/">SPF・DKIM・DMARCの読み方</a>。貼り付け結果ではなく公開DNSレコードを見るなら<a href="/ja/tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARCチェッカー</a>。</p>
+<h2>ヘッダーで証明できないこと</h2>
+<ul>
+<li>メールが安全・正当・フィッシング無しであること</li>
+<li>表示名が信頼できること</li>
+<li>信頼できる受信システムより前の全ホップが真正であること</li>
+<li>他の受信者のGmail／Outlook受信トレイに必ず入ること</li>
+</ul>
+<p>ヘッダー確認は証拠集めです。不審なメールは<a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a>や組織の手順に従い、調査のために危険な添付を開かないでください。</p>
+<h2>チェックリスト</h2>
+<ol>
+<li>通常の転送より<strong>ソース表示／メッセージ詳細</strong>を使う（転送はヘッダーを書き換える）。</li>
+<li><code>From</code>／<code>Subject</code>だけでなく<strong>ヘッダー一式</strong>をコピーする。</li>
+<li><a href="/ja/tools/email-header-analyzer/">ヘッダー解析</a>へ貼るか、<a href="/ja/">一時受信箱</a>で受信して確認する。</li>
+<li>認証結果は文脈付きで読む—passは技術信号であり安全判定ではない。</li>
+<li>秘密を含むメールの貼り付けは避け、可能なら非機密サンプルを使う。</li>
+</ol>
+<h2>参考</h2>
+<ul>
+<li><a href="https://support.google.com/mail/answer/29436" rel="noopener noreferrer">Gmail ヘルプ：メールのヘッダーを確認する</a></li>
+<li><a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook" rel="noopener noreferrer">Microsoft サポート：Outlook でインターネットメッセージヘッダーを表示する</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a></li>
+<li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a></li>
+</ul>
+</div>
+    <section class="article-faq"><h2>よくある質問</h2><details><summary>Gmailでメールヘッダーを見るには？</summary><p>パソコンでメールを開き、返信の横のその他（⋮）→「メッセージのソースを表示」を選び、「クリップボードにコピー」でヘッダーを含む原文をコピーします。</p></details><details><summary>Outlookでメールヘッダーを見るには？</summary><p>新しいOutlookまたはWeb版では、メールを開き、その他→表示→メッセージの詳細を選びヘッダーをコピーします。クラシック版Windowsでは、メッセージウィンドウでファイル→プロパティ→インターネットヘッダーを使います。</p></details><details><summary>ヘッダーをコピーしたあと何をすればよいですか？</summary><p>メールヘッダー解析ツールに貼り付けてAuthentication-Resultsなどを読むか、ライブ配信で受信側が付与したヘッダーが必要なら一時受信箱へテスト送信します。</p></details><details><summary>メールヘッダーは安全の証明になりますか？</summary><p>いいえ。経路と認証の手がかりにはなりますが、信頼できる受信前の項目は偽造され得て、認証済みアカウントから有害メールが来ることもあります。</p></details></section>
+  </article>
+  <aside class="related"><h2>関連記事</h2><ul><li><a href="/ja/tools/email-header-analyzer/">メールヘッダー解析（オンライン）— SPF・DKIM・DMARCと生ソース</a></li><li><a href="/ja/developers/analyze-email-headers/">メールヘッダーを分析する手順</a></li><li><a href="/ja/developers/spf-dkim-dmarc-email-headers/">メールヘッダーのSPF・DKIM・DMARC結果の読み方</a></li><li><a href="/ja/tools/spf-dkim-dmarc-checker/">SPFチェッカー・DKIM・DMARCチェッカー — 無料MX照会</a></li><li><a href="/ja/developers/temporary-email-for-testing/">テスト用一時メール：開発者とQAの実践ガイド</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInboxは、低リスクで短期間の用途に一時メールを提供します。</p><a href="/ja/">一時受信箱を作成</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  
+</body>
+</html>

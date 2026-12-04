@@ -4,7 +4,7 @@ description: "Paste email headers in your browser or receive a test message in a
 slug: email-header-analyzer
 category: tools
 publishedAt: 2026-08-17
-updatedAt: 2026-12-01
+updatedAt: 2026-12-04
 author: GetOpenInbox
 keywords:
   - email header analyzer
@@ -14,6 +14,7 @@ keywords:
   - check email headers
 draft: false
 related:
+  - how-to-view-email-headers
   - spf-dkim-dmarc-checker
   - analyze-email-headers
   - spf-dkim-dmarc-email-headers
@@ -39,7 +40,7 @@ Use the tool above to paste headers, or [create a temporary inbox](/) when you n
 
 ## How to analyze pasted headers
 
-1. Copy the full header block (or the “Show original” / message source view) from Gmail, Outlook, or another client.
+1. Copy the full header block (or the “Show original” / message source view) from Gmail, Outlook, or another client. Need the click-path? See [how to view email headers](/developers/how-to-view-email-headers/).
 2. Paste it into the analyzer on this page.
 3. Select **Analyze** to read identity fields, SPF/DKIM/DMARC from `Authentication-Results`, and a Received-chain summary.
 4. Treat pass/fail as technical signals only—not a safety verdict.

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>如何在 Gmail、Outlook 与 Apple Mail 中查看邮件头 — GetOpenInbox</title>
+  <meta name="description" content="从 Gmail、Outlook 或 Apple Mail 复制完整邮件头，粘贴到分析器；或用临时收件箱接收测试邮件以查看接收方写入的头。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/zh/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="如何在 Gmail、Outlook 与 Apple Mail 中查看邮件头 — GetOpenInbox">
+  <meta property="og:description" content="从 Gmail、Outlook 或 Apple Mail 复制完整邮件头，粘贴到分析器；或用临时收件箱接收测试邮件以查看接收方写入的头。">
+  <meta property="og:url" content="https://getopeninbox.com/zh/developers/how-to-view-email-headers/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"如何在 Gmail、Outlook 与 Apple Mail 中查看邮件头","description":"从 Gmail、Outlook 或 Apple Mail 复制完整邮件头，粘贴到分析器；或用临时收件箱接收测试邮件以查看接收方写入的头。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/zh/developers/how-to-view-email-headers/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://getopeninbox.com/zh/"},{"@type":"ListItem","position":2,"name":"开发者","item":"https://getopeninbox.com/zh/developers/"},{"@type":"ListItem","position":3,"name":"如何在 Gmail、Outlook 与 Apple Mail 中查看邮件头","item":"https://getopeninbox.com/zh/developers/how-to-view-email-headers/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何在 Gmail 中查看邮件头？","acceptedAnswer":{"@type":"Answer","text":"在电脑上打开邮件，点击回复旁的更多（⋮），选择“显示原始邮件”，再用“复制到剪贴板”复制含邮件头的完整原文。"}},{"@type":"Question","name":"如何在 Outlook 中查看邮件头？","acceptedAnswer":{"@type":"Answer","text":"在新版 Outlook 或网页版中，打开邮件后选择“更多操作 → 查看 → 查看邮件详细信息”，再复制邮件头。经典 Windows 版 Outlook 请打开独立窗口，使用“文件 → 属性 → Internet 邮件头”。"}},{"@type":"Question","name":"复制邮件头之后做什么？","acceptedAnswer":{"@type":"Answer","text":"粘贴到邮件头分析器以阅读 Authentication-Results 等字段；若需要实时投递中接收方新写入的头，请把测试信发到临时收件箱。"}},{"@type":"Question","name":"邮件头能证明邮件安全吗？","acceptedAnswer":{"@type":"Answer","text":"不能。邮件头提供路由与认证线索，但在可信接收之前的字段可能被伪造，且已通过认证的账户仍可能发送有害内容。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/zh/">GetOpenInbox</a><nav aria-label="Primary"><a href="/zh/">临时邮箱</a><a href="/zh/comparisons/">对比</a><a href="/zh/guides/">指南</a><a href="/zh/tools/">工具</a><a href="/zh/developers/">开发者</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/zh/">首页</a><span>›</span><a href="/zh/developers/">开发者</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">开发者</span><h1>如何在 Gmail、Outlook 与 Apple Mail 中查看邮件头</h1><p class="dek">从 Gmail、Outlook 或 Apple Mail 复制完整邮件头，粘贴到分析器；或用临时收件箱接收测试邮件以查看接收方写入的头。</p><time datetime="2026-12-04">更新于 2026-12-04</time></header>
+    <div class="article-body"><p><strong>邮件头</strong>是随邮件传输的技术元数据：地址、时间戳、投递跳数，以及常见的 SPF、DKIM、DMARC 结果。打开客户端的“原始邮件 / 邮件详细信息”，复制完整邮件头块，再粘贴到<a href="/zh/tools/email-header-analyzer/">邮件头分析器</a>；若需要接收方新写入的头，可用<a href="/zh/">临时收件箱</a>接收测试邮件。</p>
+<p>菜单文案会随客户端版本变化。若与下文不一致，请以服务商当前帮助文档为准。</p>
+<h2>为什么要看邮件头？</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>邮件头能帮什么</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>检查认证</td>
+<td>阅读 <code>Authentication-Results</code> 中的 SPF/DKIM/DMARC</td>
+<td>通过 ≠ 安全</td>
+</tr>
+<tr>
+<td>对比身份</td>
+<td>比较可见 <code>From</code> 与 <code>Return-Path</code> / 签名域</td>
+<td>差异也可能合理</td>
+</tr>
+<tr>
+<td>追踪投递</td>
+<td>用 <code>Received</code> 跳数看路径与延迟线索</td>
+<td>较早跳数可能被伪造</td>
+</tr>
+<tr>
+<td>支持 / QA</td>
+<td>在不普通转发改写的情况下共享证据</td>
+<td>共享前请脱敏</td>
+</tr>
+</tbody></table>
+<p>互联网邮件格式见 <a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a>。认证结果通常按 <a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a> 记录。</p>
+<h2>在 Gmail 中查看邮件头</h2>
+<p>官方说明：<a href="https://support.google.com/mail/answer/29436" rel="noopener noreferrer">Gmail 帮助 — 通过完整邮件头追踪邮件</a>。</p>
+<ol>
+<li>在电脑打开 <a href="https://mail.google.com/" rel="noopener noreferrer">Gmail</a> 并打开目标邮件。</li>
+<li>在<strong>回复</strong>旁点击<strong>更多</strong>（⋮）。</li>
+<li>选择<strong>显示原始邮件</strong>。</li>
+<li>点击<strong>复制到剪贴板</strong>（或全选原文复制）。</li>
+<li>粘贴到<a href="/zh/tools/email-header-analyzer/">在线邮件头分析器</a>。</li>
+</ol>
+<p>手机 Gmail 应用常常没有完整“显示原始邮件”入口。需要完整邮件头时请用桌面浏览器。</p>
+<h2>在 Outlook 中查看邮件头</h2>
+<p>官方说明：<a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook" rel="noopener noreferrer">Microsoft 支持 — 在 Outlook 中查看 Internet 邮件头</a>。</p>
+<h3>新版 Outlook 或网页版</h3>
+<ol>
+<li>在 Outlook / Outlook on the web 打开邮件。</li>
+<li>点击<strong>更多操作</strong>（⋯）。</li>
+<li>选择<strong>查看</strong> → <strong>查看邮件详细信息</strong>。</li>
+<li>在详细信息面板中选中并复制邮件头文本。</li>
+<li>粘贴到<a href="/zh/tools/email-header-analyzer/">邮件头分析器</a>。</li>
+</ol>
+<h3>经典 Windows 版 Outlook</h3>
+<ol>
+<li>双击邮件，使其在独立窗口打开。</li>
+<li>选择<strong>文件</strong> → <strong>属性</strong>。</li>
+<li>复制 <strong>Internet 邮件头</strong>框中的全部内容。</li>
+<li>粘贴到分析器。</li>
+</ol>
+<p>Outlook 移动端通常无法导出完整 Internet 邮件头。请改用网页或桌面客户端。</p>
+<h2>在 Apple Mail 中查看邮件头</h2>
+<ol>
+<li>在 macOS 的 Apple Mail 中打开邮件。</li>
+<li>选择<strong>显示</strong> → <strong>邮件</strong> → <strong>所有标题</strong>（文案因系统版本而异），或在可用时使用<strong>邮件</strong> → <strong>显示原始来源 / 查看源代码</strong>。</li>
+<li>复制从首个字段到正文前空行之间的邮件头块。</li>
+<li>粘贴到<a href="/zh/tools/email-header-analyzer/">邮件头分析器</a>。</li>
+</ol>
+<p>若当前 Mail 版本隐藏原始来源，可将邮件作为附件转发给自己，用文本编辑器打开 <code>.eml</code>，或换用能显示原文的客户端。</p>
+<h2>复制之后：粘贴 vs 收信</h2>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>最适合</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>粘贴邮件头</strong></td>
+<td>邮件已在 Gmail、Outlook 等邮箱中</td>
+<td>GetOpenInbox 的粘贴分析默认在浏览器本地处理，不会默认上传邮件头</td>
+</tr>
+<tr>
+<td><strong>临时收件箱</strong></td>
+<td>你能控制发送，并需要实时投递中接收方写入的 <code>Authentication-Results</code> / <code>Received</code></td>
+<td><a href="/zh/">创建临时收件箱</a>，发送测试信，再打开认证/原文视图。会话约 <strong>30 分钟</strong></td>
+</tr>
+</tbody></table>
+<p>对“这封邮件从哪来？”类问题，粘贴通常足够。若 QA 需要证明邮件确实投递进 GetOpenInbox，请用收信路径。</p>
+<p>延伸阅读：<a href="/zh/developers/analyze-email-headers/">逐步分析邮件头</a>、<a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读 SPF、DKIM、DMARC</a>。若要查公开 DNS 记录（而非粘贴结果），用 <a href="/zh/tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARC 检查器</a>。</p>
+<h2>邮件头不能证明什么</h2>
+<ul>
+<li>邮件安全、合法或没有钓鱼。</li>
+<li>显示名称可信。</li>
+<li>可信接收系统之前的每一跳都真实。</li>
+<li>其他收件人的 Gmail/Outlook 收件箱一定能收到。</li>
+</ul>
+<p>把邮件头审查当作取证。遇到可疑邮件，请遵循 <a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a> 与组织流程，不要为了调查去打开危险附件。</p>
+<h2>快速清单</h2>
+<ol>
+<li>优先用<strong>显示原始邮件 / 邮件详细信息</strong>，不要用普通转发（转发会改写邮件头）。</li>
+<li>复制<strong>完整</strong>邮件头块，而不只是 <code>From</code> / <code>Subject</code>。</li>
+<li>粘贴到<a href="/zh/tools/email-header-analyzer/">邮件头分析器</a>，或在<a href="/zh/">临时收件箱</a>中接收后查看。</li>
+<li>结合上下文阅读认证结果——通过是技术信号，不是安全裁决。</li>
+<li>尽量避免粘贴含机密的邮件；可能时使用非敏感样本。</li>
+</ol>
+<h2>参考</h2>
+<ul>
+<li><a href="https://support.google.com/mail/answer/29436" rel="noopener noreferrer">Gmail 帮助：通过完整邮件头追踪邮件</a></li>
+<li><a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook" rel="noopener noreferrer">Microsoft 支持：在 Outlook 中查看 Internet 邮件头</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a></li>
+<li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a></li>
+</ul>
+</div>
+    <section class="article-faq"><h2>常见问题</h2><details><summary>如何在 Gmail 中查看邮件头？</summary><p>在电脑上打开邮件，点击回复旁的更多（⋮），选择“显示原始邮件”，再用“复制到剪贴板”复制含邮件头的完整原文。</p></details><details><summary>如何在 Outlook 中查看邮件头？</summary><p>在新版 Outlook 或网页版中，打开邮件后选择“更多操作 → 查看 → 查看邮件详细信息”，再复制邮件头。经典 Windows 版 Outlook 请打开独立窗口，使用“文件 → 属性 → Internet 邮件头”。</p></details><details><summary>复制邮件头之后做什么？</summary><p>粘贴到邮件头分析器以阅读 Authentication-Results 等字段；若需要实时投递中接收方新写入的头，请把测试信发到临时收件箱。</p></details><details><summary>邮件头能证明邮件安全吗？</summary><p>不能。邮件头提供路由与认证线索，但在可信接收之前的字段可能被伪造，且已通过认证的账户仍可能发送有害内容。</p></details></section>
+  </article>
+  <aside class="related"><h2>相关阅读</h2><ul><li><a href="/zh/tools/email-header-analyzer/">在线邮件头分析器 — SPF、DKIM、DMARC 与原始源码</a></li><li><a href="/zh/developers/analyze-email-headers/">如何逐步分析邮件头</a></li><li><a href="/zh/developers/spf-dkim-dmarc-email-headers/">如何解读邮件头中的 SPF、DKIM 和 DMARC</a></li><li><a href="/zh/tools/spf-dkim-dmarc-checker/">SPF 检查器、DKIM 与 DMARC 检查器 — 免费 MX 查询</a></li><li><a href="/zh/developers/temporary-email-for-testing/">用于测试的临时邮箱：开发与 QA 实用指南</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox 为低风险、短期用途提供临时邮箱。</p><a href="/zh/">创建临时邮箱</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  
+</body>
+</html>

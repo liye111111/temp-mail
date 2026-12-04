@@ -12,6 +12,7 @@ keywords:
   - email header analysis steps
 draft: false
 related:
+  - how-to-view-email-headers
   - email-header-analyzer
   - spf-dkim-dmarc-checker
   - spf-dkim-dmarc-email-headers

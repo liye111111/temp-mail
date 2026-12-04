@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to View Email Headers in Gmail, Outlook &amp; Apple Mail — GetOpenInbox</title>
+  <meta name="description" content="Copy full email headers from Gmail, Outlook, or Apple Mail, then paste them into an analyzer—or receive a test message in a temporary inbox instead.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#197c4d">
+  <link rel="canonical" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="en" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="ja" href="https://getopeninbox.com/ja/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="zh-CN" href="https://getopeninbox.com/zh/developers/how-to-view-email-headers/">
+  <link rel="alternate" hreflang="x-default" href="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetOpenInbox">
+  <meta property="og:title" content="How to View Email Headers in Gmail, Outlook &amp; Apple Mail — GetOpenInbox">
+  <meta property="og:description" content="Copy full email headers from Gmail, Outlook, or Apple Mail, then paste them into an analyzer—or receive a test message in a temporary inbox instead.">
+  <meta property="og:url" content="https://getopeninbox.com/developers/how-to-view-email-headers/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://getopeninbox.com/og.jpg">
+  <meta property="og:image:alt" content="GetOpenInbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getopeninbox.com/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/content.min.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","inLanguage":"en","headline":"How to View Email Headers in Gmail, Outlook & Apple Mail","description":"Copy full email headers from Gmail, Outlook, or Apple Mail, then paste them into an analyzer—or receive a test message in a temporary inbox instead.","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"GetOpenInbox"},"publisher":{"@type":"Organization","name":"GetOpenInbox","url":"https://getopeninbox.com/"},"mainEntityOfPage":"https://getopeninbox.com/developers/how-to-view-email-headers/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getopeninbox.com/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://getopeninbox.com/developers/"},{"@type":"ListItem","position":3,"name":"How to View Email Headers in Gmail, Outlook & Apple Mail","item":"https://getopeninbox.com/developers/how-to-view-email-headers/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I view email headers in Gmail?","acceptedAnswer":{"@type":"Answer","text":"Open the message on a computer, click More (⋮) next to Reply, choose Show original, then use Copy to clipboard for the full source including headers."}},{"@type":"Question","name":"How do I view email headers in Outlook?","acceptedAnswer":{"@type":"Answer","text":"In new Outlook or Outlook on the web, open the message, choose More actions → View → View message details, then copy the header text. In classic Outlook for Windows, open the message window and use File → Properties → Internet headers."}},{"@type":"Question","name":"What should I do after I copy the headers?","acceptedAnswer":{"@type":"Answer","text":"Paste them into an email header analyzer to read Authentication-Results and related fields, or send a fresh test message to a temporary inbox if you need receiver-added headers from a live delivery."}},{"@type":"Question","name":"Do email headers prove a message is safe?","acceptedAnswer":{"@type":"Answer","text":"No. Headers provide routing and authentication evidence, but fields can be forged before a trusted receiver, and authenticated accounts can still send harmful content."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">GetOpenInbox</a><nav aria-label="Primary"><a href="/">Temporary inbox</a><a href="/comparisons/">Comparisons</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/developers/">Developers</a><label class="language-picker"><span hidden>Language</span><select class="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label></nav></header>
+  <main class="content-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/developers/">Developers</a></nav>
+  <article class="article">
+    <header class="article-header"><span class="eyebrow">Developers</span><h1>How to View Email Headers in Gmail, Outlook &amp; Apple Mail</h1><p class="dek">Copy full email headers from Gmail, Outlook, or Apple Mail, then paste them into an analyzer—or receive a test message in a temporary inbox instead.</p><time datetime="2026-12-04">Updated 2026-12-04</time></header>
+    <div class="article-body"><p><strong>Email headers</strong> are the technical metadata that travel with a message: addresses, timestamps, delivery hops, and often SPF, DKIM, and DMARC results. To view them, open the original or message-details view in your client, copy the full header block, then paste it into an <a href="/tools/email-header-analyzer/">email header analyzer</a>—or receive a test message in a <a href="/">temporary inbox</a> when you need freshly added receiver headers.</p>
+<p>UI labels change by client version. Prefer your provider’s current help article when a menu name differs.</p>
+<h2>Why view email headers?</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>What headers help with</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Check authentication</td>
+<td>Read <code>Authentication-Results</code> for SPF/DKIM/DMARC outcomes</td>
+<td>Pass ≠ safe</td>
+</tr>
+<tr>
+<td>Compare identities</td>
+<td>Compare visible <code>From</code> with <code>Return-Path</code> / signing domains</td>
+<td>Differences can be legitimate</td>
+</tr>
+<tr>
+<td>Trace delivery</td>
+<td>Read <code>Received</code> hops for path and delay clues</td>
+<td>Earlier hops may be forged</td>
+</tr>
+<tr>
+<td>Support / QA</td>
+<td>Share evidence without forwarding a rewritten message</td>
+<td>Redact secrets before sharing</td>
+</tr>
+</tbody></table>
+<p>Internet message format is defined by <a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322</a>. Authentication results are commonly recorded with <a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601</a>.</p>
+<h2>How to view email headers in Gmail</h2>
+<p>Official overview: <a href="https://support.google.com/mail/answer/29436" rel="noopener noreferrer">Gmail Help — Trace an email with its full header</a>.</p>
+<ol>
+<li>Open <a href="https://mail.google.com/" rel="noopener noreferrer">Gmail</a> on a computer and open the message.</li>
+<li>Next to <strong>Reply</strong>, click <strong>More</strong> (⋮).</li>
+<li>Choose <strong>Show original</strong>.</li>
+<li>Click <strong>Copy to clipboard</strong> (or select and copy the full original text).</li>
+<li>Paste into the <a href="/tools/email-header-analyzer/">online email header analyzer</a>.</li>
+</ol>
+<p>Mobile Gmail apps often omit a full “Show original” path. Use a desktop browser when you need complete headers.</p>
+<h2>How to view email headers in Outlook</h2>
+<p>Official overview: <a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook" rel="noopener noreferrer">Microsoft Support — View internet message headers in Outlook</a>.</p>
+<h3>New Outlook or Outlook on the web</h3>
+<ol>
+<li>Open the message in Outlook / Outlook on the web.</li>
+<li>Click <strong>More actions</strong> (⋯).</li>
+<li>Choose <strong>View</strong> → <strong>View message details</strong>.</li>
+<li>Select and copy the header text from the message-details pane.</li>
+<li>Paste into the <a href="/tools/email-header-analyzer/">email header analyzer</a>.</li>
+</ol>
+<h3>Classic Outlook for Windows</h3>
+<ol>
+<li>Double-click the message so it opens in its own window.</li>
+<li>Choose <strong>File</strong> → <strong>Properties</strong>.</li>
+<li>Copy everything in the <strong>Internet headers</strong> box.</li>
+<li>Paste into the analyzer.</li>
+</ol>
+<p>Outlook mobile apps generally do not expose full internet headers. Use the web or desktop client instead.</p>
+<h2>How to view email headers in Apple Mail</h2>
+<ol>
+<li>Open the message in Apple Mail on macOS.</li>
+<li>Choose <strong>View</strong> → <strong>Message</strong> → <strong>All Headers</strong> (wording can vary by macOS version), or use <strong>Message</strong> → <strong>Show Raw Source / View Source</strong> when available.</li>
+<li>Copy the header block (from the first field through the blank line before the body).</li>
+<li>Paste into the <a href="/tools/email-header-analyzer/">email header analyzer</a>.</li>
+</ol>
+<p>If your Mail build hides raw source, forward the message as an attachment to yourself and open the <code>.eml</code> in a text editor, or use another client that shows originals.</p>
+<h2>After you copy headers: paste vs receive</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Best when</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Paste headers</strong></td>
+<td>The message already sits in Gmail, Outlook, or another mailbox</td>
+<td>Paste analysis on GetOpenInbox runs in your browser and does not upload headers by default</td>
+</tr>
+<tr>
+<td><strong>Temporary inbox</strong></td>
+<td>You control the send and want receiver-added <code>Authentication-Results</code> / <code>Received</code> from a live path</td>
+<td>Create a <a href="/">temporary inbox</a>, send the test message, then open the auth/raw views. Sessions last about <strong>30 minutes</strong></td>
+</tr>
+</tbody></table>
+<p>Paste is usually enough for “how do I see where this email came from?” questions. Use the inbox path when QA needs proof from an actual delivery into GetOpenInbox.</p>
+<p>Next reading: <a href="/developers/analyze-email-headers/">analyze email headers step by step</a> and <a href="/developers/spf-dkim-dmarc-email-headers/">how to read SPF, DKIM, and DMARC results</a>. For published DNS records (not pasted header results), use the <a href="/tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARC checker</a>.</p>
+<h2>What headers cannot prove</h2>
+<ul>
+<li>That a message is safe, legitimate, or free of phishing.</li>
+<li>That the visible display name is trustworthy.</li>
+<li>That every hop before a trusted receiving system is authentic.</li>
+<li>That your mail will land in Gmail or Outlook inboxes for other recipients.</li>
+</ul>
+<p>Treat header review as evidence gathering. For suspicious messages, follow guidance such as <a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a> and your organization’s incident process—do not open risky attachments just to investigate.</p>
+<h2>Quick checklist</h2>
+<ol>
+<li>Prefer <strong>Show original</strong> / <strong>message details</strong> over a normal forward (forwarding rewrites headers).</li>
+<li>Copy the <strong>full</strong> header block, not only <code>From</code> / <code>Subject</code>.</li>
+<li>Paste into the <a href="/tools/email-header-analyzer/">header analyzer</a> or inspect a message received in a <a href="/">temporary inbox</a>.</li>
+<li>Read authentication outcomes with context—pass is a technical signal, not a safety verdict.</li>
+<li>Avoid pasting messages that contain secrets; use non-sensitive samples when possible.</li>
+</ol>
+<h2>References</h2>
+<ul>
+<li><a href="https://support.google.com/mail/answer/29436" rel="noopener noreferrer">Gmail Help: Trace an email with its full header</a></li>
+<li><a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook" rel="noopener noreferrer">Microsoft Support: View internet message headers in Outlook</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc5322/" rel="noopener noreferrer">RFC 5322: Internet Message Format</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc8601/" rel="noopener noreferrer">RFC 8601: Authentication-Results</a></li>
+<li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA Secure Our World</a></li>
+</ul>
+</div>
+    <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>How do I view email headers in Gmail?</summary><p>Open the message on a computer, click More (⋮) next to Reply, choose Show original, then use Copy to clipboard for the full source including headers.</p></details><details><summary>How do I view email headers in Outlook?</summary><p>In new Outlook or Outlook on the web, open the message, choose More actions → View → View message details, then copy the header text. In classic Outlook for Windows, open the message window and use File → Properties → Internet headers.</p></details><details><summary>What should I do after I copy the headers?</summary><p>Paste them into an email header analyzer to read Authentication-Results and related fields, or send a fresh test message to a temporary inbox if you need receiver-added headers from a live delivery.</p></details><details><summary>Do email headers prove a message is safe?</summary><p>No. Headers provide routing and authentication evidence, but fields can be forged before a trusted receiver, and authenticated accounts can still send harmful content.</p></details></section>
+  </article>
+  <aside class="related"><h2>Related reading</h2><ul><li><a href="/tools/email-header-analyzer/">Email Header Analyzer Online — SPF, DKIM, DMARC &amp; Raw Source</a></li><li><a href="/developers/analyze-email-headers/">How to Analyze an Email Header Step by Step</a></li><li><a href="/developers/spf-dkim-dmarc-email-headers/">How to Read SPF, DKIM, and DMARC Results in Email Headers</a></li><li><a href="/tools/spf-dkim-dmarc-checker/">SPF Checker, DKIM &amp; DMARC Checker — Free MX Lookup</a></li><li><a href="/developers/temporary-email-for-testing/">Temporary Email for Testing: A Practical Guide for Developers and QA</a></li></ul></aside>
+</main>
+
+  <footer class="site-footer"><p>GetOpenInbox provides temporary email for low-risk, short-term use.</p><a href="/">Create a temporary inbox</a></footer>
+  <script src="/language.min.js" type="module"></script>
+  
+</body>
+</html>
